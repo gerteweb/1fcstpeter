@@ -138,6 +138,7 @@ main{max-width:980px;margin:0 auto;padding:16px 14px calc(90px + env(safe-area-i
 .kt{border:1px solid var(--linie);background:#fff;min-height:52px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font:600 14px Inter,sans-serif;color:var(--txt)}
 .kt.leer{border:0;background:none;cursor:default}
 .kt.hat{background:var(--gl)}
+.kt.aus{background:var(--rotl)}.kt.aus>span{color:var(--rot)}
 .kt.heute span{background:var(--gd);color:#fff;padding:0 5px}
 .kt.gew{outline:2.5px solid var(--gold);outline-offset:-2px}
 .kt i{display:flex;gap:2px;flex-wrap:wrap;justify-content:center;font-style:normal}
@@ -551,6 +552,7 @@ function ladeKalender(el) {
   rufe('mbKalender', S.token).then(function (k) { S.kal = k; kalenderZeichnen(el); })
     .catch(function (e) { el.innerHTML = '<div class="fehler">' + esc(meldung(e)) + '</div>'; });
 }
+function faellt(t) { return /f[äa]llt aus|abgesagt|ausfall|feiertag|geschlossen/i.test(String(t.was || '')); }
 function kalenderZeichnen(el) {
   var k = S.kal, jetzt = new Date();
   if (!S.kalMonat) S.kalMonat = [jetzt.getFullYear(), jetzt.getMonth()];
@@ -562,10 +564,10 @@ function kalenderZeichnen(el) {
   for (var i = 0; i < versatz; i++) zellen += '<div class="kt leer"></div>';
   for (var tg = 1; tg <= tage; tg++) {
     var iso = j + '-' + ('0' + (mo + 1)).slice(-2) + '-' + ('0' + tg).slice(-2), l = proTag[iso] || [];
-    zellen += '<button class="kt' + (iso === hIso ? ' heute' : '') + (iso === S.kalTag ? ' gew' : '') + (l.length ? ' hat' : '') + '" data-iso="' + iso + '"><span>' + tg + '</span><i>' +
+    zellen += '<button class="kt' + (iso === hIso ? ' heute' : '') + (iso === S.kalTag ? ' gew' : '') + (l.length ? (l.every(faellt) ? ' aus' : ' hat') : '') + '" data-iso="' + iso + '"><span>' + tg + '</span><i>' +
       l.slice(0, 3).map(function (t) {
         var mark = t.ich ? (t.ich.status === 'zugesagt' || t.ich.anwesend ? '✓' : t.ich.status === 'abgesagt' ? '✗' : '?') : '';
-        return '<em style="background:' + ARTFARBE[t.art] + '">' + mark + '</em>'; }).join('') + '</i></button>';
+        return '<em style="background:' + (faellt(t) ? 'var(--rot)' : ARTFARBE[t.art]) + '">' + mark + '</em>'; }).join('') + '</i></button>';
   }
   var imMonat = k.termine.filter(function (t) { return t.iso.slice(0, 7) === j + '-' + ('0' + (mo + 1)).slice(-2); });
   var auswahl = S.kalTag ? (proTag[S.kalTag] || []) : imMonat;
@@ -573,7 +575,7 @@ function kalenderZeichnen(el) {
   el.innerHTML = (S.daten.rechte.teilnehmen && offen.length ? '<div class="hinweis">Bei <b>' + offen.length + '</b> Termin' + (offen.length > 1 ? 'en' : '') + ' fehlt noch deine Rückmeldung. Tipp den Termin an.</div>' : '') +
     '<div class="karte kal"><div class="kalkopf"><button class="knopf mini rand" id="kVor">‹</button><b>' + MONATE[mo] + ' ' + j + '</b><button class="knopf mini rand" id="kNach">›</button></div>' +
     '<div class="kgrid">' + ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map(function (x) { return '<div class="kw">' + x + '</div>'; }).join('') + zellen + '</div>' +
-    '<div class="legende" style="margin-top:10px;flex-wrap:wrap"><span><i style="background:var(--gm)"></i>Training</span><span><i class="a"></i>Spiel</span><span><i style="background:#8a958c"></i>Sonstiges</span><span>✓ dabei · ✗ abgesagt</span></div></div>' +
+    '<div class="legende" style="margin-top:10px;flex-wrap:wrap"><span><i style="background:var(--gm)"></i>Training</span><span><i class="a"></i>Spiel</span><span><i style="background:#8a958c"></i>Sonstiges</span><span><i style="background:var(--rot)"></i>fällt aus</span><span>✓ dabei · ✗ abgesagt</span></div></div>' +
     '<div class="karte"><div style="display:flex;justify-content:space-between;align-items:center"><h3>' + (S.kalTag ? TAGE[(new Date(S.kalTag + 'T12:00:00').getDay() || 7)] + ', ' + S.kalTag.split('-').reverse().join('.') : 'Im ' + MONATE[mo]) + '</h3>' +
     (S.kalTag ? '<button class="textknopf" id="kAlle">ganzer Monat</button>' : '') + '</div><div id="kListe">' +
     (auswahl.length ? auswahl.map(function (t) { return terminZeile(t); }).join('') : '<div class="leer">Keine Termine.</div>') + '</div></div>';
