@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1. FC St. Peter – Alles für Grün-Weiß</title>
+<meta name="claude:search" content="Website eines Hobby-Fußballvereins aus Graz mit Kader, Spielplan, Terminen, Vorstand, Training, Sponsoren, Turnier und Mitgliedsantrag, dazu ein Mitglieder-Login. Helles, eckiges Design in Vereinsgrün und Gold mit Wappen, sportlich wie ein Matchplakat.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--bg2:#f3f7f2;--ink:#0f2a14;--mut:#506556;--g:#1b5e20;--g2:#2f9e44;--g3:#e3f0e3;--ln:#d4e2d4;--red:#a3271d;--gold:#c9a227}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:var(--g)}
+h1,h2,h3,h4,h5{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase;line-height:1.02;letter-spacing:.005em;text-wrap:balance}
+p{margin:0 0 .8em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.sec{padding:clamp(52px,7vw,104px) 0}
+.alt{background:var(--bg2)}
+.kick{display:block;font:600 13px/1.2 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--g2);margin-bottom:12px}
+.h2{font-size:clamp(34px,4.6vw,58px);margin-bottom:14px}
+.lead{max-width:62ch;color:var(--mut);font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;font:600 14px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;border:2px solid var(--g);color:var(--g);background:transparent;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--g);color:#fff}
+.b-green{background:var(--g);color:#fff}.b-green:hover{background:#124a17;border-color:#124a17}
+.b-gold{background:#fff;border-color:#fff;color:var(--g)}.b-gold:hover{background:var(--g3);color:var(--g)}
+.b-line{border-color:#fff;color:#fff}.b-line:hover{background:#fff;color:var(--g)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--g2);outline-offset:3px}
+.tint{position:relative;overflow:hidden;background:var(--g)}
+.tint img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(1.05);transition:transform .6s}
+.tint:after{content:"";position:absolute;inset:0;background:var(--g);mix-blend-mode:color;opacity:.8;pointer-events:none}
+/* Kopf */
+header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--ln)}
+.hd{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);flex:none}
+.brand img{width:50px;height:50px;object-fit:contain}
+.brand b{display:block;font:700 22px/1 Oswald,sans-serif;text-transform:uppercase}
+.brand small{font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+nav{display:flex;gap:2px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;font:600 13px/1 "IBM Plex Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:12px 8px;border-bottom:2px solid transparent}
+nav a:hover,nav a.on{color:var(--g);border-color:var(--g2)}
+nav a.lgn{color:var(--g);font-weight:700}
+.hd .btn{min-height:42px;padding:0 16px;font-size:12px;flex:none}
+.nxt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px max(5vw,16px);background:var(--g);color:#fff;text-decoration:none}
+.nxt .l{font:600 13px/1.2 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.12em;color:#bfe3c3}
+.nxt b{font:700 20px/1.1 Oswald,sans-serif;text-transform:uppercase}
+.nxt .in{margin-left:auto;font:600 13px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.1em}
+/* Bühne */
+.hero{position:relative;color:#fff;overflow:hidden;background:var(--g)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(18,74,23,.95) 0%,rgba(27,94,32,.84) 45%,rgba(27,94,32,.4) 100%)}
+.hero .in{position:relative;z-index:1;padding-top:clamp(56px,8vw,110px)}
+.tags{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:24px}
+.tag{border:1px solid rgba(255,255,255,.8);padding:7px 12px;font:600 12px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+.tag.s{background:#fff;color:var(--g);border-color:#fff}
+.id{display:flex;align-items:center;gap:clamp(16px,3vw,32px)}
+.id img{width:clamp(84px,12vw,150px);filter:drop-shadow(0 6px 18px rgba(0,0,0,.35));flex:none}
+.hero h1{font-size:clamp(52px,10vw,140px);line-height:.92}
+.hero h1 em{font-style:normal;color:#b8f0c0;display:block}
+.hero p.s{font-size:19px;max-width:52ch;color:#eef7ee;margin:26px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(44px,6vw,80px);border-top:1px solid rgba(255,255,255,.35)}
+.facts div{padding:24px 18px 30px 0}
+.facts b{display:block;font:700 clamp(40px,5vw,64px)/1 Oswald,sans-serif}
+.facts span{font:600 12px/1.3 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#cfe8d1}
+/* Nächstes Spiel */
+.poster{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);border:2px solid var(--g);margin-top:34px}
+.match{background:var(--g);color:#fff;padding:30px clamp(18px,3vw,36px)}
+.match .when{display:inline-block;font:600 13px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#bfe3c3;margin-bottom:22px}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;text-align:center}
+.vs .t img{width:84px;height:84px;object-fit:contain;margin:0 auto 10px;background:#fff;padding:8px}
+.vs .t b{font:700 clamp(17px,2.2vw,24px)/1.1 Oswald;text-transform:uppercase}
+.vs .x{font:700 clamp(32px,5vw,56px)/1 Oswald;color:#b8f0c0}
+.match .meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 22px;font:600 13px/1.4 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:#d6ecd8}
+.match .none b{display:block;font:700 clamp(30px,3.6vw,44px)/1 Oswald;text-transform:uppercase;margin-bottom:12px}
+.match .none p{color:#e3f1e4}
+.side{display:grid}
+.box{background:#fff;padding:24px clamp(18px,2.4vw,30px);border-left:2px solid var(--g)}
+.box+.box{border-top:2px solid var(--g)}
+.box h4{font:600 13px/1.2 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--g2);margin-bottom:10px}
+.box .big{font:700 24px/1.15 Oswald;text-transform:uppercase}
+.box small{display:block;color:var(--mut);font:600 12.5px/1.5 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
+.res{display:inline-grid;place-items:center;width:28px;height:28px;font:700 15px/1 Oswald;color:#fff;margin-right:10px;vertical-align:2px}
+.res.S{background:var(--g)}.res.N{background:var(--red)}.res.U{background:#7a8a7d}
+details{margin-top:16px;background:#fff;border:2px solid var(--ln)}
+summary{cursor:pointer;list-style:none;padding:16px 20px;font:700 20px Oswald;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";margin-left:auto;font:600 24px "IBM Plex Mono";color:var(--g)}
+details[open] summary:after{content:"–"}
+summary span{font:600 12px "IBM Plex Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+details .dc{padding:0 20px 20px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+th{font:600 12px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;background:var(--ink);color:#fff;text-align:left;padding:10px 8px}
+td{padding:9px 8px;border-bottom:1px solid var(--ln);white-space:nowrap}
+td.n,th.n{text-align:right}
+td .tl{display:flex;align-items:center;gap:10px}
+td .tl img{width:24px;height:24px;object-fit:contain}
+tr.me td{background:var(--g);color:#fff;font-weight:700}
+.gm{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;padding:10px 12px;margin-top:8px;background:var(--bg2);border-left:4px solid var(--ln);font-size:15px}
+.gm.S{border-color:var(--g2)}.gm.N{border-color:var(--red)}
+.gm .d{font:600 12.5px "IBM Plex Mono";color:var(--mut)}
+.gm .sc{font:700 22px Oswald}
+.gm small{display:block;color:var(--mut);font-size:13px}
+.stand{font-size:13.5px;color:var(--mut);margin-top:14px}
+/* Kader */
+.teamimg{margin:30px 0 0;aspect-ratio:16/7}
+.grp{padding:30px 0 0;margin-top:30px;border-top:2px solid var(--ink)}
+.grp h3{font-size:clamp(26px,2.8vw,34px);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:20px}
+.grp h3 span{font:600 12.5px "IBM Plex Mono";letter-spacing:.1em;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.pc{background:#fff;border-top:4px solid var(--g);position:relative}
+.pc .tint{aspect-ratio:4/5}
+.pc:hover .tint img{transform:scale(1.04)}
+.pc .nr{position:absolute;top:8px;left:8px;z-index:2;background:#fff;color:var(--g);font:700 22px/1 Oswald;padding:6px 9px;min-width:40px;text-align:center}
+.pc .nm{padding:12px 14px 14px}
+.pc .nm b{display:block;font:600 17px/1.15 Oswald;text-transform:uppercase;letter-spacing:.02em}
+.pc .nm small{display:block;font:600 11.5px/1.5 "IBM Plex Mono";color:var(--mut);margin-top:6px;text-transform:uppercase;letter-spacing:.04em}
+.pc .nm i{font-style:normal;color:var(--g2)}
+/* Vorstand */
+.vgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:30px}
+.vc{background:#fff;border-top:4px solid var(--g)}
+.alt .vc{background:#fff}
+.vc .ph{aspect-ratio:1;background:var(--g3);display:grid;place-items:end center;overflow:hidden}
+.vc .ph svg{width:68%;fill:#b9d3bb}
+.vc .tx{padding:16px 18px 18px}
+.vc .tx small{font:600 12px "IBM Plex Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--g2)}
+.vc .tx b{display:block;font:700 24px/1.1 Oswald;text-transform:uppercase;margin-top:8px;color:#9aaa9d}
+/* Training */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px}
+.pl{border-top:4px solid var(--g);background:#fff;padding:24px 22px 26px}
+.pl .per{font:600 12.5px "IBM Plex Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--g2)}
+.pl h3{font-size:28px;margin:10px 0 8px}
+.pl p{color:var(--mut);font-size:15.5px;margin:0}
+.pl .tm{display:inline-block;margin-top:14px;background:var(--g3);color:var(--g);font:600 13px "IBM Plex Mono";text-transform:uppercase;letter-spacing:.06em;padding:8px 10px}
+.pl .tm.o{background:#f1f1ea;color:var(--mut)}
+.season{background:#fff;border:2px solid var(--ln);padding:20px clamp(14px,2.5vw,28px);margin-top:20px}
+.mon{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font:600 12px/1 "IBM Plex Mono",monospace;text-transform:uppercase;color:var(--mut);border-bottom:1px solid var(--ln);padding:10px 0 8px}
+.trk{position:relative;height:46px;margin-top:14px}
+.seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding:0 10px;font:600 13px/1 "IBM Plex Mono",monospace;text-transform:uppercase;color:#fff;overflow:hidden;white-space:nowrap}
+.s-k{background:#7cb883}.s-l{background:var(--g)}.s-o{background:#a7b5aa}
+.gap{position:absolute;top:-4px;bottom:-4px;width:6px;background:repeating-linear-gradient(45deg,#fff 0 3px,var(--red) 3px 6px)}
+.pin{position:absolute;top:-12px;width:20px;height:20px;transform:translateX(-50%) rotate(45deg);background:var(--g2);border:3px solid #fff;outline:2px solid var(--g2)}
+.today{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink)}
+.leg{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:14px}
+.leg span{display:inline-flex;align-items:center;gap:8px}.leg i{width:14px;height:14px;display:inline-block}
+.note{margin-top:20px;border:2px solid var(--g);background:#fff;padding:16px 22px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.note b{font:600 13px "IBM Plex Mono";color:var(--g2);text-transform:uppercase;letter-spacing:.12em}
+.fees{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--g);margin-top:40px}
+.fee{padding:24px 20px;border-left:2px solid var(--g);background:#fff}
+.fee:first-child{border-left:0;background:var(--g);color:#fff}
+.fee .p{font:700 48px/1 Oswald;color:var(--g)}
+.fee:first-child .p{color:#fff}
+.fee .p small{font-size:20px}
+.fee h4{font-size:22px;margin:10px 0 6px}
+.fee p{font-size:15px;margin:0;color:var(--mut)}
+.fee:first-child p{color:#d6ecd8}
+.join{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;margin-top:24px;background:#fff;border:2px solid var(--ln);padding:clamp(18px,3vw,32px)}
+.join h3{font-size:clamp(26px,3vw,36px);margin-bottom:10px}
+.join p{color:var(--mut);max-width:60ch;margin-bottom:18px}
+.join img{width:140px;height:140px}
+.cal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cm{background:#fff;border-top:3px solid var(--g);padding:12px 14px}
+.cm h5{font-size:20px;color:var(--g);margin-bottom:6px}
+.ce{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;padding:6px 0;border-top:1px solid var(--ln);font-size:14px;line-height:1.3}
+.ce b{white-space:nowrap}
+.ce.past{opacity:.45}.ce.fei{color:var(--red)}
+.ce.now{background:var(--g);color:#fff;padding:6px 8px;margin:2px -8px;border-top:0}
+/* Sponsoren */
+.spons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);border-left:1px solid var(--ln);margin-top:30px}
+.sp{padding:30px 22px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);background:#fff;font:700 28px/1.05 Oswald;text-transform:uppercase;color:var(--ink);min-height:120px;display:flex;align-items:center}
+.sp.you{background:var(--g);color:#fff;text-decoration:none;flex-direction:column;align-items:flex-start;justify-content:center}
+.sp.you span{font:400 15px Inter;text-transform:none;color:#d6ecd8;margin-top:8px}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px}
+.pk div{border:2px solid var(--ln);padding:22px;background:#fff}
+.pk b{display:block;font:600 13px "IBM Plex Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--g2)}
+.pk strong{font:700 44px/1.1 Oswald;color:var(--g)}
+.pk p{color:var(--mut);font-size:15.5px;margin:6px 0 0}
+/* Turnier */
+.tgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.facts2{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink);margin-top:20px}
+.facts2 div{padding:14px 14px 14px 0;border-bottom:1px solid var(--ln);font-size:15px;color:var(--mut)}
+.facts2 b{display:block;font:600 12px "IBM Plex Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--g2)}
+.cdown{background:var(--g);color:#fff;padding:26px 28px;display:flex;align-items:center;gap:22px}
+.cdown b{font:700 72px/1 Oswald}
+.cdown span{font:600 13px/1.5 "IBM Plex Mono";text-transform:uppercase;letter-spacing:.1em;color:#d6ecd8}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:12px;margin-top:34px}
+.gal .tint:first-child{grid-column:span 2;grid-row:span 2}
+.gal .tint:last-child{grid-column:span 2}
+.gal .tint:hover img{transform:scale(1.05)}
+.vid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);margin-top:20px;background:var(--ink);color:#fff}
+.vid video{width:100%;aspect-ratio:16/9;background:#000}
+.vid>div{padding:24px 26px;align-self:center}
+.vid .kick{color:#9fe0a8}
+.vid h3{font-size:32px;margin-bottom:10px}
+.vid p{color:#c9d8cb}
+/* Kontakt */
+.kgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:20px}
+.kb h3{font-size:26px;margin-bottom:12px}
+.mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 16px}
+.mail a{font:600 18px/1.3 Inter;background:var(--bg2);padding:12px 16px;text-decoration:none;overflow-wrap:anywhere}
+.cp{min-height:48px;padding:0 16px;border:2px solid var(--g);background:#fff;color:var(--g);font:600 12px "IBM Plex Mono";text-transform:uppercase;letter-spacing:.1em;cursor:pointer}
+.imp{color:var(--mut);font-size:15px}
+dl.imp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px}
+.imp dt{font:600 12px/1.6 "IBM Plex Mono";text-transform:uppercase;letter-spacing:.08em}
+.imp dd{color:var(--ink);font-weight:600}
+.ph-t{font-weight:400;color:var(--mut);border-bottom:1px dashed var(--mut)}
+footer{background:var(--ink);color:#c9d8cb;padding:40px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center}
+footer b{font:700 28px/1 Oswald;text-transform:uppercase;color:#fff}
+footer b span{color:#b8f0c0}
+footer a{color:#fff}
+/* Einblenden */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(max-width:1100px){.hd .btn{display:none}}
+@media(max-width:900px){
+ .poster,.tgrid,.vid,.kgrid{grid-template-columns:minmax(0,1fr)}
+ .box{border-left:0;border-top:2px solid var(--g)}
+ .vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fees{grid-template-columns:repeat(2,minmax(0,1fr))}.fee:nth-child(3){border-left:0}.fee:nth-child(n+3){border-top:2px solid var(--g)}
+ .three,.pk{grid-template-columns:minmax(0,1fr)}
+ .spons{grid-template-columns:repeat(2,minmax(0,1fr))}.sp{font-size:20px;min-height:90px}
+ .cal{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gal{grid-template-columns:1fr 1fr;grid-auto-rows:140px}
+}
+@media(max-width:760px){
+ .hd{flex-wrap:wrap;gap:4px}nav{margin:0;width:100%}
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nxt .in{margin-left:0}
+ .seg{font-size:11px;padding:0 5px}.seg .lg{display:none}
+ .mon span:nth-child(even){visibility:hidden}
+}
+@media(max-width:520px){
+ .id{flex-direction:column;align-items:flex-start}
+ .cards{grid-template-columns:1fr 1fr;gap:10px}
+ .vs .t img{width:60px;height:60px}
+ .gm{grid-template-columns:70px 1fr auto;gap:8px}
+ .teamimg{aspect-ratio:4/3}
+ .vgrid{gap:10px}.vc .tx b{font-size:19px}
+ .fees,.cal{grid-template-columns:minmax(0,1fr)}.fee{border-left:0!important;border-top:2px solid var(--g)}.fee:first-child{border-top:0}
+ .join{grid-template-columns:minmax(0,1fr)}.join img{width:120px;height:120px}
+ .facts2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="hd">
+  <a class="brand" href="#verein"><img src="img/wappen.png" alt="Wappen 1. FC St. Peter"><span><b>1. FC St. Peter</b><small>Graz · VIII. Bezirk</small></span></a>
+  <nav><a class="on" href="#verein">Verein</a><a href="#spiel">Spiele</a><a href="#kader">Kader</a><a href="#vorstand">Vorstand</a><a href="#training">Training</a><a href="#sponsoren">Sponsoren</a><a href="#turnier">Turnier</a><a href="#kontakt">Kontakt</a><a class="lgn" href="mitglieder.html">Login</a></nav>
+  <a class="btn b-green" href="https://docs.google.com/forms/d/e/1FAIpQLSdXBIXVmu3op7tmGMDP4cjFD0uhECZFoFfLVbsuH8EeXkPKtw/viewform" target="_blank" rel="noopener">Mitgliedsantrag</a>
+ </div>
+</header>
+<a class="nxt" id="nxt" href="#training"><span class="l">Nächstes Training</span><b id="nxd">–</b><span id="nxw"></span><span class="in" id="nxi"></span></a>
+
+<main>
+<section class="hero" id="verein">
+ <img src="img/hfl/mannschaft.jpg" alt="">
+ <div class="in wrap">
+  <div class="tags"><span class="tag s">Alles für Grün-Weiß</span><span class="tag">Hobby-Fußball-Liga Graz</span></div>
+  <div class="id"><img src="img/wappen.png" alt="Wappen"><h1>1. FC<em>St. Peter</em></h1></div>
+  <p class="s">Wir sind eine Hobbymannschaft aus dem 8. Bezirk. Wir trainieren jede Woche, spielen seit 2023 in der Hobby-Fußball-Liga Graz und richten jeden Sommer unser eigenes Turnier aus. Jeder ist willkommen, am Platz und daneben.</p>
+  <div class="cta">
+   <a class="btn b-gold" href="https://docs.google.com/forms/d/e/1FAIpQLSdXBIXVmu3op7tmGMDP4cjFD0uhECZFoFfLVbsuH8EeXkPKtw/viewform" target="_blank" rel="noopener">Mitgliedsantrag ausfüllen</a>
+   <a class="btn b-line" href="#spiel">Nächstes Spiel</a>
+  </div>
+  <div class="facts">
+   <div><b id="f-k">37</b><span>Spieler im Kader</span></div>
+   <div><b>2023</b><span>in der HFL Graz</span></div>
+   <div><b id="f-p">2.</b><span id="f-pl">Platz Liga III 2026</span></div>
+   <div><b>Liga II</b><span>unsere Liga ab 2027</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="spiel">
+ <div class="wrap">
+  <div class="rv"><span class="kick">Spielbetrieb</span><h2 class="h2">Nächstes Spiel</h2>
+  <p class="lead">Ergebnisse, Termine und Tabelle kommen direkt von der Hobby-Fußball-Liga Graz.</p></div>
+  <div class="poster">
+   <div class="match rv" id="match"></div>
+   <div class="side">
+    <div class="box rv" id="last"><h4>Letztes Spiel</h4></div>
+    <div class="box rv" id="ntr"><h4>Nächstes Training</h4></div>
+   </div>
+  </div>
+  <details class="rv"><summary>Tabelle <span id="tabt"></span></summary><div class="dc"><table><thead><tr><th>#</th><th>Team</th><th class="n">Sp</th><th class="n">S</th><th class="n">U</th><th class="n">N</th><th class="n">Tore</th><th class="n">Pkt</th></tr></thead><tbody id="tab"></tbody></table></div></details>
+  <details class="rv"><summary>Alle Spiele</summary><div class="dc" id="games"></div></details>
+  <p class="stand" id="stand"></p>
+ </div>
+</section>
+
+<section class="sec alt" id="kader">
+ <div class="wrap">
+  <div class="rv"><span class="kick">Mannschaft</span><h2 class="h2">Kader</h2>
+  <p class="lead">Unsere Spieler mit Rückennummer, Spielen und Toren in der HFL. Die Zahlen werden laufend von der Liga übernommen.</p></div>
+  <div class="teamimg tint rv"><img src="img/hfl/mannschaft.jpg" alt="Mannschaftsfoto" loading="lazy"></div>
+  <div id="groups"></div>
+ </div>
+</section>
+
+<section class="sec" id="vorstand">
+ <div class="wrap">
+  <div class="rv"><span class="kick">Wer wir sind</span><h2 class="h2">Vorstand</h2>
+  <p class="lead">Diese Leute kümmern sich um den Verein. Bei Fragen kannst du jeden von uns direkt ansprechen.</p></div>
+  <div class="vgrid" id="vgrid"></div>
+ </div>
+</section>
+
+<section class="sec alt" id="training">
+ <div class="wrap">
+  <div class="rv"><span class="kick">Mitmachen</span><h2 class="h2">Training &amp; Mitglied werden</h2>
+  <p class="lead">Wir trainieren einmal pro Woche, das ganze Jahr über. Die Halle bzw. der Platz wechselt mit der Jahreszeit.</p></div>
+  <div class="three">
+   <div class="pl rv"><span class="per">Jänner – Februar</span><h3>KICKIT</h3><p>Halle, Winterbetrieb</p><span class="tm">Samstag 19:00 – 20:00</span></div>
+   <div class="pl rv"><span class="per">März – Mitte Oktober</span><h3>Sportland Steiermark</h3><p>Landessportzentrum, an Feiertagen geschlossen</p><span class="tm">Donnerstag 20:30 – 22:00</span></div>
+   <div class="pl rv"><span class="per">Mitte Oktober – November</span><h3>KICKIT Augustinum</h3><p>Herbsttermine, wird noch gebucht</p><span class="tm o">Termin folgt</span></div>
+  </div>
+  <div class="season rv"><span class="kick" style="margin:0">Unser Jahr 2027 auf einen Blick</span><div class="mon" id="mon"></div><div class="trk" id="trk"></div>
+   <div class="leg"><span><i style="background:#7cb883"></i>KICKIT</span><span><i style="background:var(--g)"></i>Sportland Steiermark</span><span><i style="background:#a7b5aa"></i>KICKIT Augustinum</span><span><i style="background:var(--red)"></i>Feiertag</span><span><i style="background:var(--g2);transform:rotate(45deg) scale(.8)"></i>Turniertag</span></div></div>
+  <div class="note rv"><b>Wichtig</b><span>Mittrainieren geht nur mit ausgefülltem Mitgliedsantrag.</span></div>
+  <div class="fees">
+   <div class="fee rv"><div class="p">200 €<small> / Jahr</small></div><h4>Jahresabo</h4><p>Alle Trainings und Spiele für das ganze Jahr.</p></div>
+   <div class="fee rv"><div class="p">2 × 100 €</div><h4>Halbjahresabo</h4><p>In zwei Raten, einmal pro Halbjahr.</p></div>
+   <div class="fee rv"><div class="p">10 €<small> / Training</small></div><h4>Ohne Abo</h4><p>Für alle, die nur ab und zu dabei sind.</p></div>
+   <div class="fee gold rv"><div class="p">8 €<small> / Jahr</small></div><h4>Unterstützer</h4><p>Mitgliederspende, 8 € für den 8. Bezirk. Oder ein freiwilliger Betrag.</p></div>
+  </div>
+  <div class="join rv">
+   <div><h3>Werde Teil von Grün-Weiß</h3><p>Meister sind wir schon, jetzt fehlt nur noch dein Name auf der Liste. Ob Torjäger, Abwehrchef, Trainer oder lautester Fan an der Seitenlinie: Beim 1. FC St. Peter zählt jeder.</p>
+   <a class="btn b-green" href="https://docs.google.com/forms/d/e/1FAIpQLSdXBIXVmu3op7tmGMDP4cjFD0uhECZFoFfLVbsuH8EeXkPKtw/viewform" target="_blank" rel="noopener">Mitgliedsantrag online</a></div>
+   <img src="img/qr.png" alt="QR-Code zum Mitgliedsantrag">
+  </div>
+  <details class="rv"><summary>Alle Trainingstermine 2027</summary><div class="dc"><div class="cal" id="cal"></div></div></details>
+ </div>
+</section>
+
+<section class="sec" id="sponsoren">
+ <div class="wrap">
+  <div class="rv"><span class="kick">Partner</span><h2 class="h2">Sponsoren</h2>
+  <p class="lead">Ohne unsere Partner gäbe es keine Trikots und kein Turnier. Danke!</p></div>
+  <div class="spons">
+   <div class="sp rv">Oachkatzlstubn</div><div class="sp rv">Speis</div><div class="sp rv">Rauchkuchl</div>
+   <div class="sp rv">Kleintierpraxis Wundschuh</div><div class="sp rv">Sparkasse</div>
+   <a class="sp you rv" href="#kontakt">Dein Betrieb?<span>Schreib uns, wir melden uns.</span></a>
+  </div>
+  <div class="pk">
+   <div class="rv"><b>Bronze</b><strong>100 €</strong><p>Logo auf Social Media und am Turniertag.</p></div>
+   <div class="rv"><b>Silber</b><strong>250 €</strong><p>Dazu Banner am Turniertag und mehr Beiträge.</p></div>
+   <div class="rv"><b>Gold</b><strong>500 €</strong><p>Bester Platz, Infostand am Turnier, Mannschaftsfoto.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec alt" id="turnier">
+ <div class="wrap">
+  <div class="rv"><span class="kick">Unser Sommerfest</span><h2 class="h2">Turnier 2026</h2></div>
+  <div class="tgrid">
+   <div class="rv"><p class="lead">Im August 2026 haben wir unser Turnier ausgerichtet: Gastteams, Buffet, Sonne und viel Fußball. Das Turnier findet jedes Jahr am ersten Samstag im August statt.</p>
+    <div class="facts2"><div><b>Wann</b>Jeden 1. Samstag im August</div><div><b>Wo</b>Sportland Steiermark, Graz</div><div><b>Wer</b>Hobbyteams aus Graz und Umgebung</div><div><b>Dabei sein</b>Anmeldung über Kontakt</div></div>
+   </div>
+   <div class="rv"><div class="cdown"><b id="cd">–</b><span id="cdl">Tage bis zum Turnier<br>Samstag, 07.08.2027</span></div></div>
+  </div>
+  <div class="gal" id="gal"></div>
+  <div class="vid rv">
+   <video controls preload="none" poster="img/tore.jpg"><source src="img/tore.mp4" type="video/mp4"></video>
+   <div><span class="kick">Video</span><h3 style="font-size:28px;text-transform:uppercase;margin-bottom:10px">Tor des Jahres 2026</h3><p class="lead">Die schönsten Tore der Saison in einem Zusammenschnitt.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="kontakt">
+ <div class="wrap">
+  <div class="rv"><span class="kick">Schreib uns</span><h2 class="h2">Kontakt</h2></div>
+  <div class="kgrid">
+   <div class="kb rv"><h3>E-Mail</h3><div class="mail"><a id="em" href="mailto:1fcstpeter@gmail.com">1fcstpeter@gmail.com</a><button class="cp" id="copy">Kopieren</button></div>
+    <p class="imp">Für Fragen zu Training, Mitgliedschaft, Sponsoring oder zum Turnier.</p>
+    <p style="margin-top:16px"><a class="btn b-green" href="mitglieder.html">Mitglieder-Login</a></p></div>
+   <div class="kb rv"><h3>Impressum</h3><dl class="imp">
+    <dt>Verein</dt><dd>1. FC St. Peter – Verein zur Förderung des Hobbysports, Graz</dd>
+    <dt>ZVR-Zahl</dt><dd><span class="ph-t">noch eintragen</span></dd>
+    <dt>Obmann</dt><dd><span class="ph-t">noch eintragen</span></dd>
+    <dt>Kontakt</dt><dd>1fcstpeter@gmail.com</dd>
+    <dt>Spieldaten</dt><dd>Hobby-Fußball-Liga Graz (hflgraz.at)</dd></dl></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap"><b>Alles für <span>Grün-Weiß</span></b><span>© 2026 1. FC St. Peter · <a href="#kontakt">Kontakt</a> · <a href="mitglieder.html">Mitglieder-Login</a> · <a href="#verein">Nach oben</a></span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=new Date(),tday=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const pd=s=>{const [d,m,y]=s.split('.').map(Number);return new Date(y,m-1,d)};
+const ME=/st\.?\s*peter/i;
+const WD=['So','Mo','Di','Mi','Do','Fr','Sa'],MN=['Jänner','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const fd=d=>String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.';
+const nm=t=>ME.test(t)?'1. FC St. Peter':t;
+
+/* Menü markieren */
+const links=[...document.querySelectorAll('nav a[href^="#"]')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))})},{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(x=>io.observe(x));
+
+/* Trainingskalender 2027 */
+const Y=2027,dz=(m,d)=>new Date(Y,m-1,d),EV=[];
+for(let d=9;d<=30;d+=7)EV.push([dz(1,d),'k']);
+for(let d=6;d<=27;d+=7)EV.push([dz(2,d),'k']);
+for(let t=dz(3,4);t<=dz(10,14);t=new Date(t.getFullYear(),t.getMonth(),t.getDate()+7)){const f=t.getMonth()===4&&(t.getDate()===6||t.getDate()===27);EV.push([t,f?'f':'l'])}
+EV.push([dz(8,7),'t']);
+for(let d=18;d<=53;d+=7)EV.push([new Date(Y,9,d),'o']);
+EV.sort((a,b)=>a[0]-b[0]);
+const INF={k:['KICKIT','19:00–20:00'],l:['Sportland Steiermark','20:30–22:00'],f:['Feiertag, kein Training',''],t:['Turniertag',''],o:['KICKIT Augustinum','Termin folgt']};
+const nx=EV.find(e=>e[1]!=='f'&&e[1]!=='t'&&e[0]>=tday);
+let cal='';for(let m=0;m<12;m++){const es=EV.filter(e=>e[0].getMonth()===m);if(!es.length)continue;
+ cal+='<div class="cm"><h5>'+MN[m]+'</h5>'+es.map(e=>{const [d,k]=e,I=INF[k],c=(e===nx?'now ':'')+(d<tday?'past ':'')+(k==='f'?'fei':'');
+  return '<div class="ce '+c+'"><b>'+(k==='o'?'Wo. '+fd(d):WD[d.getDay()]+' '+fd(d))+'</b><span>'+I[0]+(I[1]?' · '+I[1]:'')+'</span></div>'}).join('')+'</div>'}
+$('cal').innerHTML=cal;
+if(nx){const [d,k]=nx,I=INF[k],n=Math.round((d-tday)/864e5);
+ $('ntr').innerHTML+='<div class="big">'+(k==='o'?'Woche ab '+fd(d)+Y:WD[d.getDay()]+', '+fd(d)+d.getFullYear())+'</div><small>'+I[0]+(I[1]?' · '+I[1]:'')+' · '+(n===0?'heute':n===1?'morgen':'in '+n+' Tagen')+'</small>'}
+else $('ntr').innerHTML+='<div class="big">Folgt</div>';
+if(nx){const [d,k]=nx,I=INF[k],n=Math.round((d-tday)/864e5);$('nxd').textContent=k==='o'?'Woche ab '+fd(d)+Y:WD[d.getDay()]+', '+fd(d)+d.getFullYear();$('nxw').textContent=I[0]+(I[1]?' · '+I[1]:'');$('nxi').textContent=n===0?'heute':n===1?'morgen':'in '+n+' Tagen'}else $('nxt').style.display='none';
+/* Jahresband */
+const yS=dz(1,1),span=new Date(Y+1,0,1)-yS,pc=d=>((d-yS)/span*100).toFixed(2);
+$('mon').innerHTML=['Jän','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'].map(m=>'<span>'+m+'</span>').join('');
+let bh=[[dz(1,4),dz(2,28),'s-k','KICKIT'],[dz(3,4),dz(10,15),'s-l','Sportland<span class="lg">&nbsp;Steiermark</span>'],[dz(10,16),dz(11,30),'s-o','Augustinum']].map(x=>'<div class="seg '+x[2]+'" style="left:'+pc(x[0])+'%;width:'+(pc(x[1])-pc(x[0])).toFixed(2)+'%">'+x[3]+'</div>').join('');
+bh+=[dz(5,6),dz(5,27)].map(d=>'<div class="gap" style="left:'+pc(d)+'%"></div>').join('')+'<div class="pin" style="left:'+pc(dz(8,7))+'%" title="Turniertag"></div>';
+if(tday>=yS&&tday<new Date(Y+1,0,1))bh+='<div class="today" style="left:'+pc(tday)+'%"></div>';
+$('trk').innerHTML=bh;
+
+/* Turnier-Countdown */
+const T=dz(8,7),days=Math.round((T-tday)/864e5);
+if(days>0)$('cd').textContent=days;else if(days===0){$('cd').textContent='Heute';$('cdl').textContent='ist Turniertag!'}
+const pics=[['t5','Mannschaft mit Fahne'],['t3','Turniertag 2026'],['t8','Turnier 2026'],['t7','Am Turnierstand'],['t1','Am Buffet'],['t2','Vor dem Anpfiff'],['t4','Am Spielfeldrand'],['t6','Gastteam']];
+$('gal').innerHTML=pics.map(p=>'<figure class="tint rv"><img src="img/'+p[0]+'.jpg" alt="'+p[1]+'" loading="lazy"></figure>').join('');
+
+/* Vorstand – Platzhalter */
+const SIL='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="36" r="20"/><path d="M10 100c0-24 18-40 40-40s40 16 40 40z"/></svg>';
+$('vgrid').innerHTML=['Obmann','Obmann-Stellvertreter','Kassier','Schriftführer'].map(r=>'<div class="vc rv"><div class="ph">'+SIL+'</div><div class="tx"><small>'+r+'</small><b>Name folgt</b></div></div>').join('');
+
+/* HFL-Daten */
+function logo(src,alt){return src?'<img src="'+esc(src)+'" alt="'+esc(alt)+'" loading="lazy">':''}
+function render(D){
+ const sp=(D.spiele||[]).map(g=>({...g,d:pd(g.datum)})).sort((a,b)=>a.d-b.d);
+ const done=sp.filter(g=>g.th!=null&&g.tg!=null),open=sp.filter(g=>(g.th==null||g.tg==null)&&g.d>=tday);
+ const n=open[0],m=$('match');
+ if(n){m.innerHTML='<span class="when">Nächstes Spiel · '+WD[n.d.getDay()]+', '+esc(n.datum)+(n.zeit?' · '+esc(n.zeit):'')+'</span><div class="vs"><div class="t">'+logo(n.logo_heim,n.heim)+'<b>'+esc(nm(n.heim))+'</b></div><div class="x">VS</div><div class="t">'+logo(n.logo_gast,n.gast)+'<b>'+esc(nm(n.gast))+'</b></div></div><div class="meta">'+(n.bewerb?'<span>'+esc(n.bewerb)+'</span>':'')+(n.ort?'<span>📍 '+esc(n.ort)+'</span>':'')+'</div>'}
+ else m.innerHTML='<span class="when">Saison 2027</span><div class="none"><b>Bald in der Liga II</b><p>Der Gegner folgt. Die Liga hat den Spielplan 2027 noch nicht veröffentlicht. Sobald er online ist, steht das nächste Spiel hier.</p></div>';
+ const l=done[done.length-1];
+ if(l){const home=ME.test(l.heim),us=home?l.th:l.tg,th=home?l.tg:l.th,r=us>th?'S':us<th?'N':'U';
+  $('last').innerHTML='<h4>Letztes Spiel</h4><div class="big"><span class="res '+r+'">'+r+'</span>'+esc(nm(l.heim))+' '+l.th+':'+l.tg+' '+esc(nm(l.gast))+'</div><small>'+esc(l.datum)+' · '+esc(l.bewerb||'')+'</small>'}
+ $('games').innerHTML=sp.slice().reverse().map(g=>{let sc='–:–',r='';if(g.th!=null&&g.tg!=null){sc=g.th+':'+g.tg;const home=ME.test(g.heim),us=home?g.th:g.tg,th=home?g.tg:g.th;r=us>th?'S':us<th?'N':'U'}
+  return '<div class="gm '+r+'"><span class="d">'+esc(g.datum)+'</span><div>'+(r?'<span class="res '+r+'">'+r+'</span>':'')+esc(nm(g.heim))+' – '+esc(nm(g.gast))+'<small>'+esc(g.bewerb||'')+'</small></div><span class="sc">'+sc+'</span></div>'}).join('');
+ const S=D.saison||{};
+ $('tabt').textContent=(S.liga||'')+' '+(S.jahr||'');
+ $('tab').innerHTML=(D.tabelle||[]).map(t=>'<tr class="'+(ME.test(t.team)?'me':'')+'"><td>'+t.platz+'</td><td><span class="tl">'+logo(t.logo,t.team)+esc(nm(t.team))+'</span></td><td class="n">'+t.sp+'</td><td class="n">'+t.s+'</td><td class="n">'+t.u+'</td><td class="n">'+t.n+'</td><td class="n">'+esc(t.tore)+'</td><td class="n"><b>'+t.pkt+'</b></td></tr>').join('');
+ if(S.platz){$('f-p').textContent=S.platz+'.';$('f-pl').textContent='Platz '+(S.liga||'')+' '+(S.jahr||'')}
+ const K=D.kader||[];$('f-k').textContent=K.length;
+ const GR=[['ab 1. Runde','Stammkader','seit Saisonstart spielberechtigt'],['ab 10. Runde','Verstärkung','ab der 10. Runde dazugekommen'],['ab nächster Saison','Neu ab 2027','spielberechtigt ab der neuen Saison']];
+ const card=k=>'<div class="pc rv"><span class="nr">'+esc(k.nr||'–')+'</span><div class="tint">'+(k.foto?'<img src="'+esc(k.foto)+'" alt="'+esc(k.name)+'" loading="lazy">':'')+'</div><div class="nm"><b>'+esc(k.name)+'</b><small>'+(k.spiele||0)+' Spiele · '+(k.tore||0)+' Tore'+(k.saisontore?' · <i>'+k.saisontore+' in '+esc(S.jahr||'')+'</i>':'')+'</small></div></div>';
+ $('groups').innerHTML=GR.map(g=>{const ks=K.filter(k=>k.gruppe===g[0]).sort((a,b)=>(+a.nr||99)-(+b.nr||99));return ks.length?'<div class="grp"><h3 class="rv">'+g[1]+' <span>'+ks.length+' Spieler, '+g[2]+'</span></h3><div class="cards">'+ks.map(card).join('')+'</div></div>':''}).join('');
+ $('stand').textContent='Daten: Hobby-Fußball-Liga Graz'+(D.stand?' · Stand '+new Date(D.stand).toLocaleString('de-AT',{dateStyle:'medium',timeStyle:'short'}):'');
+ reveal();
+}
+
+/* Einblenden beim Scrollen */
+let ob;
+function reveal(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));return}
+ ob=ob||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ob.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.rv:not(.in):not(.wt)').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('in');else{e.classList.add('wt');ob.observe(e)}});
+}
+document.documentElement.classList.add('js');
+reveal();
+fetch('data/hfl.json',{cache:'no-store'}).then(r=>r.json()).then(render).catch(()=>{$('match').innerHTML='<span class="when">Spielplan</span><div class="none"><b>Daten gerade nicht erreichbar</b><p>Alle Spiele findest du auf hflgraz.at.</p></div>'});
+
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('em').textContent);$('copy').textContent='Kopiert'}catch(e){$('copy').textContent='Bitte markieren'}setTimeout(()=>$('copy').textContent='Kopieren',2000)};
+}
+</script>
+</body>
+</html>
