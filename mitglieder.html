@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2e19">
+<title>Mitgliederbereich – 1. FC St. Peter</title>
+<meta name="claude:search" content="Klickbare Demo des Mitgliederbereichs eines Hobby-Fußballvereins: Login mit Rollen, Kassa mit Kontostand und offenen Posten, Belege einreichen, Mitgliederliste mit Beiträgen, Dokumente, Termine und Pinnwand. Grün-goldenes, eckiges Design, fürs Handy gebaut. Alle Daten sind Beispieldaten.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--g:#1b5e20;--gd:#0f2e19;--gm:#2e7d32;--gl:#e8f1e8;--bg:#f3f6f2;--gold:#c9a227;--goldl:#f6efd6;--txt:#17211a;--grau:#5f6b62;--linie:#d6dfd6;--rot:#b3261e;--rotl:#fbe9e7}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:0;line-height:1.05}
+h2{font-size:22px;margin:4px 0 12px}
+h3{font-size:16px;color:var(--g);margin:0 0 8px}
+a{color:var(--g)}
+button,input,select,textarea{font:inherit;color:inherit}
+.versteckt{display:none!important}
+
+/* Kopf */
+.kopf{position:sticky;top:0;z-index:20;background:var(--gd);color:#fff;border-bottom:3px solid var(--gold);padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;display:flex;align-items:center;gap:10px}
+.kopf img{width:38px;height:38px;object-fit:contain}
+.kopf .t{flex:1;min-width:0}
+.kopf .t b{display:block;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:17px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kopf .t span{font-size:12px;color:#b9cbbb}
+.chip{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 7px;background:var(--gold);color:#1a1a1a}
+.chip.g{background:var(--gl);color:var(--g)}
+.chip.r{background:var(--rotl);color:var(--rot)}
+.chip.o{background:var(--goldl);color:#6d5600}
+
+/* Navigation: unten am Handy, oben am PC */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--linie);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+.nav button{flex:1;border:0;background:none;padding:8px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--grau);cursor:pointer;min-width:0}
+.nav button svg{width:22px;height:22px}
+.nav button.an{color:var(--g);box-shadow:inset 0 3px 0 var(--gold)}
+main{max-width:980px;margin:0 auto;padding:16px 14px calc(90px + env(safe-area-inset-bottom))}
+@media(min-width:820px){
+  .nav{position:sticky;top:57px;bottom:auto;border-top:0;border-bottom:1px solid var(--linie);justify-content:center;padding:0}
+  .nav button{flex:0 0 auto;flex-direction:row;gap:7px;font-size:14px;padding:13px 16px}
+  .nav button svg{width:18px;height:18px}
+  .nav button.an{box-shadow:inset 0 -3px 0 var(--gold)}
+  main{padding-bottom:40px}
+}
+
+/* Bausteine */
+.karte{background:#fff;border:1px solid var(--linie);padding:16px;margin-bottom:14px}
+.karte.gruen{background:var(--g);color:#fff;border-color:var(--g)}
+.karte.gruen h3{color:var(--gold)}
+.raster{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);margin-bottom:14px}
+@media(min-width:820px){.raster{grid-template-columns:repeat(4,1fr)}}
+.kz{background:#fff;border:1px solid var(--linie);border-left:4px solid var(--g);padding:12px}
+.kz small{display:block;font-size:12px;color:var(--grau);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.kz b{display:block;font-family:Oswald,sans-serif;font-size:24px;margin-top:4px;white-space:nowrap}
+.kz.gold{border-left-color:var(--gold)} .kz.rot{border-left-color:var(--rot)} .kz.rot b{color:var(--rot)}
+.zeile{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--linie)}
+.zeile:first-child{border-top:0}
+.zeile .haupt{flex:1;min-width:0}
+.zeile .haupt>b{display:block}
+.zeile .klein,.klein{font-size:13px;color:var(--grau)}
+.betrag{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.betrag.ein{color:var(--gm)} .betrag.aus{color:var(--txt)}
+.datum{flex:0 0 52px;text-align:center;background:var(--gl);padding:6px 0;font-family:Oswald,sans-serif}
+.datum b{display:block;font-size:22px;line-height:1;color:var(--g)} .datum span{font-size:11px;text-transform:uppercase;color:var(--grau)}
+.post{border-left:3px solid var(--gold);padding:2px 0 2px 12px;margin:12px 0}
+.post p{margin:4px 0 0;white-space:pre-wrap}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:var(--g);color:#fff;font-weight:700;padding:12px 16px;cursor:pointer;text-decoration:none;font-size:15px;min-height:46px}
+.knopf:active{transform:translateY(1px)}
+.knopf.gold{background:var(--gold);color:#1a1a1a}
+.knopf.hell{background:var(--gl);color:var(--g)}
+.knopf.rand{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.knopf.mini{min-height:36px;padding:7px 11px;font-size:13px}
+.knopf.voll{width:100%}
+.knopf[disabled]{opacity:.55;cursor:wait}
+.links{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:620px){.links{grid-template-columns:1fr 1fr}}
+.feld{margin-bottom:12px}
+.feld label,.lbl{display:block;font-size:13px;font-weight:700;margin-bottom:5px;color:var(--gd)}
+.feld input,.feld select,.feld textarea{width:100%;border:1.5px solid var(--linie);background:#fff;padding:11px 12px;font-size:16px;border-radius:0;outline:none}
+.feld input:focus,.feld select:focus,.feld textarea:focus{border-color:var(--g)}
+.feld textarea{min-height:90px;resize:vertical}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wahl{display:grid;gap:8px}
+.wahl label{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--linie);padding:11px 12px;cursor:pointer;background:#fff;font-weight:500}
+.wahl label:has(input:checked){border-color:var(--g);background:var(--gl)}
+.wahl input{margin-top:3px;accent-color:var(--g);width:18px;height:18px;flex:0 0 18px}
+.wahl small{display:block;color:var(--grau);font-weight:400;font-size:13px}
+.haken{display:flex;gap:9px;align-items:center;font-weight:500;margin:6px 0 12px}
+.haken input{width:20px;height:20px;accent-color:var(--g)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags label{border:1.5px solid var(--linie);padding:6px 10px;font-size:14px;cursor:pointer;background:#fff;display:flex;gap:6px;align-items:center}
+.tags label:has(input:checked){border-color:var(--g);background:var(--gl);color:var(--g);font-weight:600}
+.tags input{accent-color:var(--g)}
+.hinweis{background:var(--goldl);border-left:4px solid var(--gold);padding:10px 12px;font-size:14px;margin-bottom:14px}
+.fehler{background:var(--rotl);border-left:4px solid var(--rot);color:var(--rot);padding:10px 12px;font-size:14px;margin:10px 0}
+.ok{background:var(--gl);border-left:4px solid var(--g);padding:12px;margin:10px 0}
+.leer{color:var(--grau);font-style:italic;padding:8px 0}
+.suche{width:100%;border:1.5px solid var(--linie);padding:11px 12px;font-size:16px;margin-bottom:10px;outline:none}
+.reiter{display:flex;gap:0;margin-bottom:12px;overflow-x:auto;border-bottom:1px solid var(--linie)}
+.reiter button{border:0;background:none;padding:10px 14px;font-weight:700;font-size:14px;color:var(--grau);cursor:pointer;white-space:nowrap}
+.reiter button.an{color:var(--g);box-shadow:inset 0 -3px 0 var(--gold)}
+.vorschau{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.vorschau div{width:70px;height:70px;background:var(--gl) center/cover;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--g);position:relative}
+.vorschau button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border:0;background:var(--rot);color:#fff;font-weight:700;cursor:pointer;line-height:1}
+.balken{display:flex;align-items:flex-end;gap:4px;height:110px;margin-top:8px}
+.balken div{flex:1;display:flex;gap:1px;align-items:flex-end;height:100%;position:relative}
+.balken i{flex:1;background:var(--gm);display:block;min-height:1px}
+.balken i.a{background:var(--gold)}
+.balken span{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:10px;color:var(--grau)}
+.legende{font-size:12px;color:var(--grau);margin-top:24px;display:flex;gap:14px}
+.legende i{display:inline-block;width:10px;height:10px;background:var(--gm);margin-right:4px}
+.legende i.a{background:var(--gold)}
+
+/* Login */
+.login{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--gd) 0,var(--gd) 260px,var(--bg) 260px)}
+.login .oben{text-align:center;color:#fff;padding:calc(env(safe-area-inset-top) + 34px) 20px 22px}
+.login .oben img{width:84px;height:84px;object-fit:contain}
+.login .oben h1{font-size:26px;margin-top:10px}
+.login .oben p{margin:4px 0 0;color:#b9cbbb;font-size:14px}
+.login .box{background:#fff;max-width:400px;width:calc(100% - 28px);margin:0 auto;padding:22px 20px;border-top:4px solid var(--gold);box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.login .unten{text-align:center;font-size:13px;color:var(--grau);padding:18px}
+.textknopf{border:0;background:none;color:var(--g);font-weight:700;cursor:pointer;padding:10px 0;text-decoration:underline}
+
+/* Dialog */
+.dlg{position:fixed;inset:0;background:rgba(10,25,14,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.dlg .in{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-top:4px solid var(--gold)}
+@media(min-width:620px){.dlg{align-items:center}}
+.dlg .zu{float:right;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--grau)}
+.lade{text-align:center;padding:40px 0;color:var(--grau)}
+.lade:before{content:"";display:block;width:30px;height:30px;margin:0 auto 10px;border:3px solid var(--gl);border-top-color:var(--g);border-radius:50%;animation:dreh 0.8s linear infinite}
+@keyframes dreh{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom));background:var(--gd);color:#fff;padding:11px 16px;z-index:60;font-weight:600;font-size:14px;max-width:90%;border-left:4px solid var(--gold)}
+table.liste{width:100%;border-collapse:collapse;font-size:14px}
+table.liste td,table.liste th{padding:8px 6px;border-bottom:1px solid var(--linie);text-align:left;vertical-align:top}
+table.liste th{font-size:12px;text-transform:uppercase;color:var(--grau);letter-spacing:.04em}
+</style>
+</head>
+<body>
+<div id="app"><div class="lade">Lädt …</div></div>
+
+<script>
+// Minimaler Apps-Script-Mock für Tests
+
+function chain(obj){ return new Proxy(obj,{get(t,p){ if(p in t) return t[p]; if(typeof p==='symbol') return undefined; return function(){ return proxy; }; }}); var proxy; }
+function mk(obj){ const p = new Proxy(obj,{get(t,k){ if(k in t) return t[k]; if(typeof k==='symbol') return undefined; return function(){ return p; }; }}); return p; }
+class RT { constructor(text,links){this.text=text;this.links=links||[];} getText(){return this.text} getLinkUrl(){return this.links[0]?this.links[0].url:null}
+  getRuns(){ return this.links.length? this.links.map(l=>({getLinkUrl:()=>l.url})) : [{getLinkUrl:()=>null}]; } }
+function rtBuilder(){ let text='', links=[]; const b={ setText(t){text=t;return b}, setLinkUrl(a,c,u){ if(typeof a==='string'){links=[{url:a}]} else links.push({url:u}); return b}, build(){return new RT(text,links)} }; return b; }
+class Sheet { constructor(name,ss){this.name=name;this.ss=ss;this.v=[];this.rt={};this.formUrl=null;}
+  getName(){return this.name} getParent(){return this.ss} getFormUrl(){return this.formUrl}
+  getLastRow(){ for(let i=this.v.length-1;i>=0;i--) if(this.v[i]&&this.v[i].some(x=>x!==''&&x!==null&&x!==undefined)) return i+1; return 0; }
+  getLastColumn(){ let m=0; this.v.forEach(r=>{ if(r) for(let j=r.length-1;j>=0;j--) if(r[j]!==''&&r[j]!==undefined){m=Math.max(m,j+1);break;} }); return m; }
+  getMaxRows(){ return Math.max(1000,this.v.length) } insertRowsAfter(){}
+  get(r,c){ return (this.v[r-1]&&this.v[r-1][c-1]!==undefined)?this.v[r-1][c-1]:''; }
+  set(r,c,x){ while(this.v.length<r) this.v.push([]); const row=this.v[r-1]; while(row.length<c) row.push(''); row[c-1]=x; }
+  getRange(r,c,nr,nc){ if(typeof r==='string'){ return mk({}); } nr=nr||1; nc=nc||1; const sh=this;
+    return mk({ getValues(){ const o=[]; for(let i=0;i<nr;i++){const row=[];for(let j=0;j<nc;j++) row.push(sh.get(r+i,c+j)); o.push(row);} return o; },
+      getValue(){ return sh.get(r,c) }, setValue(x){ for(let i=0;i<nr;i++)for(let j=0;j<nc;j++) sh.set(r+i,c+j,x); return this; },
+      setValues(a){ a.forEach((row,i)=>row.forEach((x,j)=>sh.set(r+i,c+j,x))); return this; },
+      getRichTextValues(){ const o=[]; for(let i=0;i<nr;i++){ const row=[]; for(let j=0;j<nc;j++) row.push(sh.rt[(r+i)+':'+(c+j)]||new RT(String(sh.get(r+i,c+j)))); o.push(row);} return o; },
+      getRichTextValue(){ return sh.rt[r+':'+c]||null }, setRichTextValue(x){ sh.rt[r+':'+c]=x; sh.set(r,c,x.text); return this; },
+      clearContent(){ for(let i=0;i<nr;i++)for(let j=0;j<nc;j++) sh.set(r+i,c+j,''); return this; },
+      insertCheckboxes(){ for(let i=0;i<nr;i++)for(let j=0;j<nc;j++) if(sh.get(r+i,c+j)==='') sh.set(r+i,c+j,false); return this; },
+      getRow(){return r}, getLastRow(){return r+nr-1}, getSheet(){return sh} }); }
+  getDataRange(){ return this.getRange(1,1,this.getLastRow(),this.getLastColumn()); }
+  appendRow(a){ const z=this.getLastRow()+1; a.forEach((x,j)=>this.set(z,j+1,x)); }
+  deleteRow(z){ this.v.splice(z-1,1); const n={}; for(const k in this.rt){ const [a,b]=k.split(':').map(Number); if(a<z) n[k]=this.rt[k]; else if(a>z) n[(a-1)+':'+b]=this.rt[k]; } this.rt=n; }
+  setFrozenRows(){} setColumnWidth(){} hideColumns(){} clearConditionalFormatRules(){} clear(){this.v=[];}
+}
+class SS { constructor(id,url){this.id=id;this.url=url;this.sheets=[];} getId(){return this.id} getUrl(){return this.url}
+  getSheetByName(n){return this.sheets.find(s=>s.name===n)||null} insertSheet(n,i){const s=new Sheet(n,this); if(i===undefined) this.sheets.push(s); else this.sheets.splice(i,0,s); return s;}
+  getSheets(){return this.sheets} deleteSheet(s){this.sheets=this.sheets.filter(x=>x!==s)} setActiveSheet(){} toast(){} }
+const files={}, folders={};
+let fid=0; function newId(){ return 'ID'+String(++fid).padStart(30,'x'); }
+function folder(name){ const id=newId(); const f={ id, name, getId(){return id}, getName(){return name}, getUrl(){return 'https://drive.google.com/drive/folders/'+id}, isTrashed(){return false},
+  createFile(blob){ const fid2=newId(); const file={ getId(){return fid2}, getUrl(){return 'https://drive.google.com/file/d/'+fid2+'/view'}, getBlob(){return blob}, getParents(){ let d=false; return {hasNext(){return !d}, next(){d=true;return f;}} }, setTrashed(){ file.trashed=true; } }; files[fid2]=file; return file; },
+  createFolder(n){ return folder(n); } }; folders[id]=f; return f; }
+const root=folder('root');
+function blob(bytes,typ,name){ return { getBytes(){return Array.from(bytes)}, getName(){return name}, getContentType(){return typ} }; }
+function setup(G){
+  const store={ props:{}, cache:{} };
+  G.mails=[];
+  G.SpreadsheetApp={ _active:null, _byUrl:{}, getActiveSpreadsheet(){return this._active}, openById(id){ return Object.values(this._byUrl).find(s=>s.id===id)||this._active; },
+    openByUrl(u){ const s=this._byUrl[u]; if(!s) throw new Error('nf'); return s; }, newRichTextValue: rtBuilder, newDataValidation(){ return mk({build(){return {}}}) }, flush(){},
+    BorderStyle:{SOLID:1}, getUi(){ return mk({}) } };
+  G.PropertiesService={ getScriptProperties(){ return { getProperty:k=>store.props[k]??null, setProperty:(k,v)=>{store.props[k]=String(v)}, deleteProperty:k=>{delete store.props[k]}, getProperties:()=>({...store.props}) }; } };
+  G.CacheService={ getScriptCache(){ return { get:k=>store.cache[k]??null, put:(k,v)=>{store.cache[k]=String(v)}, remove:k=>{delete store.cache[k]} }; } };
+  G.Utilities={ DigestAlgorithm:{SHA_256:'sha256'}, Charset:{UTF_8:'utf8'},
+    computeDigest(a,v){ return [1]; },
+    base64Encode(a){ let s=''; a.forEach(x=>s+=String.fromCharCode(x&255)); return btoa(s); }, base64Decode(s){ const b=atob(s); const o=new Array(b.length); for(let i=0;i<b.length;i++) o[i]=b.charCodeAt(i); return o; },
+    newBlob(d,typ,name){ const bytes = typeof d==='string'? Array.from(new TextEncoder().encode(d)) : d; return blob(bytes,typ,name); },
+    getUuid(){ return (crypto.randomUUID? crypto.randomUUID() : String(Math.random()).slice(2)+Date.now()) }, sleep(){},
+    formatDate(d,tz,f){ const p=n=>String(n).padStart(2,'0'); return f.replace('yyyy',d.getFullYear()).replace('MM',p(d.getMonth()+1)).replace('dd',p(d.getDate())).replace('HH',p(d.getHours())).replace('mm',p(d.getMinutes())).replace(/^u$/, String(d.getDay()||7)); } };
+  G.Session={ getEffectiveUser(){ return { getEmail(){ return 'verein@test.at' } }; } };
+  G.MailApp={ sendEmail(o){ G.mails.push(o); }, getRemainingDailyQuota(){return 100} };
+  G.LockService={ getScriptLock(){ return { waitLock(){}, tryLock(){return true}, releaseLock(){} }; } };
+  G.Logger={ log(x){ G.logs=(G.logs||[]); G.logs.push(String(x)); } };
+  G.ScriptApp={ getService(){ return { getUrl(){ return 'https://script.google.com/macros/s/TEST/exec' } }; }, getProjectTriggers(){return []} };
+  G.HtmlService={ createHtmlOutput(h){ return mk({ html:h, getContent(){return h} }); }, XFrameOptionsMode:{ALLOWALL:1} };
+  G.DriveApp={ getFileById(id){ const f=files[id]; if(!f) throw new Error('nf'); return f; }, getFolderById(id){ const f=folders[id]; if(!f) throw new Error('nf'); return f; },
+    getRootFolder(){return root}, getFoldersByName(n){ const l=Object.values(folders).filter(f=>f.name===n); let i=0; return {hasNext:()=>i<l.length, next:()=>l[i++]}; }, createFolder(n){ return folder(n); } };
+  return { store, SS, Sheet, RT, files, folder, root };
+}
+window.__MOCK={ setup };
+
+</script>
+<script>
+/**
+ * 1. FC St. Peter – Mitgliederbereich (Login mit Rollen und Rechten)
+ *
+ * EINRICHTEN (einmal):
+ *  1. Neue Google-Tabelle anlegen, Name z. B. „Mitgliederbereich 1. FC St. Peter“
+ *  2. Erweiterungen → Apps Script → diesen ganzen Code einfügen → speichern
+ *  3. Oben die Funktion „einrichten“ auswählen → Ausführen → Berechtigungen erlauben
+ *  4. Im Blatt „Einstellungen“ den Link zur Kassa-Tabelle eintragen
+ *  5. Bereitstellen → Neue Bereitstellung → Web-App, Ausführen als: Ich, Zugriff: Jeder
+ *
+ * Wer sich anmelden darf, steht im Blatt „Zugänge“. Was jede Rolle darf, steht im Blatt „Rechte“ (Häkchen).
+ * Passwörter stehen NICHT in der Tabelle, sondern verschlüsselt (gehasht) in den Skript-Eigenschaften.
+ */
+
+// ===== Grundwerte =====
+var MB_VEREIN = '1. FC St. Peter';
+var MB_MAIL_STANDARD = '1fcstpeter@gmail.com';
+var MB_MITGLIEDER_STANDARD = 'https://docs.google.com/spreadsheets/d/1CCqy-XL0IPWi-hE_Z3xuxjUPbJXBNX2qLsVTa5_QzPY/edit';
+var MB_ANTRAG_LINK = 'https://docs.google.com/forms/d/e/1FAIpQLSdXBIXVmu3op7tmGMDP4cjFD0uhECZFoFfLVbsuH8EeXkPKtw/viewform';
+var MB_IBAN = 'AT56 2081 5000 4519 1137';
+var MB_KONTOINHABER = '1.FC St.Peter';
+var MB_TZ = 'Europe/Vienna';
+
+var MB_BLATT = { zugaenge: 'Zugänge', rechte: 'Rechte', termine: 'Termine', pinnwand: 'Pinnwand', dokumente: 'Dokumente',
+                 einst: 'Einstellungen', protokoll: 'Protokoll' };
+var MB_E = {
+  mail: 'Vereins-E-Mail (bekommt Infos)',
+  kassa: 'Kassa-Tabelle (Link)',
+  mitglieder: 'Mitglieder-Tabelle (Link zur Antwort-Tabelle)',
+  ordner: 'Dokumente-Ordner (wird automatisch angelegt)',
+  link: 'Link zum Mitgliederbereich (wird beim Öffnen eingetragen)'
+};
+
+// Rollen = Spalten im Blatt „Rechte“. Weitere Rollen: einfach eine Spalte dazu.
+var MB_ROLLEN = ['Admin', 'Vorstand', 'Kassier', 'Spieler', 'Fan'];
+// [Schlüssel, Beschreibung, Admin, Vorstand, Kassier, Spieler, Fan]
+var MB_RECHTE = [
+  ['kontostand',          'Kontostand, Einnahmen und Ausgaben sehen',                      1, 1, 1, 0, 0],
+  ['buchungen',           'Alle Buchungen und Belege der Kassa sehen',                      1, 1, 1, 0, 0],
+  ['kassaBearbeiten',     'Offene Posten als überwiesen / eingegangen eintragen',          1, 0, 1, 0, 0],
+  ['belegEinreichen',     'Rechnung / Beleg einreichen (Ausgaben)',                         1, 1, 1, 1, 0],
+  ['einnahmen',           'Einnahmen eintragen',                                            1, 1, 1, 0, 0],
+  ['mitglieder',          'Mitgliederliste sehen (Name, Tätigkeit)',                        1, 1, 1, 1, 0],
+  ['kontakte',            'Telefon und E-Mail der Mitglieder sehen',                         1, 1, 1, 0, 0],
+  ['mitgliederBearbeiten','Telefon, E-Mail, Tätigkeit von Mitgliedern ändern',               1, 1, 0, 0, 0],
+  ['beitraege',           'Mitgliedsbeiträge sehen (wer hat bezahlt)',                       1, 1, 1, 0, 0],
+  ['beitraegeBearbeiten', 'Beitrag als bezahlt eintragen',                                   1, 0, 1, 0, 0],
+  ['dokumenteHochladen',  'Dokumente hochladen, Links eintragen, löschen',                   1, 1, 1, 0, 0],
+  ['pinnwandSchreiben',   'Pinnwand: Beiträge schreiben',                                    1, 1, 1, 0, 0],
+  ['termineSchreiben',    'Termine eintragen und löschen',                                   1, 1, 0, 0, 0],
+  ['zugaenge',            'Zugänge verwalten (Personen freischalten, Rollen vergeben)',      1, 0, 0, 0, 0]
+];
+
+var MB_LOGO = '';
+var MB_SEITE_HTML = "";
+
+// Kassa-Tabelle (gleiche Namen wie im Kassa-Skript)
+var KB = {
+  nr: 'Nr', datum: 'Belegdatum', art: 'Art', betrag: 'Betrag €', was: 'Was / wofür', partner: 'Geschäft / von wem',
+  von: 'Eingereicht von', weg: 'Zahlungsweg', status: 'Status', an: 'Überweisen an', iban: 'IBAN',
+  erlAm: 'Erledigt am', erlVon: 'Erledigt von', beleg: 'Beleg', eingereicht: 'Eingereicht am', mail: 'E-Mail', notiz: 'Notiz',
+  rechnr: 'Rechnungsnr. (Firma)', turnier: 'Turnier'
+};
+var KB_WEG = {
+  vorgestreckt: 'Privat vorgestreckt – Rückzahlung',
+  rechnung: 'Rechnung – an Firma überweisen',
+  bezahlt: 'Schon vom Vereinskonto bezahlt',
+  einnahme: 'Einnahme'
+};
+
+
+// =====================================================================================
+// 1. Einrichten (einmal ausführen)
+// =====================================================================================
+function einrichten() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) throw new Error('Bitte das Skript aus der Tabelle heraus öffnen: Erweiterungen → Apps Script.');
+  PropertiesService.getScriptProperties().setProperty('SS_ID', ss.getId());
+  var gruen = '#1b5e20';
+  var kopf = function (sh, werte, breiten) {
+    sh.getRange(1, 1, 1, werte.length).setValues([werte]).setBackground(gruen).setFontColor('#ffffff').setFontWeight('bold');
+    sh.setFrozenRows(1);
+    (breiten || []).forEach(function (b, i) { sh.setColumnWidth(i + 1, b); });
+  };
+
+  // Rechte
+  var r = ss.getSheetByName(MB_BLATT.rechte) || ss.insertSheet(MB_BLATT.rechte);
+  if (r.getLastRow() === 0) {
+    kopf(r, ['Schlüssel', 'Was darf man?'].concat(MB_ROLLEN), [130, 420, 90, 90, 90, 90, 90]);
+    r.getRange(2, 1, MB_RECHTE.length, 2 + MB_ROLLEN.length).setValues(MB_RECHTE.map(function (z) {
+      return z.slice(0, 2).concat(z.slice(2).map(function (x) { return x === 1; }));
+    }));
+    r.getRange(2, 3, MB_RECHTE.length, MB_ROLLEN.length).insertCheckboxes().setHorizontalAlignment('center');
+    r.getRange(2, 1, MB_RECHTE.length, 1).setFontColor('#999999');
+    r.getRange(2, 3, MB_RECHTE.length, 1).setBackground('#eeeeee');
+    r.getRange(MB_RECHTE.length + 3, 2).setValue('Admin darf immer alles. Häkchen setzen = Rolle darf das. Neue Rolle: rechts eine Spalte mit dem Namen dazu.')
+      .setFontColor('#777777').setFontStyle('italic');
+    r.hideColumns(1);
+  }
+
+  // Zugänge
+  var z = ss.getSheetByName(MB_BLATT.zugaenge) || ss.insertSheet(MB_BLATT.zugaenge, 0);
+  if (z.getLastRow() === 0) {
+    kopf(z, ['Name', 'E-Mail', 'Rolle', 'Aktiv', 'Letzter Login', 'Notiz'], [180, 240, 110, 70, 140, 260]);
+    var ich = Session.getEffectiveUser().getEmail();
+    z.getRange(2, 1, 1, 6).setValues([['Admin', ich, 'Admin', true, '', 'Hauptkonto des Vereins (kann sich nicht selbst sperren)']]);
+  }
+  mbZugaengeFormatieren_(ss);
+
+  // Termine
+  var t = ss.getSheetByName(MB_BLATT.termine) || ss.insertSheet(MB_BLATT.termine);
+  if (t.getLastRow() === 0) {
+    kopf(t, ['Datum', 'Uhrzeit', 'Was', 'Ort', 'Sichtbar für', 'Eingetragen von'], [100, 110, 260, 220, 160, 150]);
+    t.getRange(2, 1, 4, 6).setValues([
+      [new Date(2027, 0, 9, 12), '19:00–20:00', 'Training (Halle)', 'KICKIT', 'Alle', 'Vorlage'],
+      [new Date(2027, 2, 4, 12), '20:30–22:00', 'Erstes Training im Freien', 'LSZ Sportland Steiermark', 'Alle', 'Vorlage'],
+      [new Date(2027, 2, 31, 12), '', 'Mitgliedsbeitrag 2027 fällig', '', 'Spieler, Vorstand, Kassier', 'Vorlage'],
+      [new Date(2027, 7, 7, 12), 'ganztags', 'Vereinsturnier 2027', '', 'Alle', 'Vorlage']
+    ]);
+    t.getRange('A:A').setNumberFormat('dd.MM.yyyy');
+  }
+
+  // Pinnwand
+  var p = ss.getSheetByName(MB_BLATT.pinnwand) || ss.insertSheet(MB_BLATT.pinnwand);
+  if (p.getLastRow() === 0) {
+    kopf(p, ['Datum', 'Titel', 'Text', 'Von', 'Sichtbar für'], [130, 220, 480, 150, 160]);
+    p.getRange(2, 1, 1, 5).setValues([[new Date(), 'Willkommen im Mitgliederbereich!',
+      'Hier findest du ab jetzt alles an einem Ort: Termine, Dokumente, Belege einreichen und mehr. Fragen? Einfach dem Vorstand schreiben.',
+      'Vorstand', 'Alle']]);
+    p.getRange('A:A').setNumberFormat('dd.MM.yyyy HH:mm');
+    p.getRange('C:C').setWrap(true);
+  }
+
+  // Dokumente
+  var d = ss.getSheetByName(MB_BLATT.dokumente) || ss.insertSheet(MB_BLATT.dokumente);
+  if (d.getLastRow() === 0) {
+    kopf(d, ['Titel', 'Link', 'Kategorie', 'Sichtbar für', 'Hinzugefügt von', 'Hinzugefügt am'], [260, 320, 140, 180, 150, 120]);
+    d.getRange(2, 1, 1, 6).setValues([['Mitgliedsantrag (Online-Formular)', MB_ANTRAG_LINK, 'Formulare', 'Alle', 'Vorlage', new Date()]]);
+    d.getRange('F:F').setNumberFormat('dd.MM.yyyy');
+  }
+
+  // Einstellungen
+  var e = ss.getSheetByName(MB_BLATT.einst) || ss.insertSheet(MB_BLATT.einst);
+  if (e.getLastRow() === 0) {
+    kopf(e, ['Einstellung', 'Wert', 'Erklärung'], [330, 420, 420]);
+    e.getRange(2, 1, 5, 3).setValues([
+      [MB_E.mail, MB_MAIL_STANDARD, 'Bekommt eine Mail bei neuen Belegen und Anmelde-Codes für Probleme.'],
+      [MB_E.kassa, '', 'Die Kassa-Tabelle öffnen, Adresse oben im Browser kopieren und hier einfügen.'],
+      [MB_E.mitglieder, MB_MITGLIEDER_STANDARD, 'Antwort-Tabelle des Mitgliedsantrags (Google-Formular).'],
+      [MB_E.ordner, '', 'Hier landen hochgeladene Dokumente.'],
+      [MB_E.link, '', 'Diesen Link auf der Website als „Mitglieder-Login“ verlinken.']
+    ]);
+    e.getRange(2, 1, 5, 1).setFontWeight('bold');
+    e.getRange(2, 3, 5, 1).setFontColor('#777777').setWrap(true);
+  }
+
+  // Protokoll
+  var pr = ss.getSheetByName(MB_BLATT.protokoll) || ss.insertSheet(MB_BLATT.protokoll);
+  if (pr.getLastRow() === 0) {
+    kopf(pr, ['Zeitpunkt', 'Wer', 'Was'], [140, 220, 520]);
+    pr.getRange('A:A').setNumberFormat('dd.MM.yyyy HH:mm');
+  }
+
+  var leer = ss.getSheetByName('Tabellenblatt1') || ss.getSheetByName('Sheet1');
+  if (leer && leer.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(leer);
+  mbDokOrdner_();
+  ss.setActiveSheet(e);
+  Logger.log('Fertig! Jetzt: 1) Im Blatt „Einstellungen“ den Link zur Kassa-Tabelle eintragen. ' +
+             '2) Bereitstellen → Neue Bereitstellung → Web-App (Ausführen als: Ich, Zugriff: Jeder). ' +
+             '3) Den Web-App-Link öffnen und mit ' + Session.getEffectiveUser().getEmail() + ' → „Erstes Mal hier?“ ein Passwort festlegen.');
+}
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('🔐 Mitgliederbereich')
+    .addItem('Einladung an markierte Person(en) senden', 'einladungMarkierte')
+    .addItem('Einrichten / reparieren', 'einrichten')
+    .addToUi();
+}
+
+function mbZugaengeFormatieren_(ss) {
+  var z = ss.getSheetByName(MB_BLATT.zugaenge);
+  if (!z) return;
+  var rollen = mbRechteTabelle_().rollen;
+  z.getRange(2, 3, 300, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(rollen, true).setAllowInvalid(false).build());
+  z.getRange(2, 4, 300, 1).insertCheckboxes();
+  z.getRange('E:E').setNumberFormat('dd.MM.yyyy HH:mm');
+}
+
+/** Menü in der Tabelle: markierte Zeilen im Blatt „Zugänge“ bekommen eine Einladung per Mail. */
+function einladungMarkierte() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getActiveSheet(), ui = SpreadsheetApp.getUi();
+  if (sh.getName() !== MB_BLATT.zugaenge) { ui.alert('Bitte im Blatt „Zugänge“ die Zeile(n) der Person(en) markieren.'); return; }
+  var b = sh.getActiveRange(), n = 0;
+  for (var z = Math.max(b.getRow(), 2); z <= b.getLastRow(); z++) {
+    var w = sh.getRange(z, 1, 1, 4).getValues()[0];
+    if (String(w[1]).indexOf('@') > 0 && w[3] === true) { mbEinladungSenden_(String(w[1]).trim().toLowerCase(), String(w[0]), 'Tabelle'); n++; }
+  }
+  ui.alert(n ? n + ' Einladung(en) gesendet.' : 'Keine Einladung gesendet – E-Mail fehlt oder „Aktiv“ ist nicht angehakt.');
+}
+
+
+// =====================================================================================
+// 2. Web-App
+// =====================================================================================
+function doGet() {
+  try {
+    var url = ScriptApp.getService().getUrl();
+    var e = mbSS_().getSheetByName(MB_BLATT.einst);
+    if (url && e) { var zl = mbEinstZeile_(e, MB_E.link); if (String(e.getRange(zl, 2).getValue()) !== url) e.getRange(zl, 2).setValue(url); }
+  } catch (err) { /* egal */ }
+  return HtmlService.createHtmlOutput(MB_SEITE_HTML.replace('@@LOGO@@', MB_LOGO))
+    .setTitle('Mitgliederbereich – ' + MB_VEREIN)
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
+
+// =====================================================================================
+// 3. Anmelden, Passwort, Sitzung
+// =====================================================================================
+function mbLogin(email, pw, merken) {
+  email = mbMailSauber_(email);
+  var cache = CacheService.getScriptCache(), sperre = Number(cache.get('f:' + email) || 0);
+  if (sperre >= 5) throw new Error('Zu viele Versuche. Bitte in 15 Minuten nochmal probieren oder „Passwort vergessen“ verwenden.');
+  var p = mbPerson_(email), gespeichert = PropertiesService.getScriptProperties().getProperty('pw:' + email);
+  var ok = p && p.aktiv && gespeichert && mbHashPruefen_(String(pw || ''), gespeichert);
+  if (!ok) {
+    cache.put('f:' + email, String(sperre + 1), 900);
+    Utilities.sleep(700);
+    if (p && p.aktiv && !gespeichert) throw new Error('Für diese E-Mail gibt es noch kein Passwort. Bitte unten auf „Erstes Mal hier?“ tippen.');
+    throw new Error('E-Mail oder Passwort stimmt nicht.');
+  }
+  cache.remove('f:' + email);
+  return mbSitzungStarten_(p, merken);
+}
+
+/** Schickt einen 6-stelligen Code per Mail (erstes Mal / Passwort vergessen). */
+function mbCodeAnfordern(email) {
+  email = mbMailSauber_(email);
+  var cache = CacheService.getScriptCache();
+  if (cache.get('cz:' + email)) return { ok: true };   // höchstens alle 60 Sekunden
+  var p = mbPerson_(email);
+  if (p && p.aktiv) {
+    var code = mbCode_();
+    cache.put('c:' + email, code, 900); cache.put('ct:' + email, '0', 900); cache.put('cz:' + email, '1', 60);
+    MailApp.sendEmail({ to: email, name: MB_VEREIN, subject: 'Dein Code für den Mitgliederbereich: ' + code,
+      htmlBody: mbMailRahmen_('Hallo ' + mbEsc_(p.name) + ',<br><br>dein Code für den Mitgliederbereich lautet:' +
+        '<div style="font-size:30px;font-weight:bold;letter-spacing:6px;color:#1b5e20;margin:14px 0">' + code + '</div>' +
+        'Der Code gilt 15 Minuten. Gib ihn auf der Seite ein und leg dein Passwort fest.<br><br>' +
+        'Du hast das nicht angefordert? Dann kannst du diese Mail einfach ignorieren.') });
+    mbProtokoll_(email, 'Code angefordert');
+  } else {
+    Utilities.sleep(600);
+  }
+  return { ok: true };   // immer gleiche Antwort, damit niemand ausprobieren kann, welche Adressen es gibt
+}
+
+function mbPasswortSetzen(email, code, pw, merken) {
+  email = mbMailSauber_(email);
+  code = String(code || '').replace(/\D/g, '');
+  pw = String(pw || '');
+  if (pw.length < 8) throw new Error('Das Passwort braucht mindestens 8 Zeichen.');
+  var cache = CacheService.getScriptCache(), props = PropertiesService.getScriptProperties();
+  var versuche = Number(cache.get('ct:' + email) || 0);
+  if (versuche >= 5) throw new Error('Zu viele falsche Codes. Bitte einen neuen Code anfordern.');
+  var soll = cache.get('c:' + email), einl = props.getProperty('i:' + email), ok = false;
+  if (soll && code === soll) ok = true;
+  if (!ok && einl) { var t = einl.split('|'); if (code === t[0] && Number(t[1]) > Date.now()) ok = true; }
+  var p = mbPerson_(email);
+  if (!ok || !p || !p.aktiv) {
+    cache.put('ct:' + email, String(versuche + 1), 900);
+    Utilities.sleep(700);
+    throw new Error('Der Code stimmt nicht oder ist abgelaufen.');
+  }
+  props.setProperty('pw:' + email, mbHash_(pw));
+  props.deleteProperty('i:' + email);
+  cache.remove('c:' + email); cache.remove('ct:' + email); cache.remove('f:' + email);
+  mbProtokoll_(email, 'Passwort festgelegt');
+  return mbSitzungStarten_(p, merken);
+}
+
+function mbPasswortAendern(token, alt, neu) {
+  var p = mbSitzung_(token), props = PropertiesService.getScriptProperties();
+  if (!mbHashPruefen_(String(alt || ''), props.getProperty('pw:' + p.email) || '')) { Utilities.sleep(700); throw new Error('Das alte Passwort stimmt nicht.'); }
+  if (String(neu || '').length < 8) throw new Error('Das neue Passwort braucht mindestens 8 Zeichen.');
+  props.setProperty('pw:' + p.email, mbHash_(String(neu)));
+  mbProtokoll_(p.email, 'Passwort geändert');
+  return { ok: true };
+}
+
+function mbAbmelden(token) {
+  if (!token) return { ok: true };
+  CacheService.getScriptCache().remove('s:' + token);
+  PropertiesService.getScriptProperties().deleteProperty('t:' + token);
+  return { ok: true };
+}
+
+function mbSitzungStarten_(p, merken) {
+  var token = Utilities.getUuid() + Utilities.getUuid().replace(/-/g, '');
+  CacheService.getScriptCache().put('s:' + token, p.email, 21600);
+  var props = PropertiesService.getScriptProperties();
+  if (merken) props.setProperty('t:' + token, p.email + '|' + (Date.now() + 30 * 864e5));
+  mbAlteSitzungenWeg_(props);
+  var sh = mbSS_().getSheetByName(MB_BLATT.zugaenge);
+  if (sh && p.zeile) sh.getRange(p.zeile, 5).setValue(new Date());
+  mbProtokoll_(p.email, 'Angemeldet');
+  return { token: token };
+}
+
+function mbAlteSitzungenWeg_(props) {
+  var alle = props.getProperties(), jetzt = Date.now();
+  Object.keys(alle).forEach(function (k) {
+    if (k.indexOf('t:') === 0 && Number(String(alle[k]).split('|')[1]) < jetzt) props.deleteProperty(k);
+  });
+}
+
+/** Prüft bei JEDEM Aufruf: Sitzung gültig, Person noch aktiv; Rechte frisch aus dem Blatt „Rechte“. */
+function mbSitzung_(token) {
+  if (!token) throw new Error('ABGEMELDET');
+  var cache = CacheService.getScriptCache(), email = cache.get('s:' + token);
+  if (!email) {
+    var props = PropertiesService.getScriptProperties(), t = props.getProperty('t:' + token);
+    if (t) {
+      var teile = t.split('|');
+      if (Number(teile[1]) > Date.now()) { email = teile[0]; cache.put('s:' + token, email, 21600); }
+      else props.deleteProperty('t:' + token);
+    }
+  }
+  if (!email) throw new Error('ABGEMELDET');
+  var p = mbPerson_(email);
+  if (!p || !p.aktiv) throw new Error('ABGEMELDET');
+  p.rechte = mbRechteFuer_(p.rolle);
+  return p;
+}
+
+function mbDarf_(p, recht) {
+  if (!p.rechte[recht]) throw new Error('Dafür hast du keine Berechtigung.');
+}
+
+function mbPersonen_() {
+  var sh = mbSS_().getSheetByName(MB_BLATT.zugaenge);
+  if (!sh || sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, 6).getValues().map(function (r, i) {
+    return { zeile: i + 2, name: String(r[0]).trim(), email: mbMailSauber_(r[1]), rolle: String(r[2]).trim(), aktiv: r[3] === true,
+             letzter: r[4] instanceof Date ? mbDT_(r[4]) : '', notiz: String(r[5] || '') };
+  }).filter(function (p) { return p.email; });
+}
+
+function mbPerson_(email) {
+  email = mbMailSauber_(email);
+  return mbPersonen_().filter(function (p) { return p.email === email; })[0] || null;
+}
+
+function mbRechteTabelle_() {
+  var sh = mbSS_().getSheetByName(MB_BLATT.rechte);
+  var res = { rollen: MB_ROLLEN.slice(), liste: [], tab: {} };
+  if (!sh || sh.getLastRow() < 2) return res;
+  var w = sh.getRange(1, 1, sh.getLastRow(), sh.getLastColumn()).getValues();
+  res.rollen = w[0].slice(2).map(function (x) { return String(x).trim(); }).filter(String);
+  w.slice(1).forEach(function (r) {
+    var k = String(r[0]).trim();
+    if (!k) return;
+    res.liste.push({ key: k, text: String(r[1]) });
+    res.tab[k] = {};
+    res.rollen.forEach(function (rolle, i) { res.tab[k][rolle] = r[i + 2] === true; });
+  });
+  return res;
+}
+
+function mbRechteFuer_(rolle) {
+  var t = mbRechteTabelle_(), r = {};
+  MB_RECHTE.forEach(function (z) { r[z[0]] = rolle === 'Admin'; });
+  Object.keys(t.tab).forEach(function (k) { r[k] = rolle === 'Admin' || t.tab[k][rolle] === true; });
+  return r;
+}
+
+function mbHash_(pw) {
+  var salt = Utilities.getUuid();
+  return salt + ':' + mbHashMit_(pw, salt);
+}
+function mbHashMit_(pw, salt) {
+  var b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, salt + '|' + pw, Utilities.Charset.UTF_8);
+  var s = Utilities.newBlob(salt).getBytes();
+  for (var i = 0; i < 400; i++) b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, b.concat(s));
+  return Utilities.base64Encode(b);
+}
+function mbHashPruefen_(pw, gespeichert) {
+  var t = String(gespeichert || '').split(':');
+  if (t.length !== 2) return false;
+  return mbHashMit_(pw, t[0]) === t[1];
+}
+function mbCode_() { return String(100000 + Math.floor(Math.random() * 900000)); }
+
+
+// =====================================================================================
+// 4. Start (Übersicht nach dem Login)
+// =====================================================================================
+function mbStart(token) {
+  var p = mbSitzung_(token), r = p.rechte;
+  var res = { ich: { name: p.name, email: p.email, rolle: p.rolle }, rechte: r, verein: MB_VEREIN,
+              termine: mbTermine_(p), pinnwand: mbPinnwand_(p), kassa: null, kassaFehler: '', mitglieder: null,
+              links: { antrag: MB_ANTRAG_LINK }, rollen: mbRechteTabelle_().rollen, iban: MB_IBAN, kontoinhaber: MB_KONTOINHABER };
+  if (r.kontostand || r.kassaBearbeiten) {
+    try { var k = mbKassaAuswerten_(); res.kassa = { jahr: k.jahr, kontostand: k.kontostand, einnahmen: k.einnahmen, ausgaben: k.ausgaben,
+            offen: k.offen.length, offenSumme: k.offenSumme }; }
+    catch (err) { res.kassaFehler = String(err.message || err); }
+  }
+  if (r.mitglieder) { try { res.mitglieder = mbMitgliederLesen_().liste.length; } catch (err) { res.mitglieder = null; } }
+  if (r.zugaenge || r.kassaBearbeiten) { var e = mbEinst_(); res.links.kassaTabelle = e.kassa; res.links.mitgliederTabelle = r.zugaenge ? e.mitglieder : ''; res.links.verwaltung = r.zugaenge ? mbSS_().getUrl() : ''; }
+  return res;
+}
+
+function mbSichtbar_(text, rolle) {
+  if (rolle === 'Admin') return true;
+  var t = String(text || '').trim().toLowerCase();
+  if (!t || t === 'alle') return true;
+  return t.split(/[,;\/]+/).map(function (x) { return x.trim(); }).indexOf(String(rolle).toLowerCase()) >= 0;
+}
+
+function mbTermine_(p) {
+  var sh = mbSS_().getSheetByName(MB_BLATT.termine);
+  if (!sh || sh.getLastRow() < 2) return [];
+  var heute = new Date(); heute.setHours(0, 0, 0, 0);
+  return sh.getRange(2, 1, sh.getLastRow() - 1, 6).getValues().map(function (r, i) {
+    return { zeile: i + 2, d: r[0], zeit: String(r[1] || ''), was: String(r[2] || ''), ort: String(r[3] || ''), fuer: String(r[4] || '') };
+  }).filter(function (t) { return t.d instanceof Date && t.d >= heute && t.was && mbSichtbar_(t.fuer, p.rolle); })
+    .sort(function (a, b) { return a.d - b.d; }).slice(0, 30)
+    .map(function (t) { t.datum = mbD_(t.d); t.tag = Utilities.formatDate(t.d, MB_TZ, 'u'); t.iso = Utilities.formatDate(t.d, MB_TZ, 'yyyy-MM-dd'); delete t.d; return t; });
+}
+
+function mbPinnwand_(p) {
+  var sh = mbSS_().getSheetByName(MB_BLATT.pinnwand);
+  if (!sh || sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, 5).getValues().map(function (r, i) {
+    return { zeile: i + 2, d: r[0], titel: String(r[1] || ''), text: String(r[2] || ''), von: String(r[3] || ''), fuer: String(r[4] || '') };
+  }).filter(function (x) { return (x.titel || x.text) && mbSichtbar_(x.fuer, p.rolle); })
+    .sort(function (a, b) { return (b.d instanceof Date ? b.d : 0) - (a.d instanceof Date ? a.d : 0); }).slice(0, 20)
+    .map(function (x) { x.datum = x.d instanceof Date ? mbD_(x.d) : ''; delete x.d; return x; });
+}
+
+function mbPinnwandSchreiben(token, d) {
+  var p = mbSitzung_(token); mbDarf_(p, 'pinnwandSchreiben');
+  var titel = mbText_(d.titel, 120), text = mbText_(d.text, 3000), fuer = mbFuer_(d.fuer);
+  if (!titel && !text) throw new Error('Bitte Titel oder Text eingeben.');
+  mbSS_().getSheetByName(MB_BLATT.pinnwand).appendRow([new Date(), titel, text, p.name, fuer]);
+  mbProtokoll_(p.email, 'Pinnwand: ' + titel);
+  return mbPinnwand_(p);
+}
+
+function mbPinnwandLoeschen(token, zeile, titel) {
+  var p = mbSitzung_(token); mbDarf_(p, 'pinnwandSchreiben');
+  var sh = mbSS_().getSheetByName(MB_BLATT.pinnwand);
+  if (String(sh.getRange(zeile, 2).getValue()) !== String(titel)) throw new Error('Der Beitrag hat sich inzwischen geändert. Bitte neu laden.');
+  sh.deleteRow(zeile);
+  mbProtokoll_(p.email, 'Pinnwand gelöscht: ' + titel);
+  return mbPinnwand_(p);
+}
+
+function mbTerminSpeichern(token, d) {
+  var p = mbSitzung_(token); mbDarf_(p, 'termineSchreiben');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d.datum || '')) throw new Error('Datum fehlt.');
+  if (!mbText_(d.was)) throw new Error('Bitte angeben, was stattfindet.');
+  var t = d.datum.split('-');
+  mbSS_().getSheetByName(MB_BLATT.termine).appendRow([new Date(+t[0], +t[1] - 1, +t[2], 12), mbText_(d.zeit, 40), mbText_(d.was, 200), mbText_(d.ort, 200), mbFuer_(d.fuer), p.name]);
+  mbProtokoll_(p.email, 'Termin eingetragen: ' + d.datum + ' ' + d.was);
+  return mbTermine_(p);
+}
+
+function mbTerminLoeschen(token, zeile, was) {
+  var p = mbSitzung_(token); mbDarf_(p, 'termineSchreiben');
+  var sh = mbSS_().getSheetByName(MB_BLATT.termine);
+  if (String(sh.getRange(zeile, 3).getValue()) !== String(was)) throw new Error('Der Termin hat sich inzwischen geändert. Bitte neu laden.');
+  sh.deleteRow(zeile);
+  mbProtokoll_(p.email, 'Termin gelöscht: ' + was);
+  return mbTermine_(p);
+}
+
+function mbFuer_(liste) {
+  if (!liste || !liste.length || liste.indexOf('Alle') >= 0) return 'Alle';
+  var rollen = mbRechteTabelle_().rollen;
+  var ok = liste.filter(function (x) { return rollen.indexOf(x) >= 0; });
+  return ok.length ? ok.join(', ') : 'Alle';
+}
+
+
+// =====================================================================================
+// 5. Kassa (liest und schreibt in die Kassa-Tabelle)
+// =====================================================================================
+function mbKassa(token) {
+  var p = mbSitzung_(token);
+  if (!p.rechte.kontostand && !p.rechte.buchungen && !p.rechte.kassaBearbeiten) throw new Error('Dafür hast du keine Berechtigung.');
+  var k = mbKassaAuswerten_(), r = p.rechte;
+  var aus = function (x) {
+    return { nr: x.nr, datum: mbD_(x.datum), einnahme: x.einnahme, betrag: x.betrag, was: x.was, partner: x.partner, von: x.von,
+             weg: x.weg, status: x.status, an: x.an, iban: x.iban, erlAm: x.erlAm ? mbD_(x.erlAm) : '', erlVon: x.erlVon,
+             belege: x.belege, turnier: x.turnier, rechnr: x.rechnr, notiz: x.notiz };
+  };
+  return {
+    jahr: k.jahr, start: r.kontostand ? k.start : null, kontostand: r.kontostand ? k.kontostand : null,
+    einnahmen: r.kontostand ? k.einnahmen : null, ausgaben: r.kontostand ? k.ausgaben : null,
+    monE: r.kontostand ? k.monE : null, monA: r.kontostand ? k.monA : null,
+    turnier: r.kontostand ? { e: k.turnierE, a: k.turnierA } : null,
+    offen: (r.buchungen || r.kassaBearbeiten) ? k.offen.map(aus) : [], offenSumme: k.offenSumme, offenAnzahl: k.offen.length,
+    buchungen: r.buchungen ? k.alle.slice().reverse().slice(0, 300).map(aus) : [],
+    berechtigte: r.kassaBearbeiten ? k.berechtigte : [], anderesJahr: k.anderesJahr,
+    tabelle: r.kassaBearbeiten ? mbEinst_().kassa : ''
+  };
+}
+
+function mbKassaSS_() {
+  var link = mbEinst_().kassa;
+  if (!link) throw new Error('Die Kassa-Tabelle ist noch nicht verknüpft (Blatt „Einstellungen“ im Mitgliederbereich).');
+  try { return SpreadsheetApp.openByUrl(link); }
+  catch (err) { throw new Error('Die Kassa-Tabelle lässt sich nicht öffnen. Stimmt der Link im Blatt „Einstellungen“?'); }
+}
+
+function mbKassaEinst_(ss) {
+  var e = ss.getSheetByName('Einstellungen'), m = {}, ordner = '';
+  if (e && e.getLastRow() > 1) {
+    var w = e.getRange(1, 1, e.getLastRow(), 2).getValues(), rt = e.getRange(1, 2, e.getLastRow(), 1).getRichTextValues();
+    w.forEach(function (r, i) {
+      var k = String(r[0]).trim(); m[k] = r[1];
+      if (k.indexOf('Belege-Ordner') === 0 && rt[i][0] && rt[i][0].getLinkUrl()) ordner = rt[i][0].getLinkUrl();
+    });
+  }
+  var jahr = Number(m['Kassajahr']) || new Date().getFullYear();
+  return {
+    mail: String(m['Benachrichtigung an (E-Mail)'] || mbEinst_().mail || MB_MAIL_STANDARD).trim(),
+    berechtigte: ['Kontoberechtigt 1', 'Kontoberechtigt 2', 'Kontoberechtigt 3'].map(function (k) { return String(m[k] || '').trim(); }).filter(String),
+    jahr: jahr, start: Number(m['Kontostand am 1. Jänner (€)']) || 0,
+    bestaetigung: String(m['Bestätigungsmail an Einreicher (Ja/Nein)'] || 'Ja').trim().toLowerCase().indexOf('n') !== 0,
+    ordnerId: (String(ordner).match(/folders\/([\w-]+)/) || String(ordner).match(/id=([\w-]+)/) || [])[1] || ''
+  };
+}
+
+function mbKassaSpalten_(sh) {
+  var kopf = sh.getRange(1, 1, 1, Math.max(sh.getLastColumn(), 1)).getValues()[0].map(function (x) { return String(x).trim(); });
+  var sp = {};
+  Object.keys(KB).forEach(function (k) { var i = kopf.indexOf(KB[k]); if (i >= 0) sp[k] = i + 1; });
+  if (!sp.nr || !sp.betrag) throw new Error('Das Blatt „Buchungen“ in der Kassa-Tabelle hat nicht die erwarteten Spalten.');
+  return sp;
+}
+
+function mbKassaAuswerten_() {
+  var ss = mbKassaSS_(), cfg = mbKassaEinst_(ss), sh = ss.getSheetByName('Buchungen');
+  if (!sh) throw new Error('In der Kassa-Tabelle fehlt das Blatt „Buchungen“.');
+  var sp = mbKassaSpalten_(sh), n = sh.getLastRow() - 1;
+  var werte = n > 0 ? sh.getRange(2, 1, n, sh.getLastColumn()).getValues() : [];
+  var rich = (n > 0 && sp.beleg) ? sh.getRange(2, sp.beleg, n, 1).getRichTextValues() : [];
+  var r2 = function (v) { return Math.round(v * 100) / 100; };
+  var d = { jahr: cfg.jahr, start: cfg.start, berechtigte: cfg.berechtigte, alle: [], offen: [], einnahmen: 0, ausgaben: 0,
+            kontostand: cfg.start, monE: [0,0,0,0,0,0,0,0,0,0,0,0], monA: [0,0,0,0,0,0,0,0,0,0,0,0], anderesJahr: 0, turnierE: 0, turnierA: 0 };
+  werte.forEach(function (r, i) {
+    var g = function (k) { return sp[k] ? r[sp[k] - 1] : ''; };
+    var betrag = Number(g('betrag')) || 0;
+    if (!betrag) return;
+    var datum = g('datum') instanceof Date ? g('datum') : (g('eingereicht') instanceof Date ? g('eingereicht') : null);
+    if (!datum || datum.getFullYear() !== cfg.jahr) { d.anderesJahr++; return; }
+    var belege = [];
+    if (rich[i] && rich[i][0]) rich[i][0].getRuns().forEach(function (run) {
+      var u = run.getLinkUrl(); if (u) { var id = mbDriveId_(u); if (id) belege.push(id); }
+    });
+    var t = g('turnier');
+    var x = { nr: String(g('nr')), datum: datum, einnahme: String(g('art')).toLowerCase().indexOf('ein') === 0, betrag: betrag,
+              was: String(g('was')), partner: String(g('partner')), von: String(g('von')), weg: String(g('weg')),
+              status: String(g('status')).trim().toLowerCase() || 'erledigt', an: String(g('an') || g('partner')), iban: String(g('iban')),
+              erlAm: g('erlAm') instanceof Date ? g('erlAm') : null, erlVon: String(g('erlVon')), belege: belege,
+              turnier: t === true || String(t).toLowerCase() === 'ja' || String(t).toLowerCase() === 'true',
+              rechnr: String(g('rechnr')), notiz: String(g('notiz')) };
+    var m = datum.getMonth(), offen = x.status === 'offen';
+    if (x.einnahme) { d.einnahmen += betrag; d.monE[m] += betrag; if (!offen) d.kontostand += betrag; }
+    else { d.ausgaben += betrag; d.monA[m] += betrag; if (!offen) d.kontostand -= betrag; }
+    if (x.turnier) { if (x.einnahme) d.turnierE += betrag; else d.turnierA += betrag; }
+    if (offen) d.offen.push(x);
+    d.alle.push(x);
+  });
+  d.einnahmen = r2(d.einnahmen); d.ausgaben = r2(d.ausgaben); d.kontostand = r2(d.kontostand);
+  d.turnierE = r2(d.turnierE); d.turnierA = r2(d.turnierA); d.monE = d.monE.map(r2); d.monA = d.monA.map(r2);
+  d.offenSumme = r2(d.offen.reduce(function (s, x) { return s + (x.einnahme ? 0 : x.betrag); }, 0));
+  d.alle.sort(function (a, b) { return a.nr < b.nr ? -1 : a.nr > b.nr ? 1 : 0; });
+  return d;
+}
+
+/** Offenen Posten als überwiesen (Ausgabe) bzw. eingegangen (Einnahme) eintragen. */
+function mbKassaErledigen(token, nr, wer, datum) {
+  var p = mbSitzung_(token); mbDarf_(p, 'kassaBearbeiten');
+  wer = mbText_(wer, 80);
+  if (!wer) throw new Error('Bitte auswählen, wer überwiesen hat.');
+  var am = /^\d{4}-\d{2}-\d{2}$/.test(datum || '') ? new Date(datum + 'T12:00:00') : mbHeute_();
+  var ss = mbKassaSS_(), sh = ss.getSheetByName('Buchungen'), sp = mbKassaSpalten_(sh);
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  var w, z, einnahme;
+  try {
+    var n = sh.getLastRow() - 1;
+    var nrs = sh.getRange(2, sp.nr, n, 1).getValues().map(function (r) { return String(r[0]).trim(); });
+    var i = nrs.indexOf(String(nr).trim());
+    if (i < 0) throw new Error('Buchung ' + nr + ' nicht gefunden.');
+    z = i + 2;
+    w = sh.getRange(z, 1, 1, sh.getLastColumn()).getValues()[0];
+    if (String(w[sp.status - 1]).trim().toLowerCase() !== 'offen') throw new Error('Buchung ' + nr + ' ist schon erledigt.');
+    einnahme = String(w[sp.art - 1]).toLowerCase().indexOf('ein') === 0;
+    sh.getRange(z, sp.status).setValue(einnahme ? 'eingegangen' : 'überwiesen');
+    if (sp.erlAm) sh.getRange(z, sp.erlAm).setValue(am);
+    if (sp.erlVon) sh.getRange(z, sp.erlVon).setValue(wer);
+    SpreadsheetApp.flush();
+  } finally { lock.releaseLock(); }
+  var g = function (k) { return sp[k] ? w[sp[k] - 1] : ''; };
+  mbKassaVerlauf_(ss, nr, (einnahme ? 'Eingang am Konto bestätigt' : 'Überwiesen') + ' am ' + mbD_(am) + ' (über Mitgliederbereich, ' + p.name + ')',
+                  g('betrag'), g('an') || g('partner'), g('iban'), wer);
+  var cfg = mbKassaEinst_(ss);
+  if (!einnahme && cfg.bestaetigung && String(g('weg')) === KB_WEG.vorgestreckt && String(g('mail')).indexOf('@') > 0) {
+    try {
+      MailApp.sendEmail({ to: String(g('mail')).trim(), name: MB_VEREIN, subject: 'Geld überwiesen: ' + mbEuro_(g('betrag')) + ' (' + nr + ')',
+        htmlBody: mbMailRahmen_('Hallo ' + mbEsc_(g('von')) + ',<br><br>wir haben dir <b>' + mbEuro_(g('betrag')) + '</b> für „' + mbEsc_(g('was')) +
+          '“ am ' + mbD_(am) + ' überwiesen' + (g('iban') ? ' (auf ' + mbEsc_(g('iban')) + ')' : '') + '.<br><br>Danke fürs Vorstrecken!') });
+    } catch (err) { Logger.log(err); }
+  }
+  mbProtokoll_(p.email, 'Kassa ' + nr + ' als ' + (einnahme ? 'eingegangen' : 'überwiesen') + ' eingetragen (von ' + wer + ')');
+  return mbKassa(token);
+}
+
+/** Beleg / Rechnung / Einnahme einreichen – schreibt direkt ins Blatt „Buchungen“ der Kassa. */
+function mbBelegEinreichen(token, d) {
+  var p = mbSitzung_(token);
+  var art = KB_WEG[d.art] ? d.art : '';
+  if (art === 'einnahme') mbDarf_(p, 'einnahmen'); else mbDarf_(p, 'belegEinreichen');
+  var betrag = Math.round(Number(String(d.betrag).replace(',', '.')) * 100) / 100;
+  var dateien = d.dateien || [];
+  var fehler = !art ? 'Bitte auswählen, worum es geht.' : !(betrag > 0) ? 'Betrag fehlt.' : !mbText_(d.was) ? 'Bitte angeben, was es ist.' :
+    (art !== 'einnahme' && !dateien.length) ? 'Foto oder PDF der Rechnung fehlt.' :
+    ((art === 'vorgestreckt' || art === 'rechnung') && !mbIbanGueltig_(d.iban)) ? 'Die IBAN ist ungültig.' :
+    ((art === 'vorgestreckt' || art === 'rechnung') && !mbText_(d.inhaber)) ? 'Kontoinhaber fehlt.' :
+    dateien.length > 8 ? 'Höchstens 8 Dateien.' : '';
+  if (fehler) throw new Error(fehler);
+
+  var ss = mbKassaSS_(), cfg = mbKassaEinst_(ss), sh = ss.getSheetByName('Buchungen'), sp = mbKassaSpalten_(sh);
+  var datum = /^\d{4}-\d{2}-\d{2}$/.test(d.datum || '') ? new Date(d.datum + 'T12:00:00') : mbHeute_();
+  var lock = LockService.getScriptLock(); lock.waitLock(30000);
+  var nr, files = [], w = {};
+  try {
+    nr = mbKassaNaechsteNr_(sh, sp, datum.getFullYear());
+    files = mbBelegeSpeichern_(cfg, ss, dateien, nr, datum, betrag, p.name, d.was);
+    var notiz = ['über Mitgliederbereich'];
+    if (d.faellig) notiz.push('Zahlbar bis ' + String(d.faellig).split('-').reverse().join('.'));
+    if (art === 'einnahme' && d.eingang === 'nein') notiz.push('Geld kommt noch');
+    if (mbText_(d.notiz)) notiz.push(mbText_(d.notiz, 300));
+    var status = art === 'bezahlt' ? 'erledigt' : art === 'einnahme' ? (d.eingang === 'nein' ? 'offen' : 'eingegangen') : 'offen';
+    w = { nr: nr, datum: datum, art: art === 'einnahme' ? 'Einnahme' : 'Ausgabe', betrag: betrag, was: mbText_(d.was), partner: mbText_(d.partner),
+          von: p.name, weg: KB_WEG[art], status: status, an: (art === 'vorgestreckt' || art === 'rechnung') ? mbText_(d.inhaber) : '',
+          iban: (art === 'vorgestreckt' || art === 'rechnung') ? mbIbanSchoen_(d.iban) : '', erlAm: status === 'offen' ? '' : datum, erlVon: '',
+          beleg: '', eingereicht: new Date(), mail: p.email, notiz: notiz.join(' · '), rechnr: mbText_(d.referenz), turnier: d.turnier === true };
+    var breite = sh.getLastColumn(), reihe = [];
+    for (var c = 0; c < breite; c++) reihe.push('');
+    Object.keys(sp).forEach(function (k) { if (w[k] !== undefined) reihe[sp[k] - 1] = w[k]; });
+    var zeile = mbKassaLetzteZeile_(sh, sp) + 1;
+    if (zeile > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 50);
+    // Spalten mit vorhandenen Kästchen/Formaten nicht überschreiben, nur Werte setzen
+    sh.getRange(zeile, 1, 1, breite).setValues([reihe]);
+    if (sp.iban) sh.getRange(zeile, sp.iban).setNumberFormat('@').setValue(w.iban);
+    if (sp.beleg && files.length) {
+      var teile = files.map(function (f, i) { return files.length === 1 ? '📎 Beleg ansehen' : '📎 ' + (i + 1); });
+      var rt = SpreadsheetApp.newRichTextValue().setText(teile.join('  ')), pos = 0;
+      teile.forEach(function (t, i) { rt.setLinkUrl(pos, pos + t.length, files[i].getUrl()); pos += t.length + 2; });
+      sh.getRange(zeile, sp.beleg).setRichTextValue(rt.build());
+    }
+    SpreadsheetApp.flush();
+  } finally { lock.releaseLock(); }
+
+  mbKassaVerlauf_(ss, nr, 'Eingereicht über Mitgliederbereich: ' + KB_WEG[art] + (w.turnier ? ' (Turnier)' : '') + ' – ' + w.was, betrag, w.an || w.partner, w.iban, p.name);
+  try {
+    var zl = function (k, v) { return v ? '<tr><td style="color:#555;padding:3px 14px 3px 0;vertical-align:top">' + k + '</td><td><b>' + mbEsc_(v) + '</b></td></tr>' : ''; };
+    var anh = [], gr = 0;
+    files.forEach(function (f) { var b = f.getBlob(); gr += b.getBytes().length; if (gr < 18 * 1024 * 1024) anh.push(b); });
+    MailApp.sendEmail({ to: cfg.mail, name: 'Mitgliederbereich ' + MB_VEREIN,
+      subject: (art === 'einnahme' ? 'Neue Einnahme ' : 'Neuer Beleg ') + nr + ': ' + mbEuro_(betrag) + ' – ' + w.was,
+      htmlBody: mbMailRahmen_('<table style="font-size:14px">' + zl('Nr', nr) + zl('Art', KB_WEG[art]) + zl('Betrag', mbEuro_(betrag)) +
+        zl('Was', w.was) + zl('Geschäft / von wem', w.partner) + zl('Eingereicht von', p.name + ' (' + p.email + ')') +
+        zl('Überweisen an', w.an) + zl('IBAN', w.iban) + zl('Belegdatum', mbD_(datum)) + zl('Rechnungsnr.', w.rechnr) + zl('Notiz', w.notiz) +
+        zl('Turnier', w.turnier ? 'ja' : '') + '</table>'), attachments: anh });
+  } catch (err) { Logger.log('Info-Mail: ' + err); }
+  try {
+    if (cfg.bestaetigung && art !== 'einnahme') MailApp.sendEmail({ to: p.email, name: MB_VEREIN, subject: 'Beleg ' + nr + ' ist eingegangen',
+      htmlBody: mbMailRahmen_('Hallo ' + mbEsc_(p.name) + ',<br><br>dein Beleg <b>' + nr + '</b> über <b>' + mbEuro_(betrag) + '</b> („' + mbEsc_(w.was) + '“) ist in der Kassa.' +
+        (art === 'vorgestreckt' ? '<br><br>Wir überweisen dir das Geld auf ' + mbEsc_(w.iban) + ', sobald einer der Kontoberechtigten Zeit hat. Du bekommst dann eine Mail.' : '')) });
+  } catch (err) { Logger.log('Bestätigung: ' + err); }
+  mbProtokoll_(p.email, 'Beleg eingereicht: ' + nr + ' ' + mbEuro_(betrag) + ' ' + w.was);
+  mbMerkeKonto_(p.email, w.an, w.iban);
+
+  var text = art === 'vorgestreckt' ? 'Wir überweisen dir ' + mbEuro_(betrag) + ', sobald einer der Kontoberechtigten Zeit hat.'
+           : art === 'rechnung' ? 'Die Rechnung über ' + mbEuro_(betrag) + ' wird vom Vereinskonto überwiesen.'
+           : art === 'einnahme' ? 'Die Einnahme über ' + mbEuro_(betrag) + ' ist in der Kassa eingetragen.'
+           : 'Der Beleg über ' + mbEuro_(betrag) + ' ist abgelegt.';
+  return { nr: nr, text: text };
+}
+
+/** Letzte Bankverbindung pro Person merken, damit sie beim nächsten Mal schon drinsteht. */
+function mbMerkeKonto_(email, inhaber, iban) {
+  if (iban) PropertiesService.getScriptProperties().setProperty('k:' + email, JSON.stringify({ inhaber: inhaber, iban: iban }));
+}
+function mbMeinKonto(token) {
+  var p = mbSitzung_(token), k = PropertiesService.getScriptProperties().getProperty('k:' + p.email);
+  return k ? JSON.parse(k) : { inhaber: p.name, iban: '' };
+}
+
+function mbKassaNaechsteNr_(sh, sp, jahr) {
+  var max = 0, n = sh.getLastRow() - 1;
+  if (n > 0) sh.getRange(2, sp.nr, n, 1).getValues().forEach(function (r) {
+    var m = String(r[0]).match(/^(\d{4})-(\d+)$/);
+    if (m && Number(m[1]) === jahr) max = Math.max(max, Number(m[2]));
+  });
+  return jahr + '-' + ('00' + (max + 1)).slice(-3);
+}
+
+function mbKassaLetzteZeile_(sh, sp) {
+  var n = sh.getLastRow() - 1;
+  if (n < 1) return 1;
+  var w = sh.getRange(2, 1, n, sh.getLastColumn()).getValues();
+  for (var i = w.length - 1; i >= 0; i--) {
+    var r = w[i];
+    if (String(r[sp.nr - 1]).trim() || String(r[sp.betrag - 1]).trim() || (sp.was && String(r[sp.was - 1]).trim())) return i + 2;
+  }
+  return 1;
+}
+
+function mbBelegeSpeichern_(cfg, ss, liste, nr, datum, betrag, name, was) {
+  if (!liste.length) return [];
+  var ordner = null;
+  if (cfg.ordnerId) { try { ordner = DriveApp.getFolderById(cfg.ordnerId); } catch (err) { ordner = null; } }
+  if (!ordner) {
+    var it = DriveApp.getFoldersByName(MB_VEREIN + ' – Belege');
+    ordner = it.hasNext() ? it.next() : DriveApp.createFolder(MB_VEREIN + ' – Belege');
+  }
+  var kurz = function (s, n) { s = mbText_(s).replace(/\s+/g, ' '); return s.length > n ? s.slice(0, n - 1).trim() + '…' : s; };
+  var basis = (nr + ' ' + Utilities.formatDate(datum, MB_TZ, 'yyyy-MM-dd') + ' ' + mbEuro_(betrag) + ' ' + kurz(name, 30) + ' – ' + kurz(was, 40))
+    .replace(/[\\\/:*?"<>|\n\r]/g, '-');
+  return liste.map(function (f, i) {
+    var typ = String(f.typ || 'image/jpeg');
+    var endung = typ === 'application/pdf' ? 'pdf' : typ === 'image/png' ? 'png' : 'jpg';
+    return ordner.createFile(Utilities.newBlob(Utilities.base64Decode(f.daten), typ, basis + (liste.length > 1 ? ' (' + (i + 1) + ')' : '') + '.' + endung));
+  });
+}
+
+function mbKassaVerlauf_(ss, nr, was, betrag, an, iban, wer) {
+  var v = ss.getSheetByName('Verlauf');
+  if (v) v.appendRow([new Date(), String(nr || ''), was, Number(betrag) || '', an || '', iban || '', wer || '']);
+}
+
+
+// =====================================================================================
+// 6. Mitglieder (Antwort-Tabelle des Mitgliedsantrags)
+// =====================================================================================
+var MB_BEZ1 = 'Beitrag bezahlt am';
+var MB_BEZ2 = '2. Rate bezahlt am';
+
+function mbMitglieder(token) {
+  var p = mbSitzung_(token); mbDarf_(p, 'mitglieder');
+  var r = p.rechte, m = mbMitgliederLesen_();
+  var liste = m.liste.map(function (x) {
+    var o = { zeile: x.zeile, name: x.name, vorname: x.vorname, taetigkeit: x.taetigkeit, seit: x.seit };
+    if (r.kontakte) { o.telefon = x.telefon; o.mail = x.mail; }
+    if (r.beitraege) { o.beitrag = x.beitrag; o.art = x.art; o.betrag = x.betrag; o.bez1 = x.bez1; o.bez2 = x.bez2; o.offen = x.offen; }
+    return o;
+  });
+  var s = null;
+  if (r.beitraege) {
+    s = { erwartet: 0, bezahlt: 0, offen: 0 };
+    m.liste.forEach(function (x) { s.erwartet += x.betrag; s.bezahlt += x.bezahltBetrag; if (x.offen) s.offen++; });
+  }
+  return { liste: liste, summe: s, tabelle: r.zugaenge ? mbEinst_().mitglieder : '' };
+}
+
+function mbMitgliederSheet_() {
+  var link = mbEinst_().mitglieder;
+  if (!link) throw new Error('Die Mitglieder-Tabelle ist noch nicht verknüpft (Blatt „Einstellungen“).');
+  var ss;
+  try { ss = SpreadsheetApp.openByUrl(link); } catch (err) { throw new Error('Die Mitglieder-Tabelle lässt sich nicht öffnen. Stimmt der Link?'); }
+  return ss.getSheets().filter(function (s) { return s.getFormUrl(); })[0] || ss.getSheets()[0];
+}
+
+function mbMitgliederLesen_() {
+  var sh = mbMitgliederSheet_(), w = sh.getDataRange().getValues(), kopf = w[0].map(function (x) { return String(x).trim(); });
+  var spalten = function (anf) { var r = []; kopf.forEach(function (k, c) { for (var i = 0; i < anf.length; i++) if (k.indexOf(anf[i]) === 0) { r.push(c); break; } }); return r; };
+  var c = { v: spalten(['Vorname']), n: spalten(['Nachname']), t: spalten(['Telefon']), m: spalten(['E-Mail']), ta: spalten(['Tätigkeit', 'Funktion']),
+            b: spalten(['Mitgliedsbeitrag']), sp: spalten(['Freiwillige Spende']), e: spalten(['Eintrittsdatum', 'Dabei seit']),
+            z: spalten(['Zeitstempel', 'Timestamp']), b1: spalten([MB_BEZ1]), b2: spalten([MB_BEZ2]) };
+  var wert = function (r, l) { for (var i = 0; i < l.length; i++) { var x = r[l[i]]; if (x !== '' && x !== null && x !== undefined) return x; } return ''; };
+  var nachName = {};
+  w.slice(1).forEach(function (r, i) {
+    var vor = String(wert(r, c.v)).trim(), nach = String(wert(r, c.n)).trim();
+    if (!vor && !nach) return;
+    var beitrag = String(wert(r, c.b)), info = mbBeitragInfo_(beitrag, wert(r, c.sp));
+    var b1 = wert(r, c.b1), b2 = wert(r, c.b2);
+    var x = { zeile: i + 2, vorname: vor, name: (vor + ' ' + nach).trim(), telefon: String(wert(r, c.t)), mail: String(wert(r, c.m)).trim(),
+              taetigkeit: String(wert(r, c.ta)), seit: wert(r, c.e) instanceof Date ? Utilities.formatDate(wert(r, c.e), MB_TZ, 'MM/yyyy') : '',
+              beitrag: info.titel, art: info.art, betrag: info.betrag,
+              bez1: b1 instanceof Date ? mbD_(b1) : String(b1 || ''), bez2: b2 instanceof Date ? mbD_(b2) : String(b2 || '') };
+    x.bezahltBetrag = info.art === 'halb' ? (x.bez1 ? 100 : 0) + (x.bez2 ? 100 : 0) : (x.bez1 ? info.betrag : 0);
+    x.offen = info.betrag > 0 && x.bezahltBetrag < info.betrag;
+    nachName[x.name.toLowerCase()] = x;   // doppelt angemeldet: die neueste Zeile zählt
+  });
+  var liste = Object.keys(nachName).map(function (k) { return nachName[k]; })
+    .sort(function (a, b) { return a.name.localeCompare(b.name, 'de'); });
+  return { liste: liste, sheet: sh, kopf: kopf };
+}
+
+function mbBeitragInfo_(b, spende) {
+  if (b.indexOf('Training') >= 0) return { art: 'training', titel: '10 € pro Training', betrag: 0 };
+  if (b.indexOf('200 €') >= 0) return { art: 'jahr', titel: 'Jahresabo 200 €', betrag: 200 };
+  if (b.indexOf('180 €') >= 0) return { art: 'jahr', titel: 'Frühzahler 180 €', betrag: 180 };
+  if (b.indexOf('100 €') >= 0) return { art: 'halb', titel: 'Halbjahr 2 × 100 €', betrag: 200 };
+  if (b.indexOf('8 €') >= 0) return { art: 'unterstuetzer', titel: 'Unterstützer 8 €', betrag: 8 };
+  if (b.toLowerCase().indexOf('spende') >= 0) {
+    var s = Number(String(spende).replace('€', '').replace(',', '.').trim()) || 0;
+    return { art: 'spende', titel: 'Spende' + (s ? ' ' + s + ' €' : ''), betrag: s };
+  }
+  return { art: 'offen', titel: 'kein Beitrag gewählt', betrag: 0 };
+}
+
+/** Beitrag (oder 2. Rate) als bezahlt eintragen bzw. wieder austragen (datum leer). */
+function mbBeitragBezahlt(token, zeile, name, welche, datum) {
+  var p = mbSitzung_(token); mbDarf_(p, 'beitraegeBearbeiten');
+  var m = mbMitgliederLesen_(), sh = m.sheet, x = m.liste.filter(function (y) { return y.zeile === zeile; })[0];
+  if (!x || x.name !== name) throw new Error('Die Liste hat sich inzwischen geändert. Bitte neu laden.');
+  var titel = welche === 2 ? MB_BEZ2 : MB_BEZ1, c = m.kopf.indexOf(titel) + 1;
+  if (!c) { c = sh.getLastColumn() + 1; sh.getRange(1, c).setValue(titel).setFontWeight('bold'); }
+  var wert = /^\d{4}-\d{2}-\d{2}$/.test(datum || '') ? new Date(datum + 'T12:00:00') : '';
+  sh.getRange(zeile, c).setValue(wert).setNumberFormat('dd.MM.yyyy');
+  mbProtokoll_(p.email, titel + ' für ' + name + ': ' + (wert ? mbD_(wert) : 'gelöscht'));
+  return mbMitglieder(token);
+}
+
+/** Telefon, E-Mail oder Tätigkeit eines Mitglieds ändern. */
+function mbMitgliedAendern(token, zeile, name, d) {
+  var p = mbSitzung_(token); mbDarf_(p, 'mitgliederBearbeiten');
+  var m = mbMitgliederLesen_(), sh = m.sheet, x = m.liste.filter(function (y) { return y.zeile === zeile; })[0];
+  if (!x || x.name !== name) throw new Error('Die Liste hat sich inzwischen geändert. Bitte neu laden.');
+  var setze = function (anf, wert) {
+    for (var i = 0; i < m.kopf.length; i++) if (m.kopf[i].indexOf(anf) === 0) { sh.getRange(zeile, i + 1).setValue(mbText_(wert, 300)); return; }
+  };
+  if (d.telefon !== undefined) setze('Telefon', d.telefon);
+  if (d.mail !== undefined) setze('E-Mail', d.mail);
+  if (d.taetigkeit !== undefined) setze('Tätigkeit', d.taetigkeit);
+  mbProtokoll_(p.email, 'Mitglied geändert: ' + name);
+  return mbMitglieder(token);
+}
+
+
+// =====================================================================================
+// 7. Dokumente
+// =====================================================================================
+function mbDokumente(token) {
+  var p = mbSitzung_(token);
+  return { liste: mbDokListe_(p), rollen: mbRechteTabelle_().rollen };
+}
+
+function mbDokListe_(p) {
+  var sh = mbSS_().getSheetByName(MB_BLATT.dokumente);
+  if (!sh || sh.getLastRow() < 2) return [];
+  var ordnerId = mbDokOrdnerId_();
+  return sh.getRange(2, 1, sh.getLastRow() - 1, 6).getValues().map(function (r, i) {
+    var link = String(r[1] || '').trim(), id = mbDriveId_(link), eigen = false;
+    if (id && !/docs\.google\.com\/(document|spreadsheets|presentation|forms)/.test(link)) {
+      try { var f = DriveApp.getFileById(id), it = f.getParents(); while (it.hasNext()) if (it.next().getId() === ordnerId) eigen = true; } catch (err) { eigen = false; }
+    }
+    return { zeile: i + 2, titel: String(r[0] || ''), link: eigen ? '' : link, datei: eigen ? id : '', kategorie: String(r[2] || 'Allgemein'),
+             fuer: String(r[3] || 'Alle'), von: String(r[4] || ''), am: r[5] instanceof Date ? mbD_(r[5]) : '' };
+  }).filter(function (x) { return x.titel && (x.link || x.datei) && mbSichtbar_(x.fuer, p.rolle); });
+}
+
+function mbDokHochladen(token, d) {
+  var p = mbSitzung_(token); mbDarf_(p, 'dokumenteHochladen');
+  var titel = mbText_(d.titel, 150), link = mbText_(d.link, 500);
+  if (!titel) throw new Error('Titel fehlt.');
+  if (d.datei) {
+    if (String(d.datei.daten).length > 34 * 1024 * 1024) throw new Error('Die Datei ist zu groß (max. 25 MB).');
+    var f = mbDokOrdner_().createFile(Utilities.newBlob(Utilities.base64Decode(d.datei.daten), d.datei.typ || 'application/octet-stream',
+                                       String(d.datei.name || titel).replace(/[\\\/:*?"<>|]/g, '-')));
+    link = f.getUrl();
+  } else if (!/^https:\/\//.test(link)) throw new Error('Bitte eine Datei auswählen oder einen Link (https://…) eingeben.');
+  mbSS_().getSheetByName(MB_BLATT.dokumente).appendRow([titel, link, mbText_(d.kategorie, 60) || 'Allgemein', mbFuer_(d.fuer), p.name, new Date()]);
+  mbProtokoll_(p.email, 'Dokument hinzugefügt: ' + titel);
+  return mbDokumente(token);
+}
+
+function mbDokLoeschen(token, zeile, titel) {
+  var p = mbSitzung_(token); mbDarf_(p, 'dokumenteHochladen');
+  var sh = mbSS_().getSheetByName(MB_BLATT.dokumente), w = sh.getRange(zeile, 1, 1, 2).getValues()[0];
+  if (String(w[0]) !== String(titel)) throw new Error('Die Liste hat sich inzwischen geändert. Bitte neu laden.');
+  var id = mbDriveId_(String(w[1]));
+  if (id) { try { var f = DriveApp.getFileById(id), it = f.getParents(), oid = mbDokOrdnerId_(); while (it.hasNext()) if (it.next().getId() === oid) f.setTrashed(true); } catch (err) { /* fremde Datei: nur Eintrag löschen */ } }
+  sh.deleteRow(zeile);
+  mbProtokoll_(p.email, 'Dokument gelöscht: ' + titel);
+  return mbDokumente(token);
+}
+
+/** Datei über den Mitgliederbereich herunterladen (die Datei selbst bleibt privat im Vereins-Drive). */
+function mbDatei(token, id) {
+  var p = mbSitzung_(token), erlaubt = false;
+  erlaubt = mbDokListe_(p).some(function (x) { return x.datei === id; });
+  if (!erlaubt && p.rechte.buchungen) {
+    try { erlaubt = mbKassaAuswerten_().alle.some(function (x) { return x.belege.indexOf(id) >= 0; }); } catch (err) { erlaubt = false; }
+  }
+  if (!erlaubt) throw new Error('Diese Datei darfst du nicht öffnen.');
+  var b = DriveApp.getFileById(id).getBlob();
+  if (b.getBytes().length > 25 * 1024 * 1024) throw new Error('Die Datei ist zu groß für den Download hier.');
+  return { name: b.getName(), typ: b.getContentType(), daten: Utilities.base64Encode(b.getBytes()) };
+}
+
+function mbDokOrdnerId_() {
+  return PropertiesService.getScriptProperties().getProperty('DOK_ORDNER') || '';
+}
+
+function mbDokOrdner_() {
+  var props = PropertiesService.getScriptProperties(), id = props.getProperty('DOK_ORDNER'), o = null;
+  if (id) { try { o = DriveApp.getFolderById(id); if (o.isTrashed()) o = null; } catch (err) { o = null; } }
+  if (!o) {
+    var ss = mbSS_(), eltern = DriveApp.getFileById(ss.getId()).getParents();
+    o = (eltern.hasNext() ? eltern.next() : DriveApp.getRootFolder()).createFolder(MB_VEREIN + ' – Mitgliederbereich Dokumente');
+    props.setProperty('DOK_ORDNER', o.getId());
+    var e = ss.getSheetByName(MB_BLATT.einst);
+    if (e) e.getRange(mbEinstZeile_(e, MB_E.ordner), 2).setRichTextValue(SpreadsheetApp.newRichTextValue().setText('📁 ' + o.getName()).setLinkUrl(o.getUrl()).build());
+  }
+  return o;
+}
+
+
+// =====================================================================================
+// 8. Zugänge verwalten (nur mit Recht „zugaenge“)
+// =====================================================================================
+function mbZugaenge(token) {
+  var p = mbSitzung_(token); mbDarf_(p, 'zugaenge');
+  var props = PropertiesService.getScriptProperties().getProperties(), t = mbRechteTabelle_();
+  return {
+    personen: mbPersonen_().map(function (x) { x.hatPasswort = !!props['pw:' + x.email]; x.ich = x.email === p.email; return x; }),
+    rollen: t.rollen, rechte: t.liste.map(function (r) { return { key: r.key, text: r.text, rollen: t.tab[r.key] }; })
+  };
+}
+
+function mbZugangSpeichern(token, d) {
+  var p = mbSitzung_(token); mbDarf_(p, 'zugaenge');
+  var email = mbMailSauber_(d.email), name = mbText_(d.name, 80), rolle = String(d.rolle || '');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error('Bitte eine gültige E-Mail-Adresse eingeben.');
+  if (!name) throw new Error('Name fehlt.');
+  if (mbRechteTabelle_().rollen.indexOf(rolle) < 0) throw new Error('Unbekannte Rolle.');
+  if (email === p.email && (rolle !== p.rolle || d.aktiv === false)) throw new Error('Deine eigene Rolle kannst du hier nicht ändern.');
+  var sh = mbSS_().getSheetByName(MB_BLATT.zugaenge), alt = mbPerson_(email);
+  if (alt) sh.getRange(alt.zeile, 1, 1, 4).setValues([[name, email, rolle, d.aktiv !== false]]);
+  else sh.appendRow([name, email, rolle, d.aktiv !== false, '', 'angelegt von ' + p.name]);
+  mbZugaengeFormatieren_(mbSS_());
+  if (!alt && d.einladen) mbEinladungSenden_(email, name, p.name);
+  if (d.aktiv === false) {   // gesperrt: Passwort löschen
+    PropertiesService.getScriptProperties().deleteProperty('pw:' + email);
+  }
+  mbProtokoll_(p.email, (alt ? 'Zugang geändert: ' : 'Zugang angelegt: ') + name + ' (' + email + ') als ' + rolle + (d.aktiv === false ? ', gesperrt' : ''));
+  return mbZugaenge(token);
+}
+
+function mbEinladen(token, email) {
+  var p = mbSitzung_(token); mbDarf_(p, 'zugaenge');
+  var x = mbPerson_(email);
+  if (!x || !x.aktiv) throw new Error('Diese Person ist nicht (aktiv) eingetragen.');
+  mbEinladungSenden_(x.email, x.name, p.name);
+  return { ok: true };
+}
+
+function mbEinladungSenden_(email, name, von) {
+  var code = mbCode_();
+  PropertiesService.getScriptProperties().setProperty('i:' + email, code + '|' + (Date.now() + 14 * 864e5));
+  var url = '';
+  try { url = ScriptApp.getService().getUrl() || mbEinst_().link; } catch (err) { url = mbEinst_().link; }
+  MailApp.sendEmail({ to: email, name: MB_VEREIN, subject: 'Dein Zugang zum Mitgliederbereich – ' + MB_VEREIN,
+    htmlBody: mbMailRahmen_('Hallo ' + mbEsc_(name) + ',<br><br>du hast ab jetzt Zugang zum Mitgliederbereich des ' + MB_VEREIN + '.<br><br>' +
+      '<b>So geht’s:</b><br>1. Link öffnen: <a href="' + url + '" style="color:#1b5e20;font-weight:bold">Mitgliederbereich</a><br>' +
+      '2. Auf „Erstes Mal hier?“ tippen<br>3. Deine E-Mail (' + mbEsc_(email) + ') und diesen Code eingeben:' +
+      '<div style="font-size:30px;font-weight:bold;letter-spacing:6px;color:#1b5e20;margin:14px 0">' + code + '</div>' +
+      '4. Eigenes Passwort festlegen – fertig.<br><br>Der Code gilt 14 Tage. Tipp: Seite am Handy zum Startbildschirm hinzufügen.') });
+  mbProtokoll_(String(von), 'Einladung gesendet an ' + email);
+}
+
+
+// =====================================================================================
+// 9. Hilfsfunktionen
+// =====================================================================================
+function mbSS_() {
+  var ss = null;
+  try { ss = SpreadsheetApp.getActiveSpreadsheet(); } catch (err) { ss = null; }
+  if (ss) return ss;
+  var id = PropertiesService.getScriptProperties().getProperty('SS_ID');
+  if (!id) throw new Error('Der Mitgliederbereich ist noch nicht eingerichtet (Funktion „einrichten“ ausführen).');
+  return SpreadsheetApp.openById(id);
+}
+
+function mbEinstZeile_(e, label) {
+  var w = e.getRange(1, 1, Math.max(e.getLastRow(), 1), 1).getValues();
+  for (var i = 0; i < w.length; i++) if (String(w[i][0]).trim() === label) return i + 1;
+  var z = e.getLastRow() + 1; e.getRange(z, 1).setValue(label).setFontWeight('bold'); return z;
+}
+
+function mbEinst_() {
+  var e = mbSS_().getSheetByName(MB_BLATT.einst), m = {};
+  if (e && e.getLastRow() > 1) e.getRange(2, 1, e.getLastRow() - 1, 2).getValues().forEach(function (r) { m[String(r[0]).trim()] = String(r[1] || '').trim(); });
+  return { mail: m[MB_E.mail] || MB_MAIL_STANDARD, kassa: m[MB_E.kassa] || '', mitglieder: m[MB_E.mitglieder] || '', link: m[MB_E.link] || '' };
+}
+
+function mbProtokoll_(wer, was) {
+  try { var sh = mbSS_().getSheetByName(MB_BLATT.protokoll); if (sh) sh.appendRow([new Date(), wer, was]); } catch (err) { Logger.log(err); }
+}
+
+function mbMailRahmen_(inhalt) {
+  return '<div style="font-family:Arial,sans-serif;font-size:15px;color:#1a1a1a;max-width:560px">' +
+    '<div style="background:#1b5e20;color:#fff;padding:14px 18px;font-weight:bold;font-size:17px;border-bottom:4px solid #c9a227">' + MB_VEREIN + ' · Mitgliederbereich</div>' +
+    '<div style="padding:18px">' + inhalt + '</div></div>';
+}
+
+function mbDriveId_(url) {
+  var m = String(url || '').match(/\/d\/([\w-]{20,})/) || String(url || '').match(/[?&]id=([\w-]{20,})/);
+  return m ? m[1] : '';
+}
+function mbMailSauber_(s) { return String(s || '').trim().toLowerCase(); }
+function mbText_(s, max) { return String(s === null || s === undefined ? '' : s).trim().slice(0, max || 500); }
+function mbEsc_(x) { return String(x === null || x === undefined ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function mbEuro_(v) { v = Number(v) || 0; var s = Math.abs(v).toFixed(2).split('.'); return (v < 0 ? '−' : '') + s[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + s[1] + ' €'; }
+function mbD_(d) { return d instanceof Date ? Utilities.formatDate(d, MB_TZ, 'dd.MM.yyyy') : String(d || ''); }
+function mbDT_(d) { return d instanceof Date ? Utilities.formatDate(d, MB_TZ, 'dd.MM.yyyy HH:mm') : String(d || ''); }
+function mbHeute_() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12); }
+function mbIbanSauber_(s) { return String(s || '').replace(/[^0-9A-Za-z]/g, '').toUpperCase(); }
+function mbIbanSchoen_(s) { return mbIbanSauber_(s).replace(/(.{4})/g, '$1 ').trim(); }
+function mbIbanGueltig_(s) {
+  var i = mbIbanSauber_(s);
+  if (!/^[A-Z]{2}[0-9]{2}[A-Z0-9]{10,30}$/.test(i)) return false;
+  var r = i.slice(4) + i.slice(0, 4), rest = 0;
+  for (var k = 0; k < r.length; k++) {
+    var c = r.charCodeAt(k), v = c >= 65 ? String(c - 55) : r[k];
+    for (var j = 0; j < v.length; j++) rest = (rest * 10 + Number(v[j])) % 97;
+  }
+  return rest === 1;
+}
+
+</script>
+<script>
+// Demo-Daten: läuft im Browser, nichts wird gespeichert (Neu laden = alles zurück)
+(function () {
+  var G = window, M = window.__MOCK.setup(G);
+  // schnelles Demo-Hashing statt 400× SHA-256
+  G.mbHashMit_ = function (pw, salt) { var h = 5381, s = salt + '|' + pw; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return String(h); };
+  var mb = new M.SS('MBID', 'https://docs.google.com/spreadsheets/d/MBID/edit'); mb.insertSheet('Tabellenblatt1');
+  G.SpreadsheetApp._active = mb;
+  var mbFile = M.root.createFile(G.Utilities.newBlob('x', 't', 'mb'));
+  var orig = G.DriveApp.getFileById; G.DriveApp.getFileById = function (id) { return id === 'MBID' ? mbFile : orig(id); };
+  var j = new Date().getFullYear() + (new Date().getMonth() === 11 ? 1 : 0);
+  var D = function (m, t) { return new Date(j, m, t, 12); };
+  // Kassa-Tabelle
+  var kassa = new M.SS('KID', 'https://docs.google.com/spreadsheets/d/KID/edit');
+  var SP = ['Nr','Belegdatum','Art','Betrag €','Was / wofür','Geschäft / von wem','Eingereicht von','Zahlungsweg','Status','Überweisen an','IBAN','Erledigt am','Erledigt von','Beleg','Eingereicht am','E-Mail','Notiz','Rechnungsnr. (Firma)','Turnier'];
+  var bu = kassa.insertSheet('Buchungen'); bu.getRange(1, 1, 1, SP.length).setValues([SP]);
+  var ordner = M.folder('1. FC St. Peter – Belege');
+  var R = 'Rechnung – an Firma überweisen', V = 'Privat vorgestreckt – Rückzahlung', E = 'Einnahme', B = 'Schon vom Vereinskonto bezahlt';
+  var rows = [
+    [D(0, 5), 'Ausgabe', 437.36, 'KICKIT Halle Jänner–Februar (8 Termine)', 'KICKIT', 'Kassier Demo', R, 'überwiesen', 'KICKIT GmbH', 'AT12 2011 1000 0000 1234', D(0, 8), 'Manu'],
+    [D(0, 12), 'Einnahme', 200, 'Mitgliedsbeitrag Jahresabo', 'Max Muster', 'Kassier Demo', E, 'eingegangen', '', '', D(0, 12), ''],
+    [D(0, 14), 'Einnahme', 180, 'Mitgliedsbeitrag Frühzahler', 'Tom Kettenbach', 'Kassier Demo', E, 'eingegangen', '', '', D(0, 14), ''],
+    [D(0, 20), 'Einnahme', 250, 'Sponsor Silber-Paket', 'Bäckerei (Beispiel)', 'Vorstand Demo', E, 'eingegangen', '', '', D(0, 22), ''],
+    [D(1, 2), 'Ausgabe', 89.90, '10 Trainingsbälle', 'Sport 2000', 'Max Muster', V, 'offen', 'Max Muster', 'AT61 1904 3002 3457 3201', '', ''],
+    [D(1, 3), 'Ausgabe', 150, 'Ligabeitrag HFL', 'HFL Graz', 'Vorstand Demo', R, 'offen', 'Hobbyfußballliga Graz', 'AT48 3800 0000 0123 4567', '', ''],
+    [D(1, 6), 'Ausgabe', 35, 'Schiedsrichter Testspiel', 'Schiri', 'Kassier Demo', B, 'erledigt', '', '', D(1, 6), '']
+  ];
+  rows.forEach(function (r, i) {
+    var nr = j + '-' + ('00' + (i + 1)).slice(-3);
+    bu.getRange(2 + i, 1, 1, 19).setValues([[nr, r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9], r[10], r[11], '', r[0], '', '', '', i === 3]]);
+    if (r[1] === 'Ausgabe') {
+      var f = ordner.createFile(G.Utilities.newBlob('Demo-Beleg', 'application/pdf', nr + '.pdf'));
+      bu.getRange(2 + i, 14).setRichTextValue(G.SpreadsheetApp.newRichTextValue().setText('📎 Beleg ansehen').setLinkUrl(f.getUrl()).build());
+    }
+  });
+  var ke = kassa.insertSheet('Einstellungen');
+  ke.getRange(1, 1, 9, 2).setValues([['Einstellung', 'Wert'], ['Benachrichtigung an (E-Mail)', 'verein@beispiel.at'], ['Kontoberechtigt 1', 'Manu'], ['Kontoberechtigt 2', 'Oli'], ['Kontoberechtigt 3', 'Obmann'], ['Kassajahr', j], ['Kontostand am 1. Jänner (€)', 1250], ['Bestätigungsmail an Einreicher (Ja/Nein)', 'Ja'], ['Belege-Ordner (wird automatisch angelegt)', '📁']]);
+  ke.getRange(9, 2).setRichTextValue(G.SpreadsheetApp.newRichTextValue().setText('📁 Belege').setLinkUrl(ordner.getUrl()).build());
+  kassa.insertSheet('Verlauf');
+  // Mitglieder (Antwort-Tabelle, Beispielnamen)
+  var mg = new M.SS('MGID', 'https://docs.google.com/spreadsheets/d/MGID/edit');
+  var ant = mg.insertSheet('Formularantworten 1'); ant.formUrl = 'x';
+  ant.getRange(1, 1, 1, 9).setValues([['Zeitstempel', 'Vorname', 'Nachname', 'Telefonnummer', 'E-Mail-Adresse', 'Tätigkeit im Verein', 'Mitgliedsbeitrag ' + j, 'Freiwillige Spende pro Jahr in €', 'Eintrittsdatum (seit wann bist du dabei?)']]);
+  var J = '200 € pro Jahr, auf einmal bezahlt', H = '100 € halbjährlich', U = 'Unterstützer: 8 € Mitgliederspende', T = 'Keine Abo-Zahlung: 10 € pro Training';
+  var leute = [['Max', 'Muster', 'Spieler', J], ['Tom', 'Kettenbach', 'Spieler, Trainer', '180 € Frühzahler'], ['Lisa', 'Berger', 'Fan', U], ['Jonas', 'Huber', 'Spieler', H], ['Anna', 'Leitner', 'Vorstand', J],
+               ['David', 'Gruber', 'Spieler', J], ['Sarah', 'Pichler', 'Fan', U], ['Lukas', 'Wagner', 'Spieler', T], ['Markus', 'Steiner', 'Spieler, Tormann', H], ['Elias', 'Moser', 'Spieler', J]];
+  leute.forEach(function (p, i) {
+    ant.getRange(2 + i, 1, 1, 9).setValues([[new Date(j - 1, 11, 1 + i), p[0], p[1], '0660 ' + (1000000 + i * 137531), p[0].toLowerCase() + '@beispiel.at', p[2], p[3], '', new Date(2023 + (i % 3), 5, 25)]]);
+  });
+  ant.getRange(1, 10).setValue('Beitrag bezahlt am'); ant.getRange(2, 10).setValue(D(0, 12)); ant.getRange(3, 10).setValue(D(0, 14)); ant.getRange(6, 10).setValue(D(0, 9));
+  G.SpreadsheetApp._byUrl[kassa.url] = kassa; G.SpreadsheetApp._byUrl[mg.url] = mg; G.SpreadsheetApp._byUrl[mb.url] = mb;
+  // Mitgliederbereich einrichten
+  G.einrichten();
+  var e = mb.getSheetByName('Einstellungen'); e.getRange(3, 2).setValue(kassa.url); e.getRange(4, 2).setValue(mg.url);
+  var z = mb.getSheetByName('Zugänge');
+  z.getRange(2, 1, 1, 3).setValues([['Admin Demo', 'admin@demo.at', 'Admin']]);
+  [['Vorstand Demo', 'vorstand@demo.at', 'Vorstand'], ['Kassier Demo', 'kassier@demo.at', 'Kassier'], ['Max Muster', 'spieler@demo.at', 'Spieler'], ['Lisa Berger', 'fan@demo.at', 'Fan']]
+    .forEach(function (p) { z.appendRow([p[0], p[1], p[2], true, '', 'Demo']); });
+  var PS = G.PropertiesService.getScriptProperties();
+  ['admin', 'vorstand', 'kassier', 'spieler', 'fan'].forEach(function (r) { PS.setProperty('pw:' + r + '@demo.at', G.mbHash_('demo1234')); });
+  PS.setProperty('k:spieler@demo.at', JSON.stringify({ inhaber: 'Max Muster', iban: 'AT61 1904 3002 3457 3201' }));
+  var tv = G.mbLogin('vorstand@demo.at', 'demo1234').token;
+  G.mbPinnwandSchreiben(tv, { titel: 'Weihnachtsfeier', text: 'Treffpunkt 18 Uhr. Bitte in der WhatsApp-Gruppe zusagen!', fuer: ['Alle'] });
+  G.mbPinnwandSchreiben(tv, { titel: 'Vorstandssitzung: neue Bälle', text: 'Wir bestellen 10 neue Trainingsbälle, Budget 200 €.', fuer: ['Vorstand', 'Kassier'] });
+  ['Statuten (Beispiel)|Verein|Alle', 'Protokoll Vorstandssitzung|Protokolle|Vorstand, Kassier', 'Trainingsplan ' + j + '|Training|Alle', 'Jahresfinanzplan|Finanzen|Vorstand, Kassier'].forEach(function (s) {
+    var t = s.split('|'); var f = G.mbDokOrdner_().createFile(G.Utilities.newBlob('Demo', 'application/pdf', t[0] + '.pdf'));
+    mb.getSheetByName('Dokumente').appendRow([t[0], f.getUrl(), t[1], t[2], 'Vorstand Demo', new Date()]);
+  });
+  G.mbAbmelden(tv);
+  G.mails.length = 0;
+  // google.script.run nachbauen
+  function lauf(ok, fehl) {
+    return new Proxy({}, { get: function (t, k) {
+      if (k === 'withSuccessHandler') return function (h) { return lauf(h, fehl); };
+      if (k === 'withFailureHandler') return function (h) { return lauf(ok, h); };
+      return function () {
+        var a = JSON.parse(JSON.stringify(Array.prototype.slice.call(arguments)));
+        setTimeout(function () {
+          try { var r = G[k].apply(null, a); if (ok) ok(r === undefined ? null : JSON.parse(JSON.stringify(r))); }
+          catch (err) { if (fehl) fehl(new Error(err.message)); }
+        }, 250);
+      };
+    } });
+  }
+  G.google = { script: { run: lauf(null, null) } };
+})();
+
+</script>
+<script>
+(function () {
+  var css = document.createElement('style');
+  css.textContent = '.demoleiste{background:#c9a227;color:#1a1a1a;font:600 13px/1.3 Inter,system-ui,sans-serif;padding:8px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}' +
+    '.demoleiste a{color:#1a1a1a;font-weight:700}' +
+    '.demobox{margin:0 0 18px;background:#fff;border:1px dashed #c9a227;padding:14px 16px}' +
+    '.demobox b{display:block;font-family:Oswald,sans-serif;text-transform:uppercase;color:#1b5e20;margin-bottom:6px}' +
+    '.demobox p{margin:0 0 10px;font-size:13px;color:#5f6b62}.demobox div{display:flex;flex-wrap:wrap;gap:6px}' +
+    '.demobox button{border:1.5px solid #1b5e20;background:#e8f1e8;color:#1b5e20;font:700 14px Inter,sans-serif;padding:9px 12px;cursor:pointer;min-height:40px}';
+  document.head.appendChild(css);
+  var leiste = document.createElement('div');
+  leiste.className = 'demoleiste';
+  leiste.innerHTML = '<span>Demo mit Beispieldaten · Änderungen sind nach dem Neuladen weg</span><a href="index.html">← Zur Website</a>';
+  document.body.insertBefore(leiste, document.body.firstChild);
+  try { localStorage.removeItem('mb_token'); } catch (e) {}
+  var rollen = [['Admin', 'admin'], ['Vorstand', 'vorstand'], ['Kassier', 'kassier'], ['Spieler', 'spieler'], ['Fan', 'fan']];
+  new MutationObserver(function () {
+    var box = document.querySelector('.login .box');
+    if (!box || document.getElementById('demoBox') || !document.getElementById('p') || !document.getElementById('merk') || document.getElementById('c')) return;
+    var d = document.createElement('div'); d.className = 'demobox'; d.id = 'demoBox';
+    d.innerHTML = '<b>Zum Ausprobieren</b><p>Als welche Rolle willst du dich anmelden? Jede Rolle sieht etwas anderes. (Passwort in der Demo: demo1234)</p><div>' +
+      rollen.map(function (r) { return '<button type="button" data-r="' + r[1] + '">' + r[0] + '</button>'; }).join('') + '</div>';
+    box.insertBefore(d, box.firstChild);
+    Array.prototype.forEach.call(d.querySelectorAll('button'), function (b) {
+      b.onclick = function () {
+        document.getElementById('m').value = b.dataset.r + '@demo.at';
+        document.getElementById('p').value = 'demo1234';
+        document.getElementById('los').click();
+      };
+    });
+  }).observe(document.getElementById('app') || document.body, { childList: true, subtree: true });
+  window.addEventListener('load', function () {
+    window.dateiOeffnen = function () { toast('In der Demo gibt es keine echten Dateien. Im echten Bereich öffnet sich hier der Beleg bzw. das PDF.'); };
+    var start = window.mbStart, kassa = window.mbKassa, mitgl = window.mbMitglieder;
+    window.mbStart = function (t) { var r = start(t); r.links.kassaTabelle = ''; r.links.mitgliederTabelle = ''; r.links.verwaltung = ''; return r; };
+    window.mbKassa = function (t) { var r = kassa(t); r.tabelle = ''; return r; };
+    window.mbMitglieder = function (t) { var r = mitgl(t); r.tabelle = ''; return r; };
+  });
+})();
+
+</script>
+<script>
+var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAYAAAA5ZDbSAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjEwMDk0MWVjLTY0OWItNDgyNy04M2U1LWRhMDFmMmRhOGEyMQAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNocVZwifNFl42yl3t/sLC9ZwAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6ZTIwYWMwNzMtYmVmNS00ZWQ4LTk0ZDEtMWE3YjQzNmE1NWM5bHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaDUv7FhIghP8zXUwA57B1pMAAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYILLrZa+FyuHX4/UjVarApbml1Mylx5SZXnjVSDo0r2pspGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2jFF61i+N8Ac3M7qQ79zE0aAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFgglCKh2mC0Oww9XIC7B49oHORVj+B0QdnC+XNWDnAkpOlkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYToxMDA5NDFlYy02NDliLTQ4MjctODNlNS1kYTAxZjJkYThhMjEvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDo0ZDY5NWJhZC02OTRhLTRmZTEtOTJhNy1jNGY1ZGZmNDI5M2RyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggsutlr4XK4dfj9SNVqsCluaXUzKXHlJleeNVIOjSvamyiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIBodqS5I40Iq3o4UEixtIGisSxY3VP2//XpGPFzkLss6omN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIHUsEzEA6W8PikT4sOFrEOnQMBfhRnqRNBdyDkVfckw+dGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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';
+var S = { token: '', daten: null, ansicht: 'start' };
+var ICON = {
+  start: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+  kassa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="13"/><path d="M2 10h20M6 15h4"/></svg>',
+  beleg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>',
+  mitglieder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c3 0 5 2 5 5"/></svg>',
+  dokumente: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h7l2 2h9v11H3z"/></svg>',
+  mehr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg>'
+};
+
+// ---------- Hilfen ----------
+function $(s, el) { return (el || document).querySelector(s); }
+function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
+function esc(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function euro(v) { v = Number(v) || 0; var s = Math.abs(v).toFixed(2).split('.'); return (v < 0 ? '−' : '') + s[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + s[1] + ' €'; }
+function heute() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function speicher(k, v) { try { if (v === undefined) return localStorage.getItem(k) || sessionStorage.getItem(k) || ''; if (v === null) { localStorage.removeItem(k); sessionStorage.removeItem(k); } else localStorage.setItem(k, v); } catch (e) { return ''; } }
+function meldung(e) { var m = String(e && e.message || e || 'Unbekannter Fehler'); return m.replace(/^(Exception|Error|Fehler):\s*/i, ''); }
+function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 3200); }
+function rufe(fn) {
+  var args = Array.prototype.slice.call(arguments, 1);
+  return new Promise(function (ok, nein) {
+    if (!window.google || !google.script) { nein(new Error('Nur über den Web-App-Link nutzbar.')); return; }
+    var r = google.script.run.withSuccessHandler(ok).withFailureHandler(function (e) {
+      if (meldung(e).indexOf('ABGEMELDET') >= 0) { S.token = ''; speicher('mb_token', null); zeigeLogin('Bitte melde dich (wieder) an.'); return; }
+      nein(e);
+    });
+    r[fn].apply(r, args);
+  });
+}
+function knopfLaden(btn, an) { if (!btn) return; if (an) { btn.dataset.t = btn.innerHTML; btn.innerHTML = 'Moment …'; btn.disabled = true; } else { btn.innerHTML = btn.dataset.t || btn.innerHTML; btn.disabled = false; } }
+function dialog(html) {
+  var d = document.createElement('div'); d.className = 'dlg';
+  d.innerHTML = '<div class="in"><button class="zu" aria-label="Schließen">×</button>' + html + '</div>';
+  d.addEventListener('click', function (e) { if (e.target === d || e.target.classList.contains('zu')) d.remove(); });
+  document.body.appendChild(d); return d;
+}
+function fragen(text, ja) {
+  return new Promise(function (ok) {
+    var d = dialog('<h2>Sicher?</h2><p>' + esc(text) + '</p><div style="display:flex;gap:8px"><button class="knopf" id="fJa">' + esc(ja || 'Löschen') + '</button><button class="knopf rand" id="fNein">Abbrechen</button></div>');
+    $('#fJa', d).onclick = function () { d.remove(); ok(true); };
+    $('#fNein', d).onclick = function () { d.remove(); ok(false); };
+  });
+}
+function rollenTags(name, rollen, gewaehlt) {
+  gewaehlt = gewaehlt || ['Alle'];
+  return '<div class="tags">' + ['Alle'].concat(rollen).map(function (r) {
+    return '<label><input type="checkbox" name="' + name + '" value="' + esc(r) + '"' + (gewaehlt.indexOf(r) >= 0 ? ' checked' : '') + '>' + esc(r) + '</label>';
+  }).join('') + '</div>';
+}
+function gewaehlt(name, el) { return $$('input[name="' + name + '"]:checked', el).map(function (x) { return x.value; }); }
+function dateiLesen(f, maxSeite) {
+  return new Promise(function (ok, nein) {
+    var r = new FileReader();
+    r.onerror = function () { nein(new Error('Datei konnte nicht gelesen werden.')); };
+    r.onload = function () {
+      var url = r.result;
+      if (!/^image\//.test(f.type) || !maxSeite || /gif|svg/.test(f.type)) { ok({ name: f.name, typ: f.type || 'application/octet-stream', daten: url.split(',')[1], url: url }); return; }
+      var img = new Image();
+      img.onload = function () {
+        var s = Math.min(1, maxSeite / Math.max(img.width, img.height)), c = document.createElement('canvas');
+        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        var u = c.toDataURL('image/jpeg', 0.85);
+        ok({ name: f.name.replace(/\.\w+$/, '') + '.jpg', typ: 'image/jpeg', daten: u.split(',')[1], url: u });
+      };
+      img.onerror = function () { ok({ name: f.name, typ: f.type, daten: url.split(',')[1], url: url }); };
+      img.src = url;
+    };
+    r.readAsDataURL(f);
+  });
+}
+function dateiOeffnen(id, btn) {
+  knopfLaden(btn, true);
+  rufe('mbDatei', S.token, id).then(function (f) {
+    knopfLaden(btn, false);
+    var bin = atob(f.daten), arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    var url = URL.createObjectURL(new Blob([arr], { type: f.typ }));
+    var a = document.createElement('a'); a.href = url; a.download = f.name; a.target = '_blank'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+  }).catch(function (e) { knopfLaden(btn, false); toast(meldung(e)); });
+}
+
+// ---------- Login ----------
+function zeigeLogin(info, modus, mail) {
+  modus = modus || 'login';
+  var gespeichert = mail || speicher('mb_mail');
+  var html = '<div class="login"><div class="oben"><img src="' + LOGO + '" alt=""><h1>Mitgliederbereich</h1><p>1. FC St. Peter · Grün-Weiß</p></div><div class="box">';
+  if (modus === 'login') {
+    html += '<h2>Anmelden</h2>' + (info ? '<div class="hinweis">' + esc(info) + '</div>' : '') +
+      '<form id="f"><div class="feld"><label for="m">E-Mail</label><input id="m" type="email" autocomplete="username" inputmode="email" required value="' + esc(gespeichert) + '"></div>' +
+      '<div class="feld"><label for="p">Passwort</label><input id="p" type="password" autocomplete="current-password" required></div>' +
+      '<label class="haken"><input type="checkbox" id="merk" checked> Angemeldet bleiben (30 Tage)</label>' +
+      '<div id="err"></div><button class="knopf voll" id="los">Anmelden</button></form>' +
+      '<div style="text-align:center;margin-top:8px"><button class="textknopf" id="neu">Erstes Mal hier oder Passwort vergessen?</button></div>';
+  } else {
+    html += '<h2>' + (modus === 'code' ? 'Passwort festlegen' : 'Code anfordern') + '</h2>' +
+      (modus === 'anfordern' ? '<p class="klein">Gib deine E-Mail ein. Wenn du freigeschaltet bist, bekommst du einen 6-stelligen Code per Mail. Hast du schon eine Einladungs-Mail mit Code? Dann tippe gleich auf „Ich habe schon einen Code“.</p>' :
+       '<p class="klein">Gib den Code aus der Mail ein und wähle ein eigenes Passwort (mindestens 8 Zeichen).</p>') +
+      '<form id="f"><div class="feld"><label for="m">E-Mail</label><input id="m" type="email" autocomplete="username" inputmode="email" required value="' + esc(gespeichert) + '"></div>' +
+      (modus === 'code' ? '<div class="feld"><label for="c">Code aus der Mail</label><input id="c" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required style="letter-spacing:6px;font-size:22px;font-weight:700"></div>' +
+        '<div class="feld"><label for="p">Neues Passwort</label><input id="p" type="password" autocomplete="new-password" minlength="8" required></div>' +
+        '<div class="feld"><label for="p2">Passwort wiederholen</label><input id="p2" type="password" autocomplete="new-password" minlength="8" required></div>' +
+        '<label class="haken"><input type="checkbox" id="merk" checked> Angemeldet bleiben (30 Tage)</label>' : '') +
+      '<div id="err"></div><button class="knopf voll" id="los">' + (modus === 'code' ? 'Speichern und anmelden' : 'Code schicken') + '</button></form>' +
+      '<div style="text-align:center;margin-top:8px">' + (modus === 'anfordern' ? '<button class="textknopf" id="habe">Ich habe schon einen Code</button><br>' : '') +
+      '<button class="textknopf" id="zur">Zurück zur Anmeldung</button></div>';
+  }
+  html += '</div><div class="unten">Kein Zugang? Melde dich beim Vorstand.</div></div>';
+  $('#app').innerHTML = html;
+  var f = $('#f'), err = $('#err'), btn = $('#los');
+  if (modus === 'login') {
+    $('#neu').onclick = function () { zeigeLogin('', 'anfordern', $('#m').value); };
+    if (!gespeichert) $('#m').focus(); else $('#p').focus();
+  } else {
+    $('#zur').onclick = function () { zeigeLogin('', 'login', $('#m').value); };
+    if ($('#habe')) $('#habe').onclick = function () { zeigeLogin('', 'code', $('#m').value); };
+  }
+  f.onsubmit = function (e) {
+    e.preventDefault(); err.innerHTML = '';
+    var mail = $('#m').value.trim(); speicher('mb_mail', mail);
+    knopfLaden(btn, true);
+    var p;
+    if (modus === 'login') p = rufe('mbLogin', mail, $('#p').value, $('#merk').checked);
+    else if (modus === 'anfordern') p = rufe('mbCodeAnfordern', mail).then(function () { zeigeLogin('', 'code', mail); $('#f').insertAdjacentHTML('afterbegin', '<div class="ok">Falls deine E-Mail freigeschaltet ist, ist der Code unterwegs. Schau auch im Spam-Ordner nach.</div>'); return null; });
+    else {
+      if ($('#p').value !== $('#p2').value) { knopfLaden(btn, false); err.innerHTML = '<div class="fehler">Die beiden Passwörter sind nicht gleich.</div>'; return; }
+      p = rufe('mbPasswortSetzen', mail, $('#c').value, $('#p').value, $('#merk').checked);
+    }
+    p.then(function (r) {
+      if (!r) return;
+      S.token = r.token; speicher('mb_token', r.token); S.ansicht = 'start'; ladeStart();
+    }).catch(function (e) { knopfLaden(btn, false); err.innerHTML = '<div class="fehler">' + esc(meldung(e)) + '</div>'; });
+  };
+}
+
+function abmelden() {
+  rufe('mbAbmelden', S.token).catch(function () {});
+  S.token = ''; S.daten = null; speicher('mb_token', null); zeigeLogin('Du bist abgemeldet.');
+}
+
+// ---------- Gerüst ----------
+function reiterListe() {
+  var r = S.daten.rechte, l = [['start', 'Start']];
+  if (r.kontostand || r.buchungen || r.kassaBearbeiten) l.push(['kassa', 'Kassa']);
+  if (r.belegEinreichen || r.einnahmen) l.push(['beleg', 'Beleg']);
+  if (r.mitglieder) l.push(['mitglieder', 'Mitglieder']);
+  l.push(['dokumente', 'Dokumente']);
+  l.push(['mehr', r.zugaenge ? 'Verwaltung' : 'Mein Konto']);
+  return l;
+}
+function geruest() {
+  var d = S.daten;
+  $('#app').innerHTML =
+    '<header class="kopf"><img src="' + LOGO + '" alt=""><div class="t"><b>Mitgliederbereich</b><span>' + esc(d.ich.name) + '</span></div><span class="chip">' + esc(d.ich.rolle) + '</span></header>' +
+    '<nav class="nav">' + reiterListe().map(function (x) { return '<button data-v="' + x[0] + '">' + ICON[x[0]] + '<span>' + x[1] + '</span></button>'; }).join('') + '</nav>' +
+    '<main id="inhalt"></main>';
+  $$('.nav button').forEach(function (b) { b.onclick = function () { zeige(b.dataset.v); }; });
+}
+function zeige(v) {
+  S.ansicht = v;
+  $$('.nav button').forEach(function (b) { b.classList.toggle('an', b.dataset.v === v); });
+  window.scrollTo(0, 0);
+  var m = $('#inhalt'); m.innerHTML = '<div class="lade">Lädt …</div>';
+  ({ start: zeigeStart, kassa: zeigeKassa, beleg: zeigeBeleg, mitglieder: zeigeMitglieder, dokumente: zeigeDokumente, mehr: zeigeMehr }[v] || zeigeStart)(m);
+}
+function ladeStart() {
+  $('#app').innerHTML = '<div class="lade" style="padding-top:30vh">Lädt …</div>';
+  rufe('mbStart', S.token).then(function (d) { S.daten = d; S.rollen = d.rollen; geruest(); zeige(S.ansicht || 'start'); })
+    .catch(function (e) { zeigeLogin(meldung(e)); });
+}
+
+// ---------- Start ----------
+function zeigeStart(m) {
+  var d = S.daten, r = d.rechte, h = '';
+  var stunde = new Date().getHours(), gruss = stunde < 11 ? 'Guten Morgen' : stunde < 18 ? 'Servus' : 'Guten Abend';
+  h += '<h2>' + gruss + ', ' + esc(d.ich.name.split(' ')[0]) + '!</h2>';
+  if (d.kassa && r.kontostand) {
+    h += '<div class="raster"><div class="kz"><small>Kontostand</small><b>' + euro(d.kassa.kontostand) + '</b></div>' +
+      '<div class="kz gold"><small>Einnahmen ' + d.kassa.jahr + '</small><b>' + euro(d.kassa.einnahmen) + '</b></div>' +
+      '<div class="kz"><small>Ausgaben ' + d.kassa.jahr + '</small><b>' + euro(d.kassa.ausgaben) + '</b></div>' +
+      '<div class="kz ' + (d.kassa.offen ? 'rot' : '') + '"><small>Offene Posten</small><b>' + d.kassa.offen + '</b></div></div>';
+  } else if (d.kassa && r.kassaBearbeiten) {
+    h += '<div class="raster"><div class="kz ' + (d.kassa.offen ? 'rot' : '') + '"><small>Offene Posten</small><b>' + d.kassa.offen + '</b></div></div>';
+  } else if (d.kassaFehler && (r.kontostand || r.kassaBearbeiten)) h += '<div class="hinweis">Kassa: ' + esc(d.kassaFehler) + '</div>';
+
+  // Schnellzugriff
+  var links = [];
+  if (r.belegEinreichen || r.einnahmen) links.push('<button class="knopf gold" data-geh="beleg">' + ICON.beleg.replace('<svg', '<svg width="18" height="18"') + ' Rechnung / Beleg einreichen</button>');
+  if (r.mitglieder && d.mitglieder != null) links.push('<button class="knopf hell" data-geh="mitglieder">' + d.mitglieder + ' Mitglieder ansehen</button>');
+  links.push('<a class="knopf rand" href="' + esc(d.links.antrag) + '" target="_blank" rel="noopener">Mitgliedsantrag (zum Weiterschicken)</a>');
+  if (d.links.kassaTabelle) links.push('<a class="knopf rand" href="' + esc(d.links.kassaTabelle) + '" target="_blank" rel="noopener">Kassa-Tabelle öffnen</a>');
+  h += '<div class="links" style="margin-bottom:14px">' + links.join('') + '</div>';
+
+  // Termine
+  h += '<div class="karte"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Nächste Termine</h3>' +
+       (r.termineSchreiben ? '<button class="knopf mini hell" id="tNeu">+ Termin</button>' : '') + '</div><div id="termine"></div></div>';
+  // Pinnwand
+  h += '<div class="karte"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Pinnwand</h3>' +
+       (r.pinnwandSchreiben ? '<button class="knopf mini hell" id="pNeu">+ Beitrag</button>' : '') + '</div><div id="pinnwand"></div></div>';
+  // Zahlungsinfos
+  h += '<div class="karte gruen"><h3>Vereinskonto</h3><div>Kontoinhaber: <b>' + esc(d.kontoinhaber) + '</b><br>IBAN: <b style="white-space:nowrap">' + esc(d.iban) +
+       '</b></div><button class="knopf gold klein" style="margin-top:10px" id="ibanKopie">IBAN kopieren</button></div>';
+  m.innerHTML = h;
+  $$('[data-geh]', m).forEach(function (b) { b.onclick = function () { zeige(b.dataset.geh); }; });
+  $('#ibanKopie').onclick = function () { try { navigator.clipboard.writeText(d.iban.replace(/\s/g, '')).then(function () { toast('IBAN kopiert'); }, function () { toast(d.iban); }); } catch (e) { toast(d.iban); } };
+  termineZeichnen(); pinnwandZeichnen();
+  if ($('#tNeu')) $('#tNeu').onclick = terminDialog;
+  if ($('#pNeu')) $('#pNeu').onclick = pinnwandDialog;
+}
+function termineZeichnen() {
+  var d = S.daten, el = $('#termine'), tage = ['', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+  var liste = d.termine.slice(0, el.dataset.alle ? 30 : 5);
+  el.innerHTML = liste.length ? liste.map(function (t) {
+    var p = t.datum.split('.');
+    return '<div class="zeile"><div class="datum"><b>' + p[0] + '</b><span>' + tage[t.tag] + ' ' + p[1] + '.</span></div><div class="haupt"><b>' + esc(t.was) + '</b>' +
+      '<span class="klein">' + esc([t.zeit, t.ort].filter(String).join(' · ')) + (t.fuer && t.fuer !== 'Alle' && d.rechte.termineSchreiben ? ' · nur ' + esc(t.fuer) : '') + '</span></div>' +
+      (d.rechte.termineSchreiben ? '<button class="knopf mini rand" data-tl="' + t.zeile + '" data-was="' + esc(t.was) + '" aria-label="Löschen">✕</button>' : '') + '</div>';
+  }).join('') + (d.termine.length > 5 && !el.dataset.alle ? '<button class="textknopf" id="tAlle">Alle ' + d.termine.length + ' Termine zeigen</button>' : '')
+  : '<div class="leer">Keine Termine eingetragen.</div>';
+  if ($('#tAlle')) $('#tAlle').onclick = function () { el.dataset.alle = 1; termineZeichnen(); };
+  $$('[data-tl]', el).forEach(function (b) { b.onclick = function () {
+    fragen('Termin „' + b.dataset.was + '“ löschen?').then(function (ja) { if (!ja) return;
+    knopfLaden(b, true);
+    rufe('mbTerminLoeschen', S.token, Number(b.dataset.tl), b.dataset.was).then(function (t) { d.termine = t; termineZeichnen(); toast('Termin gelöscht'); })
+      .catch(function (e) { knopfLaden(b, false); toast(meldung(e)); }); });
+  }; });
+}
+function pinnwandZeichnen() {
+  var d = S.daten, el = $('#pinnwand');
+  el.innerHTML = d.pinnwand.length ? d.pinnwand.map(function (p) {
+    return '<div class="post"><div style="display:flex;gap:8px;align-items:flex-start"><div style="flex:1"><b>' + esc(p.titel) + '</b><div class="klein">' + esc(p.datum) + ' · ' + esc(p.von) +
+      (p.fuer && p.fuer !== 'Alle' ? ' · <span class="chip o">' + esc(p.fuer) + '</span>' : '') + '</div></div>' +
+      (d.rechte.pinnwandSchreiben ? '<button class="knopf mini rand" data-pl="' + p.zeile + '" data-t="' + esc(p.titel) + '" aria-label="Löschen">✕</button>' : '') +
+      '</div><p>' + esc(p.text) + '</p></div>';
+  }).join('') : '<div class="leer">Noch nichts auf der Pinnwand.</div>';
+  $$('[data-pl]', el).forEach(function (b) { b.onclick = function () {
+    fragen('Beitrag „' + b.dataset.t + '“ löschen?').then(function (ja) { if (!ja) return;
+    rufe('mbPinnwandLoeschen', S.token, Number(b.dataset.pl), b.dataset.t).then(function (l) { d.pinnwand = l; pinnwandZeichnen(); toast('Gelöscht'); }).catch(function (e) { toast(meldung(e)); }); });
+  }; });
+}
+function rollenVonDaten() { return S.rollen || ['Admin', 'Vorstand', 'Kassier', 'Spieler', 'Fan']; }
+function terminDialog() {
+  var dl = dialog('<h2>Termin eintragen</h2><form id="tf"><div class="zwei"><div class="feld"><label>Datum</label><input type="date" name="datum" required value="' + heute() + '"></div>' +
+    '<div class="feld"><label>Uhrzeit</label><input name="zeit" placeholder="z. B. 19:00–20:00"></div></div>' +
+    '<div class="feld"><label>Was</label><input name="was" required placeholder="z. B. Heimspiel gegen …"></div>' +
+    '<div class="feld"><label>Ort</label><input name="ort"></div><div class="feld"><span class="lbl">Sichtbar für</span>' + rollenTags('fuer', rollenVonDaten()) + '</div>' +
+    '<div id="te"></div><button class="knopf voll">Speichern</button></form>');
+  $('#tf', dl).onsubmit = function (e) {
+    e.preventDefault(); var f = e.target, b = $('button.knopf', f); knopfLaden(b, true);
+    rufe('mbTerminSpeichern', S.token, { datum: f.datum.value, zeit: f.zeit.value, was: f.was.value, ort: f.ort.value, fuer: gewaehlt('fuer', f) })
+      .then(function (t) { S.daten.termine = t; dl.remove(); termineZeichnen(); toast('Termin gespeichert'); })
+      .catch(function (er) { knopfLaden(b, false); $('#te', dl).innerHTML = '<div class="fehler">' + esc(meldung(er)) + '</div>'; });
+  };
+}
+function pinnwandDialog() {
+  var dl = dialog('<h2>Auf die Pinnwand</h2><form id="pf"><div class="feld"><label>Titel</label><input name="titel" required maxlength="120"></div>' +
+    '<div class="feld"><label>Text</label><textarea name="text"></textarea></div><div class="feld"><span class="lbl">Sichtbar für</span>' + rollenTags('fuer', rollenVonDaten()) + '</div>' +
+    '<div id="pe"></div><button class="knopf voll">Veröffentlichen</button></form>');
+  $('#pf', dl).onsubmit = function (e) {
+    e.preventDefault(); var f = e.target, b = $('button.knopf', f); knopfLaden(b, true);
+    rufe('mbPinnwandSchreiben', S.token, { titel: f.titel.value, text: f.text.value, fuer: gewaehlt('fuer', f) })
+      .then(function (l) { S.daten.pinnwand = l; dl.remove(); pinnwandZeichnen(); toast('Veröffentlicht'); })
+      .catch(function (er) { knopfLaden(b, false); $('#pe', dl).innerHTML = '<div class="fehler">' + esc(meldung(er)) + '</div>'; });
+  };
+}
+
+// ---------- Kassa ----------
+function zeigeKassa(m) {
+  rufe('mbKassa', S.token).then(function (k) { S.kassa = k; kassaZeichnen(m, 'offen'); })
+    .catch(function (e) { m.innerHTML = '<h2>Kassa</h2><div class="fehler">' + esc(meldung(e)) + '</div>'; });
+}
+function kassaZeichnen(m, reiter) {
+  var k = S.kassa, r = S.daten.rechte, h = '<h2>Kassa ' + k.jahr + '</h2>';
+  if (k.kontostand != null) {
+    h += '<div class="raster"><div class="kz"><small>Kontostand laut Kassa</small><b>' + euro(k.kontostand) + '</b></div>' +
+      '<div class="kz gold"><small>Einnahmen</small><b>' + euro(k.einnahmen) + '</b></div><div class="kz"><small>Ausgaben</small><b>' + euro(k.ausgaben) + '</b></div>' +
+      '<div class="kz ' + (k.offenAnzahl ? 'rot' : '') + '"><small>Noch zu überweisen</small><b>' + euro(k.offenSumme) + '</b></div></div>';
+  }
+  if (k.anderesJahr) h += '<div class="hinweis">' + k.anderesJahr + ' Buchung(en) haben ein Datum außerhalb von ' + k.jahr + ' und sind nicht mitgezählt.</div>';
+  var tabs = [['offen', 'Offen (' + k.offenAnzahl + ')']];
+  if (k.buchungen.length || r.buchungen) tabs.push(['alle', 'Alle Buchungen']);
+  if (k.monE) tabs.push(['monate', 'Nach Monat']);
+  h += '<div class="reiter">' + tabs.map(function (t) { return '<button data-r="' + t[0] + '" class="' + (t[0] === reiter ? 'an' : '') + '">' + t[1] + '</button>'; }).join('') + '</div><div id="kInhalt"></div>';
+  if (k.tabelle) h += '<p class="klein" style="margin-top:16px">Alles im Detail: <a href="' + esc(k.tabelle) + '" target="_blank" rel="noopener">Kassa-Tabelle öffnen</a> (braucht Google-Zugriff auf die Tabelle).</p>';
+  m.innerHTML = h;
+  $$('.reiter button', m).forEach(function (b) { b.onclick = function () { kassaZeichnen(m, b.dataset.r); }; });
+  var el = $('#kInhalt', m);
+  if (reiter === 'monate') {
+    var mon = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'], max = Math.max.apply(null, k.monE.concat(k.monA).concat([1]));
+    el.innerHTML = '<div class="karte"><div class="balken">' + mon.map(function (n, i) {
+      return '<div title="' + n + ': +' + euro(k.monE[i]) + ' / −' + euro(k.monA[i]) + '"><i style="height:' + (k.monE[i] / max * 100) + '%"></i><i class="a" style="height:' + (k.monA[i] / max * 100) + '%"></i><span>' + n + '</span></div>';
+    }).join('') + '</div><div class="legende"><span><i></i>Einnahmen</span><span><i class="a"></i>Ausgaben</span></div></div>' +
+    '<div class="karte"><table class="liste"><tr><th>Monat</th><th style="text-align:right">Ein</th><th style="text-align:right">Aus</th></tr>' +
+    ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'].map(function (n, i) {
+      return '<tr><td>' + n + '</td><td class="betrag" style="text-align:right">' + euro(k.monE[i]) + '</td><td class="betrag" style="text-align:right">' + euro(k.monA[i]) + '</td></tr>';
+    }).join('') + '</table>' + (k.turnier && (k.turnier.e || k.turnier.a) ? '<p class="klein">Turnier: Einnahmen ' + euro(k.turnier.e) + ', Ausgaben ' + euro(k.turnier.a) + ', Ergebnis <b>' + euro(k.turnier.e - k.turnier.a) + '</b></p>' : '') + '</div>';
+    return;
+  }
+  var liste = reiter === 'offen' ? k.offen : k.buchungen;
+  var such = reiter === 'alle' ? '<input class="suche" placeholder="Suchen (Name, Zweck, Nr …)" id="ks">' : '';
+  el.innerHTML = such + '<div class="karte" id="kl"></div>';
+  var zeichne = function (q) {
+    q = (q || '').toLowerCase();
+    var l = liste.filter(function (x) { return !q || [x.nr, x.was, x.von, x.partner, x.an, x.notiz].join(' ').toLowerCase().indexOf(q) >= 0; });
+    $('#kl', el).innerHTML = l.length ? l.map(function (x) { return buchungZeile(x, reiter === 'offen' && r.kassaBearbeiten); }).join('')
+      : '<div class="leer">' + (reiter === 'offen' ? 'Alles erledigt 👍' : 'Keine Buchungen gefunden.') + '</div>';
+    $$('[data-beleg]', el).forEach(function (b) { b.onclick = function () { dateiOeffnen(b.dataset.beleg, b); }; });
+    $$('[data-erl]', el).forEach(function (b) { b.onclick = function () { erledigenDialog(b.dataset.erl, m); }; });
+  };
+  zeichne('');
+  if ($('#ks', el)) $('#ks', el).oninput = function (e) { zeichne(e.target.value); };
+}
+function buchungZeile(x, bearbeiten) {
+  var st = x.status === 'offen' ? '<span class="chip r">offen</span>' : '<span class="chip g">' + esc(x.status) + '</span>';
+  return '<div class="zeile"><div class="haupt"><b>' + esc(x.was) + '</b><span class="klein">' + esc(x.nr) + ' · ' + esc(x.datum) + ' · ' + esc(x.von) +
+    (x.turnier ? ' · Turnier' : '') + '</span>' +
+    (x.status === 'offen' && !x.einnahme && x.iban ? '<div class="klein">An: <b>' + esc(x.an) + '</b> · <span style="white-space:nowrap">' + esc(x.iban) + '</span></div>' : '') +
+    (x.erlVon ? '<div class="klein">' + esc(x.status) + ' am ' + esc(x.erlAm) + ' von ' + esc(x.erlVon) + '</div>' : '') +
+    (x.notiz ? '<div class="klein">' + esc(x.notiz) + '</div>' : '') +
+    '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">' + st +
+    x.belege.map(function (id, i) { return '<button class="knopf mini hell" data-beleg="' + esc(id) + '">📎 Beleg' + (x.belege.length > 1 ? ' ' + (i + 1) : '') + '</button>'; }).join('') +
+    (bearbeiten ? '<button class="knopf mini" data-erl="' + esc(x.nr) + '">' + (x.einnahme ? 'Eingegangen ✓' : 'Überwiesen ✓') + '</button>' : '') +
+    '</div></div><div class="betrag ' + (x.einnahme ? 'ein' : 'aus') + '">' + (x.einnahme ? '+' : '−') + euro(x.betrag) + '</div></div>';
+}
+function erledigenDialog(nr, m) {
+  var k = S.kassa, x = k.offen.filter(function (y) { return y.nr === nr; })[0];
+  var wer = k.berechtigte.length ? '<select name="wer" required><option value="">– bitte wählen –</option>' + k.berechtigte.map(function (n) { return '<option>' + esc(n) + '</option>'; }).join('') + '</select>'
+    : '<input name="wer" required value="' + esc(S.daten.ich.name) + '">';
+  var dl = dialog('<h2>' + (x.einnahme ? 'Geld eingegangen' : 'Überweisung eintragen') + '</h2><p><b>' + esc(x.was) + '</b><br>' + euro(x.betrag) +
+    (x.iban ? ' an ' + esc(x.an) + '<br><span class="klein">' + esc(x.iban) + '</span>' : '') + '</p>' +
+    '<form id="ef"><div class="feld"><label>' + (x.einnahme ? 'Bestätigt von' : 'Überwiesen von') + '</label>' + wer + '</div>' +
+    '<div class="feld"><label>Am</label><input type="date" name="am" value="' + heute() + '" required></div><div id="ee"></div><button class="knopf voll">Eintragen</button></form>');
+  $('#ef', dl).onsubmit = function (e) {
+    e.preventDefault(); var f = e.target, b = $('button.knopf', f); knopfLaden(b, true);
+    rufe('mbKassaErledigen', S.token, nr, f.wer.value, f.am.value).then(function (neu) { S.kassa = neu; dl.remove(); kassaZeichnen(m, 'offen'); toast(nr + ' eingetragen'); })
+      .catch(function (er) { knopfLaden(b, false); $('#ee', dl).innerHTML = '<div class="fehler">' + esc(meldung(er)) + '</div>'; });
+  };
+}
+
+// ---------- Beleg einreichen ----------
+function zeigeBeleg(m) {
+  var r = S.daten.rechte, dateien = [];
+  var arten = [];
+  if (r.belegEinreichen) arten.push(['vorgestreckt', 'Ich habe privat bezahlt', 'Du bekommst das Geld auf dein Konto zurück.'],
+                                    ['rechnung', 'Rechnung an den Verein', 'Der Verein überweist direkt an die Firma.'],
+                                    ['bezahlt', 'Schon vom Vereinskonto bezahlt', 'Nur den Beleg ablegen.']);
+  if (r.einnahmen) arten.push(['einnahme', 'Einnahme', 'Geld, das der Verein bekommt (Sponsor, Turnier, Spende …).']);
+  m.innerHTML = '<h2>Beleg einreichen</h2><form id="bf" class="karte" novalidate>' +
+    '<div class="feld"><span class="lbl">Worum geht’s?</span><div class="wahl">' + arten.map(function (a, i) {
+      return '<label><input type="radio" name="art" value="' + a[0] + '"' + (i === 0 ? ' checked' : '') + '><span>' + a[1] + '<small>' + a[2] + '</small></span></label>';
+    }).join('') + '</div></div>' +
+    '<div class="zwei"><div class="feld"><label>Betrag in €</label><input name="betrag" inputmode="decimal" placeholder="0,00" required></div>' +
+    '<div class="feld"><label>Datum (Beleg)</label><input type="date" name="datum" value="' + heute() + '"></div></div>' +
+    '<div class="feld"><label>Was / wofür?</label><input name="was" required placeholder="z. B. 10 Bälle, Platzmiete Juni"></div>' +
+    '<div class="feld"><label id="lPartner">Geschäft / Firma</label><input name="partner" placeholder="z. B. Sport 2000"></div>' +
+    '<div id="bank"><div class="feld"><label>Kontoinhaber</label><input name="inhaber" autocomplete="name"></div>' +
+    '<div class="feld"><label>IBAN</label><input name="iban" autocomplete="off" placeholder="AT.." style="text-transform:uppercase"></div></div>' +
+    '<div id="rech" class="zwei"><div class="feld"><label>Rechnungsnr. (optional)</label><input name="referenz"></div><div class="feld"><label>Zahlbar bis (optional)</label><input type="date" name="faellig"></div></div>' +
+    '<div id="eing" class="feld versteckt"><span class="lbl">Ist das Geld schon am Konto?</span><div class="tags"><label><input type="radio" name="eingang" value="ja" checked> Ja</label><label><input type="radio" name="eingang" value="nein"> Nein, kommt noch</label></div></div>' +
+    '<div class="feld" id="dat"><span class="lbl">Foto oder PDF der Rechnung</span><label class="knopf rand voll" style="cursor:pointer">📷 Foto machen / Datei wählen<input type="file" id="datei" accept="image/*,application/pdf" multiple style="display:none"></label><div class="vorschau" id="vs"></div></div>' +
+    '<label class="haken"><input type="checkbox" name="turnier"> Gehört zum Turnier</label>' +
+    '<div class="feld"><label>Notiz (optional)</label><input name="notiz"></div>' +
+    '<div id="be"></div><button class="knopf gold voll" id="bsend">Einreichen</button></form>';
+  var f = $('#bf', m);
+  var umschalten = function () {
+    var a = (f.querySelector('input[name=art]:checked') || {}).value;
+    $('#bank', f).classList.toggle('versteckt', !(a === 'vorgestreckt' || a === 'rechnung'));
+    $('#rech', f).classList.toggle('versteckt', a !== 'rechnung');
+    $('#eing', f).classList.toggle('versteckt', a !== 'einnahme');
+    $('#lPartner', f).textContent = a === 'einnahme' ? 'Von wem?' : 'Geschäft / Firma';
+    $('.lbl', $('#dat', f)).textContent = a === 'einnahme' ? 'Beleg (optional)' : 'Foto oder PDF der Rechnung';
+    if (a === 'rechnung' && f.inhaber.dataset.eigen) { f.inhaber.value = ''; f.iban.value = ''; f.inhaber.dataset.eigen = ''; }
+    if (a === 'vorgestreckt' && !f.iban.value && S.konto) { f.inhaber.value = S.konto.inhaber || ''; f.iban.value = S.konto.iban || ''; f.inhaber.dataset.eigen = 1; }
+  };
+  $$('input[name=art]', f).forEach(function (x) { x.onchange = umschalten; });
+  rufe('mbMeinKonto', S.token).then(function (k) { S.konto = k; umschalten(); }).catch(function () {});
+  umschalten();
+  var vorschau = function () {
+    $('#vs', f).innerHTML = dateien.map(function (d, i) {
+      return '<div style="' + (/^image/.test(d.typ) ? 'background-image:url(' + d.url + ')' : '') + '">' + (/^image/.test(d.typ) ? '' : 'PDF') + '<button type="button" data-x="' + i + '">×</button></div>';
+    }).join('');
+    $$('[data-x]', f).forEach(function (b) { b.onclick = function () { dateien.splice(Number(b.dataset.x), 1); vorschau(); }; });
+  };
+  $('#datei', f).onchange = function (e) {
+    Promise.all(Array.prototype.slice.call(e.target.files).map(function (x) { return dateiLesen(x, 1800); }))
+      .then(function (l) { dateien = dateien.concat(l).slice(0, 8); vorschau(); e.target.value = ''; }).catch(function (er) { toast(meldung(er)); });
+  };
+  f.onsubmit = function (e) {
+    e.preventDefault(); var b = $('#bsend', f), err = $('#be', f); err.innerHTML = '';
+    var a = (f.querySelector('input[name=art]:checked') || {}).value;
+    var groesse = dateien.reduce(function (s, d) { return s + d.daten.length; }, 0);
+    if (groesse > 30 * 1024 * 1024) { err.innerHTML = '<div class="fehler">Die Dateien sind zusammen zu groß.</div>'; return; }
+    knopfLaden(b, true);
+    rufe('mbBelegEinreichen', S.token, { art: a, betrag: f.betrag.value, datum: f.datum.value, was: f.was.value, partner: f.partner.value,
+      inhaber: f.inhaber.value, iban: f.iban.value, referenz: f.referenz.value, faellig: f.faellig.value, eingang: (f.querySelector('input[name=eingang]:checked') || {}).value,
+      turnier: f.turnier.checked, notiz: f.notiz.value, dateien: dateien.map(function (d) { return { typ: d.typ, daten: d.daten, name: d.name }; }) })
+      .then(function (res) {
+        m.innerHTML = '<h2>Danke!</h2><div class="ok" style="font-size:17px"><b>Beleg ' + esc(res.nr) + ' ist eingereicht.</b><br>' + esc(res.text) + '</div>' +
+          '<button class="knopf" id="nochmal">Noch einen Beleg einreichen</button> <button class="knopf rand" id="zst">Zur Startseite</button>';
+        $('#nochmal').onclick = function () { zeigeBeleg(m); };
+        $('#zst').onclick = function () { zeige('start'); };
+        window.scrollTo(0, 0);
+      }).catch(function (er) { knopfLaden(b, false); err.innerHTML = '<div class="fehler">' + esc(meldung(er)) + '</div>'; });
+  };
+}
+
+// ---------- Mitglieder ----------
+function zeigeMitglieder(m) {
+  rufe('mbMitglieder', S.token).then(function (d) { S.mitgl = d; mitgliederZeichnen(m, ''); })
+    .catch(function (e) { m.innerHTML = '<h2>Mitglieder</h2><div class="fehler">' + esc(meldung(e)) + '</div>'; });
+}
+function mitgliederZeichnen(m, filter) {
+  var d = S.mitgl, r = S.daten.rechte, h = '<h2>Mitglieder (' + d.liste.length + ')</h2>';
+  if (d.summe) h += '<div class="raster"><div class="kz"><small>Beiträge erwartet</small><b>' + euro(d.summe.erwartet) + '</b></div><div class="kz gold"><small>Schon bezahlt</small><b>' + euro(d.summe.bezahlt) + '</b></div>' +
+    '<div class="kz ' + (d.summe.offen ? 'rot' : '') + '"><small>Noch offen</small><b>' + d.summe.offen + ' Pers.</b></div><div class="kz"><small>Fehlt noch</small><b>' + euro(d.summe.erwartet - d.summe.bezahlt) + '</b></div></div>';
+  h += '<input class="suche" id="ms" placeholder="Name oder Tätigkeit suchen …" value="' + esc(filter) + '">';
+  if (d.summe) h += '<label class="haken"><input type="checkbox" id="nurOffen"> Nur wer noch nicht bezahlt hat</label>';
+  h += '<div class="karte" id="ml"></div>';
+  if (d.tabelle) h += '<p class="klein">Alle Daten: <a href="' + esc(d.tabelle) + '" target="_blank" rel="noopener">Mitglieder-Tabelle öffnen</a></p>';
+  m.innerHTML = h;
+  var zeichne = function () {
+    var q = $('#ms', m).value.toLowerCase(), nurOffen = $('#nurOffen', m) && $('#nurOffen', m).checked;
+    var l = d.liste.filter(function (x) { return (!q || (x.name + ' ' + x.taetigkeit).toLowerCase().indexOf(q) >= 0) && (!nurOffen || x.offen); });
+    $('#ml', m).innerHTML = l.length ? l.map(function (x, i) {
+      var bez = '';
+      if (x.beitrag !== undefined) {
+        bez = '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center"><span class="klein">' + esc(x.beitrag) + '</span> ' +
+          (x.betrag > 0 ? (x.offen ? '<span class="chip r">offen</span>' : '<span class="chip g">bezahlt</span>') : '') +
+          (x.bez1 ? '<span class="klein">· ' + (x.art === 'halb' ? '1. Rate ' : '') + esc(x.bez1) + '</span>' : '') +
+          (x.bez2 ? '<span class="klein">· 2. Rate ' + esc(x.bez2) + '</span>' : '') + '</div>';
+      }
+      var aktionen = '';
+      if (r.beitraegeBearbeiten && x.betrag > 0) aktionen += '<button class="knopf mini hell" data-bz="' + x.zeile + '">€ Zahlung</button>';
+      if (r.mitgliederBearbeiten) aktionen += '<button class="knopf mini rand" data-ae="' + x.zeile + '">✎</button>';
+      return '<div class="zeile"><div class="haupt"><b>' + esc(x.name) + '</b><span class="klein">' + esc(x.taetigkeit || '–') + (x.seit ? ' · dabei seit ' + esc(x.seit) : '') + '</span>' +
+        (x.telefon || x.mail ? '<div class="klein">' + (x.telefon ? '<a href="tel:' + esc(x.telefon.replace(/[^\d+]/g, '')) + '">' + esc(x.telefon) + '</a>' : '') +
+          (x.telefon && x.mail ? ' · ' : '') + (x.mail ? '<a href="mailto:' + esc(x.mail) + '">' + esc(x.mail) + '</a>' : '') + '</div>' : '') + bez + '</div>' +
+        (aktionen ? '<div style="display:flex;flex-direction:column;gap:6px">' + aktionen + '</div>' : '') + '</div>';
+    }).join('') : '<div class="leer">Niemand gefunden.</div>';
+    $$('[data-bz]', m).forEach(function (b) { b.onclick = function () { zahlungDialog(Number(b.dataset.bz), m); }; });
+    $$('[data-ae]', m).forEach(function (b) { b.onclick = function () { mitgliedDialog(Number(b.dataset.ae), m); }; });
+  };
+  $('#ms', m).oninput = zeichne;
+  if ($('#nurOffen', m)) $('#nurOffen', m).onchange = zeichne;
+  zeichne();
+}
+function zahlungDialog(zeile, m) {
+  var x = S.mitgl.liste.filter(function (y) { return y.zeile === zeile; })[0], halb = x.art === 'halb';
+  var feld = function (n, label, wert) {
+    var iso = wert ? wert.split('.').reverse().join('-') : '';
+    return '<div class="feld"><label>' + label + '</label><div style="display:flex;gap:8px"><input type="date" name="d' + n + '" value="' + iso + '" style="flex:1">' +
+      '<button type="button" class="knopf mini hell" data-heute="' + n + '">Heute</button><button type="button" class="knopf mini rand" data-leer="' + n + '">Leeren</button></div></div>';
+  };
+  var dl = dialog('<h2>Beitrag ' + esc(x.name) + '</h2><p class="klein">' + esc(x.beitrag) + '</p><form id="zf">' +
+    feld(1, halb ? '1. Rate bezahlt am' : 'Bezahlt am', x.bez1) + (halb ? feld(2, '2. Rate bezahlt am', x.bez2) : '') +
+    '<div id="ze"></div><button class="knopf voll">Speichern</button></form>');
+  $$('[data-heute]', dl).forEach(function (b) { b.onclick = function () { dl.querySelector('[name=d' + b.dataset.heute + ']').value = heute(); }; });
+  $$('[data-leer]', dl).forEach(function (b) { b.onclick = function () { dl.querySelector('[name=d' + b.dataset.leer + ']').value = ''; }; });
+  $('#zf', dl).onsubmit = function (e) {
+    e.preventDefault(); var f = e.target, b = $('button.knopf.voll', f); knopfLaden(b, true);
+    var iso = function (w) { return w ? w.split('.').reverse().join('-') : ''; };
+    var p = Promise.resolve(null);
+    if (f.d1.value !== iso(x.bez1)) p = p.then(function () { return rufe('mbBeitragBezahlt', S.token, zeile, x.name, 1, f.d1.value); });
+    if (halb && f.d2.value !== iso(x.bez2)) p = p.then(function () { return rufe('mbBeitragBezahlt', S.token, zeile, x.name, 2, f.d2.value); });
+    p.then(function (neu) { if (neu) S.mitgl = neu; dl.remove(); mitgliederZeichnen(m, $('#ms', m).value); toast('Gespeichert'); })
+      .catch(function (er) { knopfLaden(b, false); $('#ze', dl).innerHTML = '<div class="fehler">' + esc(meldung(er)) + '</div>'; });
+  };
+}
+function mitgliedDialog(zeile, m) {
+  var x = S.mitgl.liste.filter(function (y) { return y.zeile === zeile; })[0];
+  var dl = dialog('<h2>' + esc(x.name) + '</h2><form id="mf">' +
+    (x.telefon !== undefined ? '<div class="feld"><label>Telefon</label><input name="telefon" type="tel" value="' + esc(x.telefon) + '"></div><div class="feld"><label>E-Mail</label><input name="mail" type="email" value="' + esc(x.mail) + '"></div>' : '') +
+    '<div class="feld"><label>Tätigkeit im Verein</label><input name="taetigkeit" value="' + esc(x.taetigkeit) + '"></div><div id="me"></div><button class="knopf voll">Speichern</button></form>');
+  $('#mf', dl).onsubmit = function (e) {
+    e.preventDefault(); var f = e.target, b = $('button.knopf', f); knopfLaden(b, true);
+    var d = { taetigkeit: f.taetigkeit.value }; if (f.telefon) { d.telefon = f.telefon.value; d.mail = f.mail.value; }
+    rufe('mbMitgliedAendern', S.token, zeile, x.name, d).then(function (neu) { S.mitgl = neu; dl.remove(); mitgliederZeichnen(m, $('#ms', m).value); toast('Gespeichert'); })
+      .catch(function (er) { knopfLaden(b, false); $('#me', dl).innerHTML = '<div class="fehler">' + esc(meldung(er)) + '</div>'; });
+  };
+}
+
+// ---------- Dokumente ----------
+function zeigeDokumente(m) {
+  rufe('mbDokumente', S.token).then(function (d) { S.doks = d; S.rollen = d.rollen; dokZeichnen(m); })
+    .catch(function (e) { m.innerHTML = '<h2>Dokumente</h2><div class="fehler">' + esc(meldung(e)) + '</div>'; });
+}
+function dokZeichnen(m) {
+  var d = S.doks, r = S.daten.rechte, gruppen = {};
+  d.liste.forEach(function (x) { (gruppen[x.kategorie] = gruppen[x.kategorie] || []).push(x); });
+  var h = '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>Dokumente</h2>' + (r.dokumenteHochladen ? '<button class="knopf mini gold" id="dNeu">+ Hinzufügen</button>' : '') + '</div>';
+  h += '<input class="suche" id="ds" placeholder="Dokument suchen …"><div id="dl"></div>';
+  m.innerHTML = h;
+  var zeichne = function () {
+    var q = $('#ds', m).value.toLowerCase();
+    var namen = Object.keys(gruppen).sort();
+    var html = namen.map(function (g) {
+      var l = gruppen[g].filter(function (x) { return !q || (x.titel + ' ' + g).toLowerCase().indexOf(q) >= 0; });
+      if (!l.length) return '';
+      return '<div class="karte"><h3>' + esc(g) + '</h3>' + l.map(function (x) {
+        return '<div class="zeile"><div class="haupt"><b>' + esc(x.titel) + '</b><span class="klein">' + esc([x.am, x.von].filter(String).join(' · ')) +
+          (x.fuer !== 'Alle' ? ' · <span class="chip o">' + esc(x.fuer) + '</span>' : '') + '</span></div>' +
+          (x.datei ? '<button class="knopf mini" data-dat="' + esc(x.datei) + '">Öffnen</button>' : '<a class="knopf mini" href="' + esc(x.link) + '" target="_blank" rel="noopener">Öffnen</a>') +
+          (r.dokumenteHochladen ? '<button class="knopf mini rand" data-dl="' + x.zeile + '" data-t="' + esc(x.titel) + '" aria-label="Löschen">✕</button>' : '') + '</div>';
+      }).join('') + '</div>';
+    }).join('');
+    $('#dl', m).innerHTML = html || '<div class="leer">Keine Dokumente.</div>';
+    $$('[data-dat]', m).forEach(function (b) { b.onclick = function () { dateiOeffnen(b.dataset.dat, b); }; });
+    $$('[data-dl]', m).forEach(function (b) { b.onclick = function () {
+      fragen('„' + b.dataset.t + '“ löschen?').then(function (ja) { if (!ja) return;
+      rufe('mbDokLoeschen', S.token, Number(b.dataset.dl), b.dataset.t).then(function (n) { S.doks = n; dokZeichnen(m); toast('Gelöscht'); }).catch(function (e) { toast(meldung(e)); }); });
+    }; });
+  };
+  $('#ds', m).oninput = zeichne; zeichne();
+  if ($('#dNeu', m)) $('#dNeu', m).onclick = function () { dokDialog(m); };
+}
+function dokDialog(m) {
+  var kat = Object.keys(S.doks.liste.reduce(function (o, x) { o[x.kategorie] = 1; return o; }, { Allgemein: 1, Protokolle: 1, Finanzen: 1, Formulare: 1, Training: 1 }));
+  var datei = null;
+  var dl = dialog('<h2>Dokument hinzufügen</h2><form id="df"><div class="feld"><label>Titel</label><input name="titel" required></div>' +
+    '<div class="feld"><label>Kategorie</label><input name="kategorie" list="katl" value="Allgemein"><datalist id="katl">' + kat.map(function (k) { return '<option value="' + esc(k) + '">'; }).join('') + '</datalist></div>' +
+    '<div class="feld"><span class="lbl">Datei hochladen …</span><label class="knopf rand voll" style="cursor:pointer"><span id="dn">Datei wählen</span><input type="file" id="dd" style="display:none"></label></div>' +
+    '<div class="feld"><label>… oder Link (z. B. Google-Tabelle)</label><input name="link" placeholder="https://"></div>' +
+    '<div class="feld"><span class="lbl">Sichtbar für</span>' + rollenTags('fuer', S.doks.rollen) + '</div><div id="de"></div><button class="knopf voll">Speichern</button></form>');
+  $('#dd', dl).onchange = function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    if (f.size > 25 * 1024 * 1024) { toast('Datei zu groß (max. 25 MB)'); return; }
+    $('#dn', dl).textContent = 'Lädt …';
+    dateiLesen(f, 0).then(function (x) { datei = x; $('#dn', dl).textContent = '✓ ' + f.name; if (!dl.querySelector('[name=titel]').value) dl.querySelector('[name=titel]').value = f.name.replace(/\.\w+$/, ''); });
+  };
+  $('#df', dl).onsubmit = function (e) {
+    e.preventDefault(); var f = e.target, b = $('button.knopf.voll', f); knopfLaden(b, true);
+    rufe('mbDokHochladen', S.token, { titel: f.titel.value, kategorie: f.kategorie.value, link: f.link.value, fuer: gewaehlt('fuer', f),
+      datei: datei ? { name: datei.name, typ: datei.typ, daten: datei.daten } : null })
+      .then(function (n) { S.doks = n; dl.remove(); dokZeichnen(m); toast('Gespeichert'); })
+      .catch(function (er) { knopfLaden(b, false); $('#de', dl).innerHTML = '<div class="fehler">' + esc(meldung(er)) + '</div>'; });
+  };
+}
+
+// ---------- Mehr: Konto + Zugänge ----------
+function zeigeMehr(m) {
+  var d = S.daten, r = d.rechte;
+  var h = '<h2>' + (r.zugaenge ? 'Verwaltung' : 'Mein Konto') + '</h2>';
+  h += '<div class="karte"><h3>Ich</h3><div><b>' + esc(d.ich.name) + '</b> <span class="chip">' + esc(d.ich.rolle) + '</span><div class="klein">' + esc(d.ich.email) + '</div></div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="knopf mini rand" id="pwA">Passwort ändern</button><button class="knopf mini hell" id="ab">Abmelden</button></div></div>';
+  h += '<div class="karte"><h3>Das darfst du hier</h3><div id="meineRechte"></div>' + (r.zugaenge ? '' : '<div class="klein" style="margin-top:8px">Fehlt dir etwas? Sag dem Vorstand Bescheid.</div>') + '</div>';
+  if (r.zugaenge) h += '<div id="zg"><div class="lade">Zugänge laden …</div></div>';
+  h += '<div class="karte"><h3>Tipp fürs Handy</h3><div class="klein">Im Browser-Menü „Zum Startbildschirm hinzufügen“ wählen – dann ist der Mitgliederbereich wie eine App immer griffbereit.</div></div>';
+  m.innerHTML = h;
+  $('#ab').onclick = abmelden;
+  $('#pwA').onclick = function () {
+    var dl = dialog('<h2>Passwort ändern</h2><form id="pwf"><div class="feld"><label>Altes Passwort</label><input type="password" name="alt" autocomplete="current-password" required></div>' +
+      '<div class="feld"><label>Neues Passwort (min. 8 Zeichen)</label><input type="password" name="neu" autocomplete="new-password" minlength="8" required></div><div id="pwe"></div><button class="knopf voll">Ändern</button></form>');
+    $('#pwf', dl).onsubmit = function (e) {
+      e.preventDefault(); var f = e.target, b = $('button.knopf', f); knopfLaden(b, true);
+      rufe('mbPasswortAendern', S.token, f.alt.value, f.neu.value).then(function () { dl.remove(); toast('Passwort geändert'); })
+        .catch(function (er) { knopfLaden(b, false); $('#pwe', dl).innerHTML = '<div class="fehler">' + esc(meldung(er)) + '</div>'; });
+    };
+  };
+  var namen = { kontostand: 'Kontostand sehen', buchungen: 'Buchungen und Belege sehen', kassaBearbeiten: 'Überweisungen eintragen', belegEinreichen: 'Belege einreichen',
+    einnahmen: 'Einnahmen eintragen', mitglieder: 'Mitgliederliste', kontakte: 'Kontaktdaten', mitgliederBearbeiten: 'Mitglieder bearbeiten', beitraege: 'Beiträge sehen',
+    beitraegeBearbeiten: 'Beiträge eintragen', dokumenteHochladen: 'Dokumente verwalten', pinnwandSchreiben: 'Pinnwand schreiben', termineSchreiben: 'Termine eintragen', zugaenge: 'Zugänge verwalten' };
+  $('#meineRechte').innerHTML = '<div class="tags" style="margin-top:8px">' + Object.keys(r).filter(function (k) { return r[k]; }).map(function (k) { return '<span class="chip g">' + esc(namen[k] || k) + '</span>'; }).join('') + '</div>';
+  if (r.zugaenge) ladeZugaenge();
+}
+function ladeZugaenge() {
+  rufe('mbZugaenge', S.token).then(zugaengeZeichnen).catch(function (e) { $('#zg').innerHTML = '<div class="fehler">' + esc(meldung(e)) + '</div>'; });
+}
+function zugaengeZeichnen(z) {
+  S.rollen = z.rollen;
+  var h = '<div class="karte"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Zugänge (' + z.personen.length + ')</h3><button class="knopf mini gold" id="zNeu">+ Person freischalten</button></div>' +
+    z.personen.map(function (p, i) {
+      return '<div class="zeile"><div class="haupt"><b>' + esc(p.name) + '</b><span class="klein">' + esc(p.email) + '</span>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:5px"><span class="chip ' + (p.rolle === 'Admin' ? '' : 'g') + '">' + esc(p.rolle) + '</span>' +
+        (!p.aktiv ? '<span class="chip r">gesperrt</span>' : p.hatPasswort ? '<span class="klein">zuletzt: ' + esc(p.letzter || '–') + '</span>' : '<span class="chip o">noch nicht angemeldet</span>') + '</div></div>' +
+        '<div style="display:flex;flex-direction:column;gap:6px"><button class="knopf mini rand" data-zi="' + i + '">✎</button>' +
+        (p.aktiv && !p.ich ? '<button class="knopf mini hell" data-ein="' + i + '">✉ Einladen</button>' : '') + '</div></div>';
+    }).join('') + '</div>';
+  h += '<div class="karte"><h3>Rollen – wer darf was?</h3><div style="overflow-x:auto"><table class="liste"><tr><th></th>' + z.rollen.map(function (r) { return '<th style="text-align:center">' + esc(r) + '</th>'; }).join('') + '</tr>' +
+    z.rechte.map(function (r) { return '<tr><td>' + esc(r.text) + '</td>' + z.rollen.map(function (ro) { return '<td style="text-align:center;color:' + (ro === 'Admin' || r.rollen[ro] ? 'var(--g)' : '#bbb') + '">' + (ro === 'Admin' || r.rollen[ro] ? '✔' : '–') + '</td>'; }).join('') + '</tr>'; }).join('') +
+    '</table></div><p class="klein">Ändern: im Blatt „Rechte“ der Verwaltungs-Tabelle Häkchen setzen oder entfernen' + (S.daten.links.verwaltung ? ' (<a href="' + esc(S.daten.links.verwaltung) + '" target="_blank" rel="noopener">Tabelle öffnen</a>)' : '') + '.</p></div>';
+  $('#zg').innerHTML = h;
+  $('#zNeu').onclick = function () { zugangDialog(null, z); };
+  $$('[data-zi]').forEach(function (b) { b.onclick = function () { zugangDialog(z.personen[Number(b.dataset.zi)], z); }; });
+  $$('[data-ein]').forEach(function (b) { b.onclick = function () {
+    var p = z.personen[Number(b.dataset.ein)]; knopfLaden(b, true);
+    rufe('mbEinladen', S.token, p.email).then(function () { knopfLaden(b, false); toast('Einladung an ' + p.name + ' gesendet'); }).catch(function (e) { knopfLaden(b, false); toast(meldung(e)); });
+  }; });
+}
+function zugangDialog(p, z) {
+  var neu = !p; p = p || { name: '', email: '', rolle: 'Spieler', aktiv: true };
+  var dl = dialog('<h2>' + (neu ? 'Person freischalten' : esc(p.name)) + '</h2><form id="zf"><div class="feld"><label>Name</label><input name="name" required value="' + esc(p.name) + '"></div>' +
+    '<div class="feld"><label>E-Mail</label><input name="email" type="email" required value="' + esc(p.email) + '"' + (neu ? '' : ' readonly') + '></div>' +
+    '<div class="feld"><label>Rolle</label><select name="rolle">' + z.rollen.map(function (r) { return '<option' + (r === p.rolle ? ' selected' : '') + '>' + esc(r) + '</option>'; }).join('') + '</select></div>' +
+    '<label class="haken"><input type="checkbox" name="aktiv"' + (p.aktiv ? ' checked' : '') + '> Aktiv (darf sich anmelden)</label>' +
+    (neu ? '<label class="haken"><input type="checkbox" name="einladen" checked> Gleich eine Einladung mit Code per Mail schicken</label>' : '') +
+    '<div id="zfe"></div><button class="knopf voll">Speichern</button></form>');
+  $('#zf', dl).onsubmit = function (e) {
+    e.preventDefault(); var f = e.target, b = $('button.knopf', f); knopfLaden(b, true);
+    rufe('mbZugangSpeichern', S.token, { name: f.name.value, email: f.email.value, rolle: f.rolle.value, aktiv: f.aktiv.checked, einladen: f.einladen ? f.einladen.checked : false })
+      .then(function (n) { dl.remove(); zugaengeZeichnen(n); toast('Gespeichert'); })
+      .catch(function (er) { knopfLaden(b, false); $('#zfe', dl).innerHTML = '<div class="fehler">' + esc(meldung(er)) + '</div>'; });
+  };
+}
+
+// ---------- Los ----------
+S.token = speicher('mb_token');
+if (S.token) ladeStart(); else zeigeLogin();
+</script>
+</body>
+</html>
