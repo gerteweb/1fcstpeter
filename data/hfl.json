@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-08T08:35",
+ "stand": "2026-12-08T08:37",
  "quelle": "https://hflgraz.at/team.php?teamid=121",
  "team": {
   "name": "1.FC St.Peter",
@@ -64,7 +64,7 @@
    "datum": "08.10.2026",
    "zeit": "21:00",
    "heim": "1.FC St.Peter",
-   "gast": "MWM Grazile FÃ¼Ãe",
+   "gast": "MWM Grazile Füße",
    "th": 7,
    "tg": 0,
    "schiri": "Musa Emin Budak",
@@ -128,7 +128,7 @@
   {
    "datum": "14.07.2026",
    "zeit": "19:00",
-   "heim": "PhÃ¶nix Neuhart",
+   "heim": "Phönix Neuhart",
    "gast": "1.FC St.Peter",
    "th": 5,
    "tg": 6,
@@ -160,14 +160,14 @@
    "tg": 1,
    "schiri": "Deni Gasperov",
    "bewerb": "Herren | Liga III | 9. Runde",
-   "ort": "JSZ Sportplatz GÃ¶sting",
+   "ort": "JSZ Sportplatz Gösting",
    "logo_heim": "img/hfl/logo_pic_Logo_121_2023820221732big.png",
    "logo_gast": "img/hfl/logo_pic_Logo_65_20155595411big.gif"
   },
   {
    "datum": "22.05.2026",
    "zeit": "19:30",
-   "heim": "MWM Grazile FÃ¼Ãe",
+   "heim": "MWM Grazile Füße",
    "gast": "1.FC St.Peter",
    "th": 1,
    "tg": 0,
@@ -194,7 +194,7 @@
    "datum": "16.04.2026",
    "zeit": "21:00",
    "heim": "1.FC St.Peter",
-   "gast": "FC KrÃ¼cke",
+   "gast": "FC Krücke",
    "th": 6,
    "tg": 2,
    "schiri": "Deni Gasperov",
@@ -233,7 +233,7 @@
    "datum": "12.03.2026",
    "zeit": "21:00",
    "heim": "1.FC St.Peter",
-   "gast": "PhÃ¶nix Neuhart",
+   "gast": "Phönix Neuhart",
    "th": 1,
    "tg": 2,
    "schiri": "Deni Gasperov",
@@ -264,7 +264,7 @@
    "tg": 2,
    "schiri": "Ilija Perkosan",
    "bewerb": "Herren | Liga III | 1. Runde",
-   "ort": "ASVÃ-Mehrzweckhalle (Posthalle)",
+   "ort": "ASVÖ-Mehrzweckhalle (Posthalle)",
    "logo_heim": "img/hfl/logo_pic_Logo_111_2023114142357big.jpg",
    "logo_gast": "img/hfl/logo_pic_Logo_121_2023820221732big.png"
   }
@@ -453,7 +453,7 @@
   {
    "id": "4855",
    "nr": "20",
-   "name": "Max JÃ¼nemann",
+   "name": "Max Jünemann",
    "gruppe": "ab 1. Runde",
    "foto": "img/hfl/spieler_4855.jpg",
    "spiele": 9,
@@ -549,7 +549,7 @@
   {
    "id": "5310",
    "nr": "42",
-   "name": "Ingo KroiÃenbrunner",
+   "name": "Ingo Kroißenbrunner",
    "gruppe": "ab 1. Runde",
    "foto": "img/hfl/spieler_5310.jpg",
    "spiele": 4,
@@ -694,7 +694,7 @@
    "id": "5666",
    "nr": "00",
    "name": "Jakob Schafler",
-   "gruppe": "ab nÃ¤chster Saison",
+   "gruppe": "ab nächster Saison",
    "foto": "img/hfl/spieler_5666.gif",
    "spiele": 0,
    "tore": 0,
@@ -706,7 +706,7 @@
    "id": "5665",
    "nr": "00",
    "name": "Emrah Kuloglu",
-   "gruppe": "ab nÃ¤chster Saison",
+   "gruppe": "ab nächster Saison",
    "foto": "img/hfl/spieler_5665.gif",
    "spiele": 0,
    "tore": 0,
@@ -742,7 +742,7 @@
   },
   {
    "platz": 3,
-   "team": "PhÃ¶nix Neuhart",
+   "team": "Phönix Neuhart",
    "sp": 18,
    "s": 11,
    "u": 3,
@@ -814,7 +814,7 @@
   },
   {
    "platz": 9,
-   "team": "MWM Grazile FÃ¼Ãe",
+   "team": "MWM Grazile Füße",
    "sp": 18,
    "s": 4,
    "u": 1,
