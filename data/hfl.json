@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-07T14:50",
+ "stand": "2026-12-08T08:35",
  "quelle": "https://hflgraz.at/team.php?teamid=121",
  "team": {
   "name": "1.FC St.Peter",
@@ -7,472 +7,6 @@
   "gruendung": "25.06.2023",
   "farben": "Grün-Weiß"
  },
- "saison": {
-  "jahr": "2026",
-  "liga": "Liga III",
-  "platz": 2,
-  "sp": 18,
-  "s": 13,
-  "u": 1,
-  "n": 4,
-  "pkt": 40
- },
- "platzierungen": [
-  {
-   "saison": "2025",
-   "text": "2. Platz (Liga IIIa)"
-  },
-  {
-   "saison": "2024",
-   "text": "2. Platz (Liga IIIa)"
-  }
- ],
- "kader": [
-  {
-   "id": "4429",
-   "nr": "01",
-   "name": "Daniel Stojke",
-   "spiele": 58,
-   "tore": 2,
-   "blau": 1,
-   "rot": 0,
-   "saisontore": 1,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_4429.jpg"
-  },
-  {
-   "id": "4431",
-   "nr": "03",
-   "name": "Jan Predigkeit",
-   "spiele": 24,
-   "tore": 1,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 0,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_4431.jpg"
-  },
-  {
-   "id": "4432",
-   "nr": "04",
-   "name": "Manuel Pichler",
-   "spiele": 12,
-   "tore": 1,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 0,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_4432.jpg"
-  },
-  {
-   "id": "5341",
-   "nr": "05",
-   "name": "Kevin Soliz Nino",
-   "spiele": 11,
-   "tore": 4,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 4,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_5341.jpg"
-  },
-  {
-   "id": "4434",
-   "nr": "06",
-   "name": "Benedikt Adamek",
-   "spiele": 56,
-   "tore": 10,
-   "blau": 1,
-   "rot": 0,
-   "saisontore": 4,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_4434.jpg"
-  },
-  {
-   "id": "4435",
-   "nr": "07",
-   "name": "Julian Priebsch",
-   "spiele": 33,
-   "tore": 23,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 1,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_4435.jpg"
-  },
-  {
-   "id": "4433",
-   "nr": "08",
-   "name": "Samuel Schriebl",
-   "spiele": 36,
-   "tore": 5,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 1,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_4433.jpg"
-  },
-  {
-   "id": "4437",
-   "nr": "09",
-   "name": "Matthias Roschger",
-   "spiele": 47,
-   "tore": 16,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 6,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_4437.jpg"
-  },
-  {
-   "id": "4438",
-   "nr": "10",
-   "name": "Theo Lehrhofer",
-   "spiele": 55,
-   "tore": 22,
-   "blau": 1,
-   "rot": 0,
-   "saisontore": 8,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_4438.jpg"
-  },
-  {
-   "id": "4439",
-   "nr": "11",
-   "name": "Florian Kettenbach",
-   "spiele": 44,
-   "tore": 21,
-   "blau": 1,
-   "rot": 0,
-   "saisontore": 12,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_4439.jpg"
-  },
-  {
-   "id": "4440",
-   "nr": "12",
-   "name": "Jakob Nikoloff",
-   "spiele": 20,
-   "tore": 1,
-   "blau": 1,
-   "rot": 0,
-   "saisontore": 1,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_4440.jpg"
-  },
-  {
-   "id": "5308",
-   "nr": "13",
-   "name": "Philipp Schafler",
-   "spiele": 7,
-   "tore": 1,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 1,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_5308.jpg"
-  },
-  {
-   "id": "4443",
-   "nr": "14",
-   "name": "Lorenz Ohersthaller",
-   "spiele": 17,
-   "tore": 3,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 0,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_4443.jpg"
-  },
-  {
-   "id": "4487",
-   "nr": "17",
-   "name": "Michael Strenger",
-   "spiele": 32,
-   "tore": 9,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 4,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_4487.jpg"
-  },
-  {
-   "id": "4813",
-   "nr": "19",
-   "name": "Alexander Sedlack",
-   "spiele": 20,
-   "tore": 17,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 9,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_4813.jpg"
-  },
-  {
-   "id": "4855",
-   "nr": "20",
-   "name": "Max Jünemann",
-   "spiele": 9,
-   "tore": 5,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 1,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_4855.jpg"
-  },
-  {
-   "id": "4445",
-   "nr": "22",
-   "name": "Jakob Tafner",
-   "spiele": 17,
-   "tore": 3,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 0,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_4445.jpg"
-  },
-  {
-   "id": "5312",
-   "nr": "23",
-   "name": "Leon Kelmendi",
-   "spiele": 0,
-   "tore": 0,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 0,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_5312.jpg"
-  },
-  {
-   "id": "4854",
-   "nr": "25",
-   "name": "Francesco Mekael",
-   "spiele": 5,
-   "tore": 3,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 0,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_4854.jpg"
-  },
-  {
-   "id": "4509",
-   "nr": "27",
-   "name": "Konstantin Orasch",
-   "spiele": 11,
-   "tore": 0,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 0,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_4509.jpg"
-  },
-  {
-   "id": "4856",
-   "nr": "28",
-   "name": "Nikolaus Klose",
-   "spiele": 6,
-   "tore": 1,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 0,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_4856.jpg"
-  },
-  {
-   "id": "4693",
-   "nr": "37",
-   "name": "Felix Ohersthaller",
-   "spiele": 0,
-   "tore": 0,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 0,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_4693.jpg"
-  },
-  {
-   "id": "3375",
-   "nr": "40",
-   "name": "Elias Baumann",
-   "spiele": 5,
-   "tore": 0,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 0,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_3375.jpg"
-  },
-  {
-   "id": "5310",
-   "nr": "42",
-   "name": "Ingo Kroißenbrunner",
-   "spiele": 4,
-   "tore": 3,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 3,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_5310.jpg"
-  },
-  {
-   "id": "5309",
-   "nr": "43",
-   "name": "Christaime Ngoy",
-   "spiele": 4,
-   "tore": 0,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 0,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_5309.jpg"
-  },
-  {
-   "id": "4853",
-   "nr": "49",
-   "name": "Victor Weiss",
-   "spiele": 7,
-   "tore": 1,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 1,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_4853.jpg"
-  },
-  {
-   "id": "4447",
-   "nr": "69",
-   "name": "Maximilian Ebenberger",
-   "spiele": 9,
-   "tore": 3,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 0,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_4447.jpg"
-  },
-  {
-   "id": "4692",
-   "nr": "86",
-   "name": "Paul Gattringer",
-   "spiele": 1,
-   "tore": 1,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 0,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_4692.jpg"
-  },
-  {
-   "id": "4436",
-   "nr": "90",
-   "name": "Andreas Unterweger",
-   "spiele": 3,
-   "tore": 0,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 0,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_4436.jpg"
-  },
-  {
-   "id": "4448",
-   "nr": "99",
-   "name": "Martin Ahamer",
-   "spiele": 36,
-   "tore": 49,
-   "blau": 2,
-   "rot": 0,
-   "saisontore": 7,
-   "gruppe": "ab 1. Runde",
-   "foto": "img/hfl/spieler_4448.jpg"
-  },
-  {
-   "id": "4493",
-   "nr": "02",
-   "name": "Georg Peer",
-   "spiele": 6,
-   "tore": 2,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 0,
-   "gruppe": "ab 10. Runde",
-   "foto": "img/hfl/spieler_4493.jpg"
-  },
-  {
-   "id": "5378",
-   "nr": "18",
-   "name": "Paul Petz",
-   "spiele": 0,
-   "tore": 0,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 0,
-   "gruppe": "ab 10. Runde",
-   "foto": "img/hfl/spieler_5378.jpg"
-  },
-  {
-   "id": "5501",
-   "nr": "22",
-   "name": "Lorenz Engelberger",
-   "spiele": 0,
-   "tore": 0,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 0,
-   "gruppe": "ab 10. Runde",
-   "foto": "img/hfl/spieler_5501.jpg"
-  },
-  {
-   "id": "5455",
-   "nr": "33",
-   "name": "Lewin Schrag",
-   "spiele": 4,
-   "tore": 4,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 3,
-   "gruppe": "ab 10. Runde",
-   "foto": "img/hfl/spieler_5455.jpg"
-  },
-  {
-   "id": "5405",
-   "nr": "44",
-   "name": "Noah Scherz",
-   "spiele": 0,
-   "tore": 0,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 0,
-   "gruppe": "ab 10. Runde",
-   "foto": "img/hfl/spieler_5405.jpg"
-  },
-  {
-   "id": "5666",
-   "nr": "00",
-   "name": "Jakob Schafler",
-   "spiele": 0,
-   "tore": 0,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 0,
-   "gruppe": "ab nächster Saison",
-   "foto": "img/hfl/spieler_5666.jpg"
-  },
-  {
-   "id": "5665",
-   "nr": "00",
-   "name": "Emrah Kuloglu",
-   "spiele": 0,
-   "tore": 0,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 0,
-   "gruppe": "ab nächster Saison",
-   "foto": "img/hfl/spieler_5665.jpg"
-  }
- ],
  "spiele": [
   {
    "datum": "18.11.2026",
@@ -484,7 +18,7 @@
    "schiri": "Boban Mitic",
    "bewerb": "Herren | Liga III | 18. Runde",
    "ort": "Sportcenter Pichlergasse",
-   "logo_heim": "img/hfl/logo_pic_Logo_65_20155595411big.png",
+   "logo_heim": "img/hfl/logo_pic_Logo_65_20155595411big.gif",
    "logo_gast": "img/hfl/logo_pic_Logo_121_2023820221732big.png"
   },
   {
@@ -523,14 +57,14 @@
    "schiri": "Boban Mitic",
    "bewerb": "Herren | Liga III | 14. Runde",
    "ort": "Landessportzentrum Kunstrasen",
-   "logo_heim": "img/hfl/logo_pic_Logo_60_2012114113045.png",
+   "logo_heim": "img/hfl/logo_pic_Logo_60_2012114113045.gif",
    "logo_gast": "img/hfl/logo_pic_Logo_121_2023820221732big.png"
   },
   {
    "datum": "08.10.2026",
    "zeit": "21:00",
    "heim": "1.FC St.Peter",
-   "gast": "MWM Grazile Füße",
+   "gast": "MWM Grazile FÃ¼Ãe",
    "th": 7,
    "tg": 0,
    "schiri": "Musa Emin Budak",
@@ -563,7 +97,7 @@
    "bewerb": "Herren | Liga III | 10. Runde",
    "ort": "Landessportzentrum Kunstrasen",
    "logo_heim": "img/hfl/logo_pic_Logo_121_2023820221732big.png",
-   "logo_gast": "img/hfl/logo_pic_Logo_111_2023114142357big.png"
+   "logo_gast": "img/hfl/logo_pic_Logo_111_2023114142357big.jpg"
   },
   {
    "datum": "23.08.2026",
@@ -575,7 +109,7 @@
    "schiri": "Boban Mitic",
    "bewerb": "Herren | Liga III | 13. Runde",
    "ort": "Sportcenter Pichlergasse",
-   "logo_heim": "img/hfl/logo_pic_Logo_9_20081122124952.png",
+   "logo_heim": "img/hfl/logo_pic_Logo_9_20081122124952.gif",
    "logo_gast": "img/hfl/logo_pic_Logo_121_2023820221732big.png"
   },
   {
@@ -594,7 +128,7 @@
   {
    "datum": "14.07.2026",
    "zeit": "19:00",
-   "heim": "Phönix Neuhart",
+   "heim": "PhÃ¶nix Neuhart",
    "gast": "1.FC St.Peter",
    "th": 5,
    "tg": 6,
@@ -626,14 +160,14 @@
    "tg": 1,
    "schiri": "Deni Gasperov",
    "bewerb": "Herren | Liga III | 9. Runde",
-   "ort": "JSZ Sportplatz Gösting",
+   "ort": "JSZ Sportplatz GÃ¶sting",
    "logo_heim": "img/hfl/logo_pic_Logo_121_2023820221732big.png",
-   "logo_gast": "img/hfl/logo_pic_Logo_65_20155595411big.png"
+   "logo_gast": "img/hfl/logo_pic_Logo_65_20155595411big.gif"
   },
   {
    "datum": "22.05.2026",
    "zeit": "19:30",
-   "heim": "MWM Grazile Füße",
+   "heim": "MWM Grazile FÃ¼Ãe",
    "gast": "1.FC St.Peter",
    "th": 1,
    "tg": 0,
@@ -660,14 +194,14 @@
    "datum": "16.04.2026",
    "zeit": "21:00",
    "heim": "1.FC St.Peter",
-   "gast": "FC Krücke",
+   "gast": "FC KrÃ¼cke",
    "th": 6,
    "tg": 2,
    "schiri": "Deni Gasperov",
    "bewerb": "Pokal | Pokal Sechzehntelfinale",
    "ort": "Landessportzentrum Kunstrasen",
    "logo_heim": "img/hfl/logo_pic_Logo_121_2023820221732big.png",
-   "logo_gast": "img/hfl/logo_pic_Logo_103_2019627205334big.png"
+   "logo_gast": "img/hfl/logo_pic_Logo_103_2019627205334big.jpg"
   },
   {
    "datum": "09.04.2026",
@@ -680,7 +214,7 @@
    "bewerb": "Herren | Liga III | 5. Runde",
    "ort": "Landessportzentrum Kunstrasen",
    "logo_heim": "img/hfl/logo_pic_Logo_121_2023820221732big.png",
-   "logo_gast": "img/hfl/logo_pic_Logo_60_2012114113045.png"
+   "logo_gast": "img/hfl/logo_pic_Logo_60_2012114113045.gif"
   },
   {
    "datum": "26.03.2026",
@@ -693,13 +227,13 @@
    "bewerb": "Herren | Liga III | 4. Runde",
    "ort": "Landessportzentrum Kunstrasen",
    "logo_heim": "img/hfl/logo_pic_Logo_121_2023820221732big.png",
-   "logo_gast": "img/hfl/logo_pic_Logo_9_20081122124952.png"
+   "logo_gast": "img/hfl/logo_pic_Logo_9_20081122124952.gif"
   },
   {
    "datum": "12.03.2026",
    "zeit": "21:00",
    "heim": "1.FC St.Peter",
-   "gast": "Phönix Neuhart",
+   "gast": "PhÃ¶nix Neuhart",
    "th": 1,
    "tg": 2,
    "schiri": "Deni Gasperov",
@@ -730,9 +264,455 @@
    "tg": 2,
    "schiri": "Ilija Perkosan",
    "bewerb": "Herren | Liga III | 1. Runde",
-   "ort": "ASVÖ-Mehrzweckhalle (Posthalle)",
-   "logo_heim": "img/hfl/logo_pic_Logo_111_2023114142357big.png",
+   "ort": "ASVÃ-Mehrzweckhalle (Posthalle)",
+   "logo_heim": "img/hfl/logo_pic_Logo_111_2023114142357big.jpg",
    "logo_gast": "img/hfl/logo_pic_Logo_121_2023820221732big.png"
+  }
+ ],
+ "kader": [
+  {
+   "id": "4429",
+   "nr": "01",
+   "name": "Daniel Stojke",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_4429.jpg",
+   "spiele": 58,
+   "tore": 2,
+   "blau": 1,
+   "rot": 0,
+   "saisontore": 1
+  },
+  {
+   "id": "4431",
+   "nr": "03",
+   "name": "Jan Predigkeit",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_4431.jpg",
+   "spiele": 24,
+   "tore": 1,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 0
+  },
+  {
+   "id": "4432",
+   "nr": "04",
+   "name": "Manuel Pichler",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_4432.jpg",
+   "spiele": 12,
+   "tore": 1,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 0
+  },
+  {
+   "id": "5341",
+   "nr": "05",
+   "name": "Kevin Soliz Nino",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_5341.jpg",
+   "spiele": 11,
+   "tore": 4,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 4
+  },
+  {
+   "id": "4434",
+   "nr": "06",
+   "name": "Benedikt Adamek",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_4434.jpg",
+   "spiele": 56,
+   "tore": 10,
+   "blau": 1,
+   "rot": 0,
+   "saisontore": 4
+  },
+  {
+   "id": "4435",
+   "nr": "07",
+   "name": "Julian Priebsch",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_4435.jpg",
+   "spiele": 33,
+   "tore": 23,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 1
+  },
+  {
+   "id": "4433",
+   "nr": "08",
+   "name": "Samuel Schriebl",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_4433.jpg",
+   "spiele": 36,
+   "tore": 5,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 1
+  },
+  {
+   "id": "4437",
+   "nr": "09",
+   "name": "Matthias Roschger",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_4437.jpg",
+   "spiele": 47,
+   "tore": 16,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 6
+  },
+  {
+   "id": "4438",
+   "nr": "10",
+   "name": "Theo Lehrhofer",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_4438.jpg",
+   "spiele": 55,
+   "tore": 22,
+   "blau": 1,
+   "rot": 0,
+   "saisontore": 8
+  },
+  {
+   "id": "4439",
+   "nr": "11",
+   "name": "Florian Kettenbach",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_4439.jpg",
+   "spiele": 44,
+   "tore": 21,
+   "blau": 1,
+   "rot": 0,
+   "saisontore": 12
+  },
+  {
+   "id": "4440",
+   "nr": "12",
+   "name": "Jakob Nikoloff",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_4440.jpg",
+   "spiele": 20,
+   "tore": 1,
+   "blau": 1,
+   "rot": 0,
+   "saisontore": 1
+  },
+  {
+   "id": "5308",
+   "nr": "13",
+   "name": "Philipp Schafler",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_5308.jpg",
+   "spiele": 7,
+   "tore": 1,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 1
+  },
+  {
+   "id": "4443",
+   "nr": "14",
+   "name": "Lorenz Ohersthaller",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_4443.jpg",
+   "spiele": 17,
+   "tore": 3,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 0
+  },
+  {
+   "id": "4487",
+   "nr": "17",
+   "name": "Michael Strenger",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_4487.jpg",
+   "spiele": 32,
+   "tore": 9,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 4
+  },
+  {
+   "id": "4813",
+   "nr": "19",
+   "name": "Alexander Sedlack",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_4813.jpg",
+   "spiele": 20,
+   "tore": 17,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 9
+  },
+  {
+   "id": "4855",
+   "nr": "20",
+   "name": "Max JÃ¼nemann",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_4855.jpg",
+   "spiele": 9,
+   "tore": 5,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 1
+  },
+  {
+   "id": "4445",
+   "nr": "22",
+   "name": "Jakob Tafner",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_4445.jpg",
+   "spiele": 17,
+   "tore": 3,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 0
+  },
+  {
+   "id": "5312",
+   "nr": "23",
+   "name": "Leon Kelmendi",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_5312.jpg",
+   "spiele": 0,
+   "tore": 0,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 0
+  },
+  {
+   "id": "4854",
+   "nr": "25",
+   "name": "Francesco Mekael",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_4854.jpg",
+   "spiele": 5,
+   "tore": 3,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 0
+  },
+  {
+   "id": "4509",
+   "nr": "27",
+   "name": "Konstantin Orasch",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_4509.jpg",
+   "spiele": 11,
+   "tore": 0,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 0
+  },
+  {
+   "id": "4856",
+   "nr": "28",
+   "name": "Nikolaus Klose",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_4856.jpg",
+   "spiele": 6,
+   "tore": 1,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 0
+  },
+  {
+   "id": "4693",
+   "nr": "37",
+   "name": "Felix Ohersthaller",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_4693.jpg",
+   "spiele": 0,
+   "tore": 0,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 0
+  },
+  {
+   "id": "3375",
+   "nr": "40",
+   "name": "Elias Baumann",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_3375.jpg",
+   "spiele": 5,
+   "tore": 0,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 0
+  },
+  {
+   "id": "5310",
+   "nr": "42",
+   "name": "Ingo KroiÃenbrunner",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_5310.jpg",
+   "spiele": 4,
+   "tore": 3,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 3
+  },
+  {
+   "id": "5309",
+   "nr": "43",
+   "name": "Christaime Ngoy",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_5309.jpg",
+   "spiele": 4,
+   "tore": 0,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 0
+  },
+  {
+   "id": "4853",
+   "nr": "49",
+   "name": "Victor Weiss",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_4853.jpg",
+   "spiele": 7,
+   "tore": 1,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 1
+  },
+  {
+   "id": "4447",
+   "nr": "69",
+   "name": "Maximilian Ebenberger",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_4447.jpg",
+   "spiele": 9,
+   "tore": 3,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 0
+  },
+  {
+   "id": "4692",
+   "nr": "86",
+   "name": "Paul Gattringer",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_4692.jpg",
+   "spiele": 1,
+   "tore": 1,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 0
+  },
+  {
+   "id": "4436",
+   "nr": "90",
+   "name": "Andreas Unterweger",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_4436.jpg",
+   "spiele": 3,
+   "tore": 0,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 0
+  },
+  {
+   "id": "4448",
+   "nr": "99",
+   "name": "Martin Ahamer",
+   "gruppe": "ab 1. Runde",
+   "foto": "img/hfl/spieler_4448.jpg",
+   "spiele": 36,
+   "tore": 49,
+   "blau": 2,
+   "rot": 0,
+   "saisontore": 7
+  },
+  {
+   "id": "4493",
+   "nr": "02",
+   "name": "Georg Peer",
+   "gruppe": "ab 10. Runde",
+   "foto": "img/hfl/spieler_4493.jpg",
+   "spiele": 6,
+   "tore": 2,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 2
+  },
+  {
+   "id": "5378",
+   "nr": "18",
+   "name": "Paul Petz",
+   "gruppe": "ab 10. Runde",
+   "foto": "img/hfl/spieler_5378.jpg",
+   "spiele": 0,
+   "tore": 0,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 0
+  },
+  {
+   "id": "5501",
+   "nr": "22",
+   "name": "Lorenz Engelberger",
+   "gruppe": "ab 10. Runde",
+   "foto": "img/hfl/spieler_5501.jpg",
+   "spiele": 0,
+   "tore": 0,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 0
+  },
+  {
+   "id": "5455",
+   "nr": "33",
+   "name": "Lewin Schrag",
+   "gruppe": "ab 10. Runde",
+   "foto": "img/hfl/spieler_5455.jpg",
+   "spiele": 4,
+   "tore": 4,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 3
+  },
+  {
+   "id": "5405",
+   "nr": "44",
+   "name": "Noah Scherz",
+   "gruppe": "ab 10. Runde",
+   "foto": "img/hfl/spieler_5405.jpg",
+   "spiele": 0,
+   "tore": 0,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 0
+  },
+  {
+   "id": "5666",
+   "nr": "00",
+   "name": "Jakob Schafler",
+   "gruppe": "ab nÃ¤chster Saison",
+   "foto": "img/hfl/spieler_5666.gif",
+   "spiele": 0,
+   "tore": 0,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 0
+  },
+  {
+   "id": "5665",
+   "nr": "00",
+   "name": "Emrah Kuloglu",
+   "gruppe": "ab nÃ¤chster Saison",
+   "foto": "img/hfl/spieler_5665.gif",
+   "spiele": 0,
+   "tore": 0,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 0
   }
  ],
  "tabelle": [
@@ -746,7 +726,7 @@
    "tore": "72:25",
    "diff": 47,
    "pkt": 46,
-   "logo": "img/hfl/logo_pic_Logo_111_2023114142357big.png"
+   "logo": "img/hfl/logo_pic_Logo_111_2023114142357big.jpg"
   },
   {
    "platz": 2,
@@ -762,7 +742,7 @@
   },
   {
    "platz": 3,
-   "team": "Phönix Neuhart",
+   "team": "PhÃ¶nix Neuhart",
    "sp": 18,
    "s": 11,
    "u": 3,
@@ -806,7 +786,7 @@
    "tore": "32:49",
    "diff": -17,
    "pkt": 21,
-   "logo": "img/hfl/logo_pic_Logo_60_2012114113045.png"
+   "logo": "img/hfl/logo_pic_Logo_60_2012114113045.gif"
   },
   {
    "platz": 7,
@@ -818,7 +798,7 @@
    "tore": "34:61",
    "diff": -27,
    "pkt": 19,
-   "logo": "img/hfl/logo_pic_Logo_65_20155595411big.png"
+   "logo": "img/hfl/logo_pic_Logo_65_20155595411big.gif"
   },
   {
    "platz": 8,
@@ -834,7 +814,7 @@
   },
   {
    "platz": 9,
-   "team": "MWM Grazile Füße",
+   "team": "MWM Grazile FÃ¼Ãe",
    "sp": 18,
    "s": 4,
    "u": 1,
@@ -854,7 +834,27 @@
    "tore": "37:101",
    "diff": -64,
    "pkt": 11,
-   "logo": "img/hfl/logo_pic_Logo_9_20081122124952.png"
+   "logo": "img/hfl/logo_pic_Logo_9_20081122124952.gif"
+  }
+ ],
+ "saison": {
+  "liga": "Liga III",
+  "platz": 2,
+  "sp": 18,
+  "s": 13,
+  "u": 1,
+  "n": 4,
+  "pkt": 40,
+  "jahr": "2026"
+ },
+ "platzierungen": [
+  {
+   "saison": "2025",
+   "text": "2. Platz (Liga IIIa)"
+  },
+  {
+   "saison": "2024",
+   "text": "2. Platz (Liga IIIa)"
   }
  ]
 }
