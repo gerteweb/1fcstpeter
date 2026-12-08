@@ -169,6 +169,29 @@ tr.me td{background:var(--g);color:#fff;font-weight:700}
 .ce b{white-space:nowrap}
 .ce.past{opacity:.45}.ce.fei{color:var(--red)}
 .ce.now{background:var(--g);color:#fff;padding:6px 8px;margin:2px -8px;border-top:0}
+.kal{background:#fff;border:2px solid var(--ln);padding:20px clamp(12px,2.5vw,28px);margin-top:20px}
+.kh{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.kh h4{flex:1;text-align:center;font-size:clamp(24px,3vw,32px)}
+.kh button{width:46px;height:46px;border:2px solid var(--g);background:#fff;color:var(--g);font:700 26px/1 Inter;cursor:pointer}
+.kh button:hover:not(:disabled){background:var(--g);color:#fff}.kh button:disabled{opacity:.3;cursor:default}
+.kg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.kg .wd{font:600 12px "IBM Plex Mono";text-transform:uppercase;letter-spacing:.08em;color:var(--mut);text-align:center;padding:4px 0}
+.kg button{aspect-ratio:1/.6;border:1px solid var(--ln);background:#fff;font:600 16px Inter;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;padding:0}
+.kg button.e{background:var(--g3)}
+.kg button.past{opacity:.45}
+.kg button.today{outline:2px solid var(--ink);outline-offset:-2px}
+.kg button.sel{background:var(--g);color:#fff;border-color:var(--g)}
+.kg button:disabled{cursor:default;background:transparent;border-color:transparent}
+.kg .ds{display:flex;gap:3px;height:8px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%}
+.dot.k{background:var(--g)}.dot.s{background:var(--gold)}.dot.t{background:#7b3fa0}.dot.f{background:var(--red)}.dot.o{background:#a7b5aa}
+.kg button.sel .dot.k{background:#fff}
+.kd{margin-top:16px;border-top:2px solid var(--ink);padding-top:12px;min-height:60px}
+.kd h5{font-size:20px;margin-bottom:8px}
+.kd div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.kd small{display:block;color:var(--mut);font-size:13px}
+.kd p{color:var(--mut);font-size:15px}
+@media(max-width:520px){.kg button{font-size:14px;aspect-ratio:1/1}.kg .ds{gap:2px}.dot{width:6px;height:6px}}
 /* Sponsoren */
 .spons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);border-left:1px solid var(--ln);margin-top:30px}
 .sp{padding:30px 22px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);background:#fff;font:700 28px/1.05 Oswald;text-transform:uppercase;color:var(--ink);min-height:120px;display:flex;align-items:center}
@@ -321,8 +344,12 @@ footer a{color:#fff}
    <div class="pl rv"><span class="per">März – Mitte Oktober</span><h3>Sportland Steiermark</h3><p>Landessportzentrum, an Feiertagen geschlossen</p><span class="tm">Donnerstag 20:30 – 22:00</span></div>
    <div class="pl rv"><span class="per">Mitte Oktober – November</span><h3>KICKIT Augustinum</h3><p>Herbsttermine, wird noch gebucht</p><span class="tm o">Termin folgt</span></div>
   </div>
-  <div class="season rv"><span class="kick" style="margin:0">Unser Jahr 2027 auf einen Blick</span><div class="mon" id="mon"></div><div class="trk" id="trk"></div>
-   <div class="leg"><span><i style="background:#7cb883"></i>KICKIT</span><span><i style="background:var(--g)"></i>Sportland Steiermark</span><span><i style="background:#a7b5aa"></i>KICKIT Augustinum</span><span><i style="background:var(--red)"></i>Feiertag</span><span><i style="background:var(--g2);transform:rotate(45deg) scale(.8)"></i>Turniertag</span></div></div>
+  <div class="kal rv" id="kal">
+   <div class="kh"><button id="kp" aria-label="Voriger Monat">‹</button><h4 id="km"></h4><button id="kn" aria-label="Nächster Monat">›</button></div>
+   <div class="kg" id="kg"></div>
+   <div class="leg"><span><i class="dot k"></i>Training</span><span><i class="dot s"></i>Spiel</span><span><i class="dot t"></i>Turnier</span><span><i class="dot f"></i>Feiertag, kein Training</span><span><i class="dot o"></i>Termin folgt</span></div>
+   <div class="kd" id="kd"></div>
+  </div>
   <div class="note rv"><b>Wichtig</b><span>Mittrainieren geht nur mit ausgefülltem Mitgliedsantrag.</span></div>
   <div class="fees">
    <div class="fee rv"><div class="p">200 €<small> / Jahr</small></div><h4>Jahresabo</h4><p>Alle Trainings und Spiele für das ganze Jahr.</p></div>
@@ -335,7 +362,6 @@ footer a{color:#fff}
    <a class="btn b-green" href="https://docs.google.com/forms/d/e/1FAIpQLSdXBIXVmu3op7tmGMDP4cjFD0uhECZFoFfLVbsuH8EeXkPKtw/viewform" target="_blank" rel="noopener">Mitgliedsantrag online</a></div>
    <img src="img/qr.png" alt="QR-Code zum Mitgliedsantrag">
   </div>
-  <details class="rv"><summary>Alle Trainingstermine 2027</summary><div class="dc"><div class="cal" id="cal"></div></div></details>
  </div>
 </section>
 
@@ -420,21 +446,37 @@ for(let d=18;d<=53;d+=7)EV.push([new Date(Y,9,d),'o']);
 EV.sort((a,b)=>a[0]-b[0]);
 const INF={k:['KICKIT','19:00–20:00'],l:['Sportland Steiermark','20:30–22:00'],f:['Feiertag, kein Training',''],t:['Turniertag',''],o:['KICKIT Augustinum','Termin folgt']};
 const nx=EV.find(e=>e[1]!=='f'&&e[1]!=='t'&&e[0]>=tday);
-let cal='';for(let m=0;m<12;m++){const es=EV.filter(e=>e[0].getMonth()===m);if(!es.length)continue;
- cal+='<div class="cm"><h5>'+MN[m]+'</h5>'+es.map(e=>{const [d,k]=e,I=INF[k],c=(e===nx?'now ':'')+(d<tday?'past ':'')+(k==='f'?'fei':'');
-  return '<div class="ce '+c+'"><b>'+(k==='o'?'Wo. '+fd(d):WD[d.getDay()]+' '+fd(d))+'</b><span>'+I[0]+(I[1]?' · '+I[1]:'')+'</span></div>'}).join('')+'</div>'}
-$('cal').innerHTML=cal;
 if(nx){const [d,k]=nx,I=INF[k],n=Math.round((d-tday)/864e5);
  $('ntr').innerHTML+='<div class="big">'+(k==='o'?'Woche ab '+fd(d)+Y:WD[d.getDay()]+', '+fd(d)+d.getFullYear())+'</div><small>'+I[0]+(I[1]?' · '+I[1]:'')+' · '+(n===0?'heute':n===1?'morgen':'in '+n+' Tagen')+'</small>'}
 else $('ntr').innerHTML+='<div class="big">Folgt</div>';
 if(nx){const [d,k]=nx,I=INF[k],n=Math.round((d-tday)/864e5);$('nxd').textContent=k==='o'?'Woche ab '+fd(d)+Y:WD[d.getDay()]+', '+fd(d)+d.getFullYear();$('nxw').textContent=I[0]+(I[1]?' · '+I[1]:'');$('nxi').textContent=n===0?'heute':n===1?'morgen':'in '+n+' Tagen'}else $('nxt').style.display='none';
-/* Jahresband */
-const yS=dz(1,1),span=new Date(Y+1,0,1)-yS,pc=d=>((d-yS)/span*100).toFixed(2);
-$('mon').innerHTML=['Jän','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'].map(m=>'<span>'+m+'</span>').join('');
-let bh=[[dz(1,4),dz(2,28),'s-k','KICKIT'],[dz(3,4),dz(10,15),'s-l','Sportland<span class="lg">&nbsp;Steiermark</span>'],[dz(10,16),dz(11,30),'s-o','Augustinum']].map(x=>'<div class="seg '+x[2]+'" style="left:'+pc(x[0])+'%;width:'+(pc(x[1])-pc(x[0])).toFixed(2)+'%">'+x[3]+'</div>').join('');
-bh+=[dz(5,6),dz(5,27)].map(d=>'<div class="gap" style="left:'+pc(d)+'%"></div>').join('')+'<div class="pin" style="left:'+pc(dz(8,7))+'%" title="Turniertag"></div>';
-if(tday>=yS&&tday<new Date(Y+1,0,1))bh+='<div class="today" style="left:'+pc(tday)+'%"></div>';
-$('trk').innerHTML=bh;
+/* Monatskalender */
+const KT={k:'k',l:'k',f:'f',t:'t',o:'o'};
+let KE=EV.map(e=>({d:e[0],typ:KT[e[1]],t:INF[e[1]][0],z:e[1]==='o'?'Wochentermin, Tag folgt':INF[e[1]][1]}));
+const dkey=d=>d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();
+let kM,kSel=null;
+function kRange(){const ds=KE.map(e=>e.d);const mn=new Date(Math.min(...ds)),mx=new Date(Math.max(...ds));return [new Date(mn.getFullYear(),mn.getMonth(),1),new Date(mx.getFullYear(),mx.getMonth(),1)]}
+function kDraw(){
+ const [r0,r1]=kRange();if(kM<r0)kM=r0;if(kM>r1)kM=r1;
+ $('km').textContent=MN[kM.getMonth()]+' '+kM.getFullYear();
+ $('kp').disabled=kM<=r0;$('kn').disabled=kM>=r1;
+ const by={};KE.forEach(e=>{(by[dkey(e.d)]=by[dkey(e.d)]||[]).push(e)});
+ const first=new Date(kM.getFullYear(),kM.getMonth(),1),off=(first.getDay()+6)%7,n=new Date(kM.getFullYear(),kM.getMonth()+1,0).getDate();
+ let h=['Mo','Di','Mi','Do','Fr','Sa','So'].map(w=>'<span class="wd">'+w+'</span>').join('');
+ for(let i=0;i<off;i++)h+='<button disabled aria-hidden="true"></button>';
+ for(let d=1;d<=n;d++){const dt=new Date(kM.getFullYear(),kM.getMonth(),d),es=by[dkey(dt)]||[];
+  const c=(es.length?'e ':'')+(dt<tday?'past ':'')+(+dt===+tday?'today ':'')+(kSel&&+dt===+kSel?'sel':'');
+  h+='<button class="'+c+'" data-d="'+d+'"'+(es.length?'':' tabindex="-1"')+' aria-label="'+d+'. '+MN[kM.getMonth()]+(es.length?', '+es.length+' Termin'+(es.length>1?'e':''):'')+'">'+d+'<span class="ds">'+es.map(e=>'<i class="dot '+e.typ+'"></i>').join('')+'</span></button>'}
+ $('kg').innerHTML=h;
+ $('kg').querySelectorAll('button[data-d]').forEach(b=>b.onclick=()=>{kSel=new Date(kM.getFullYear(),kM.getMonth(),+b.dataset.d);kDraw()});
+ const showDay=kSel&&kSel.getMonth()===kM.getMonth()&&kSel.getFullYear()===kM.getFullYear();
+ const list=showDay?(by[dkey(kSel)]||[]):KE.filter(e=>e.d.getMonth()===kM.getMonth()&&e.d.getFullYear()===kM.getFullYear()).sort((a,b)=>a.d-b.d);
+ $('kd').innerHTML='<h5>'+(showDay?WD[kSel.getDay()]+', '+fd(kSel)+kSel.getFullYear():'Alle Termine im '+MN[kM.getMonth()])+'</h5>'+(list.length?list.map(e=>'<div><b><i class="dot '+e.typ+'"></i> '+WD[e.d.getDay()]+' '+fd(e.d)+'</b><span>'+esc(e.t)+(e.z?'<small>'+esc(e.z)+'</small>':'')+'</span></div>').join(''):'<p>'+(showDay?'An diesem Tag ist nichts geplant.':'In diesem Monat sind keine Termine eingetragen.')+'</p>');
+}
+$('kp').onclick=()=>{kM=new Date(kM.getFullYear(),kM.getMonth()-1,1);kSel=null;kDraw()};
+$('kn').onclick=()=>{kM=new Date(kM.getFullYear(),kM.getMonth()+1,1);kSel=null;kDraw()};
+{const nxe=KE.filter(e=>e.d>=tday).sort((a,b)=>a.d-b.d)[0];kM=nxe?new Date(nxe.d.getFullYear(),nxe.d.getMonth(),1):new Date(tday.getFullYear(),tday.getMonth(),1)}
+kDraw();
 
 /* Turnier-Countdown */
 const T=dz(8,7),days=Math.round((T-tday)/864e5);
@@ -459,6 +501,9 @@ function render(D){
   $('last').innerHTML='<h4>Letztes Spiel</h4><div class="big"><span class="res '+r+'">'+r+'</span>'+esc(nm(l.heim))+' '+l.th+':'+l.tg+' '+esc(nm(l.gast))+'</div><small>'+esc(l.datum)+' · '+esc(l.bewerb||'')+'</small>'}
  $('games').innerHTML=sp.slice().reverse().map(g=>{let sc='–:–',r='';if(g.th!=null&&g.tg!=null){sc=g.th+':'+g.tg;const home=ME.test(g.heim),us=home?g.th:g.tg,th=home?g.tg:g.th;r=us>th?'S':us<th?'N':'U'}
   return '<div class="gm '+r+'"><span class="d">'+esc(g.datum)+'</span><div>'+(r?'<span class="res '+r+'">'+r+'</span>':'')+esc(nm(g.heim))+' – '+esc(nm(g.gast))+'<small>'+esc(g.bewerb||'')+'</small></div><span class="sc">'+sc+'</span></div>'}).join('');
+ KE=KE.concat(sp.map(g=>({d:g.d,typ:'s',t:nm(g.heim)+' – '+nm(g.gast)+(g.th!=null&&g.tg!=null?' '+g.th+':'+g.tg:''),z:[g.zeit,g.bewerb,g.ort].filter(Boolean).join(' · ')})));
+ {const nxe=KE.filter(e=>e.d>=tday).sort((a,b)=>a.d-b.d)[0];if(nxe)kM=new Date(nxe.d.getFullYear(),nxe.d.getMonth(),1)}
+ kDraw();
  const S=D.saison||{};
  $('tabt').textContent=(S.liga||'')+' '+(S.jahr||'');
  $('tab').innerHTML=(D.tabelle||[]).map(t=>'<tr class="'+(ME.test(t.team)?'me':'')+'"><td>'+t.platz+'</td><td><span class="tl">'+logo(t.logo,t.team)+esc(nm(t.team))+'</span></td><td class="n">'+t.sp+'</td><td class="n">'+t.s+'</td><td class="n">'+t.u+'</td><td class="n">'+t.n+'</td><td class="n">'+esc(t.tore)+'</td><td class="n"><b>'+t.pkt+'</b></td></tr>').join('');
