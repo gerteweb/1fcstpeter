@@ -21,7 +21,7 @@ S.headers["User-Agent"] = "Vereinswebsite-Abgleich (1x pro Stunde)"
 def get(url):
     r = S.get(BASE + url, timeout=30)
     r.raise_for_status()
-    return BeautifulSoup(r.text, "html.parser")
+    return BeautifulSoup(r.content, "html.parser")
 
 
 def txt(el):
