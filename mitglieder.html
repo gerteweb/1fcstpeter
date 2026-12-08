@@ -130,6 +130,21 @@ main{max-width:980px;margin:0 auto;padding:16px 14px calc(90px + env(safe-area-i
 .lade{text-align:center;padding:40px 0;color:var(--grau)}
 .lade:before{content:"";display:block;width:30px;height:30px;margin:0 auto 10px;border:3px solid var(--gl);border-top-color:var(--g);border-radius:50%;animation:dreh 0.8s linear infinite}
 @keyframes dreh{to{transform:rotate(360deg)}}
+.kal{padding:12px}
+.kalkopf{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kalkopf b{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:19px}
+.kgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:10px}
+.kw{text-align:center;font-size:11px;font-weight:700;color:var(--grau);text-transform:uppercase;padding:4px 0}
+.kt{border:1px solid var(--linie);background:#fff;min-height:52px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font:600 14px Inter,sans-serif;color:var(--txt)}
+.kt.leer{border:0;background:none;cursor:default}
+.kt.hat{background:var(--gl)}
+.kt.heute span{background:var(--gd);color:#fff;padding:0 5px}
+.kt.gew{outline:2.5px solid var(--gold);outline-offset:-2px}
+.kt i{display:flex;gap:2px;flex-wrap:wrap;justify-content:center;font-style:normal}
+.kt em{display:block;min-width:14px;height:14px;font:700 10px/14px Inter,sans-serif;color:#fff;font-style:normal;text-align:center;padding:0 2px}
+@media(min-width:620px){.kt{min-height:70px}}
+.anwk{flex:0 0 46px;height:46px;border:2px solid var(--linie);background:#fff;font-size:24px;font-weight:700;color:#fff;cursor:pointer}
+.anwk.an{background:var(--gm);border-color:var(--gm)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom));background:var(--gd);color:#fff;padding:11px 16px;z-index:60;font-weight:600;font-size:14px;max-width:90%;border-left:4px solid var(--gold)}
 table.liste{width:100%;border-collapse:collapse;font-size:14px}
 table.liste td,table.liste th{padding:8px 6px;border-bottom:1px solid var(--linie);text-align:left;vertical-align:top}
@@ -165,6 +180,7 @@ class Sheet { constructor(name,ss){this.name=name;this.ss=ss;this.v=[];this.rt={
       getRow(){return r}, getLastRow(){return r+nr-1}, getSheet(){return sh} }); }
   getDataRange(){ return this.getRange(1,1,this.getLastRow(),this.getLastColumn()); }
   appendRow(a){ const z=this.getLastRow()+1; a.forEach((x,j)=>this.set(z,j+1,x)); }
+  insertRowAfter(z){ this.v.splice(z,0,[]); const n={}; for(const k in this.rt){ const [a,b]=k.split(':').map(Number); n[(a>z?a+1:a)+':'+b]=this.rt[k]; } this.rt=n; }
   deleteRow(z){ this.v.splice(z-1,1); const n={}; for(const k in this.rt){ const [a,b]=k.split(':').map(Number); if(a<z) n[k]=this.rt[k]; else if(a>z) n[(a-1)+':'+b]=this.rt[k]; } this.rt=n; }
   setFrozenRows(){} setColumnWidth(){} hideColumns(){} clearConditionalFormatRules(){} clear(){this.v=[];}
 }
@@ -230,13 +246,18 @@ var MB_KONTOINHABER = '1.FC St.Peter';
 var MB_TZ = 'Europe/Vienna';
 
 var MB_BLATT = { zugaenge: 'Zugänge', rechte: 'Rechte', termine: 'Termine', pinnwand: 'Pinnwand', dokumente: 'Dokumente',
-                 einst: 'Einstellungen', protokoll: 'Protokoll' };
+                 einst: 'Einstellungen', protokoll: 'Protokoll', anwesenheit: 'Anwesenheit', tgeld: 'Trainingsgeld' };
+var MB_STAND = '2';   // Version der Tabellen-Struktur (ältere Tabellen werden automatisch nachgerüstet)
+var MB_ARTEN = ['Training', 'Spiel', 'Sonstiges'];
+var MB_ANW_SPALTEN = ['Termin-ID', 'Datum', 'Termin', 'Name', 'E-Mail', 'Rückmeldung', 'Grund', 'Anwesend', 'Gäste', 'Geändert von', 'Geändert am'];
 var MB_E = {
   mail: 'Vereins-E-Mail (bekommt Infos)',
   kassa: 'Kassa-Tabelle (Link)',
   mitglieder: 'Mitglieder-Tabelle (Link zur Antwort-Tabelle)',
   ordner: 'Dokumente-Ordner (wird automatisch angelegt)',
-  link: 'Link zum Mitgliederbereich (wird beim Öffnen eingetragen)'
+  link: 'Link zum Mitgliederbereich (wird beim Öffnen eingetragen)',
+  preisTraining: 'Preis pro Training ohne Abo (€)',
+  preisGast: 'Preis pro Gast und Training (€)'
 };
 
 // Rollen = Spalten im Blatt „Rechte“. Weitere Rollen: einfach eine Spalte dazu.
@@ -256,7 +277,12 @@ var MB_RECHTE = [
   ['dokumenteHochladen',  'Dokumente hochladen, Links eintragen, löschen',                   1, 1, 1, 0, 0],
   ['pinnwandSchreiben',   'Pinnwand: Beiträge schreiben',                                    1, 1, 1, 0, 0],
   ['termineSchreiben',    'Termine eintragen und löschen',                                   1, 1, 0, 0, 0],
-  ['zugaenge',            'Zugänge verwalten (Personen freischalten, Rollen vergeben)',      1, 0, 0, 0, 0]
+  ['zugaenge',            'Zugänge verwalten (Personen freischalten, Rollen vergeben)',      1, 0, 0, 0, 0],
+  ['teilnehmen',          'Bei Trainings und Spielen zu- oder absagen, Gäste anmelden',       1, 1, 1, 1, 0],
+  ['anwesenheit',         'Anwesenheitsliste führen und nachträglich ändern',                1, 1, 0, 0, 0],
+  ['statistik',           'Statistik Trainingsbeteiligung aller Spieler sehen',              1, 1, 0, 0, 0],
+  ['trainingsgeld',       'Trainingsgeld: sehen, wer was schuldet',                          1, 1, 1, 0, 0],
+  ['trainingsgeldBearbeiten', 'Trainingsgeld-Zahlungen eintragen',                           1, 0, 1, 0, 0]
 ];
 
 var MB_LOGO = '';
@@ -372,6 +398,7 @@ function einrichten() {
   var leer = ss.getSheetByName('Tabellenblatt1') || ss.getSheetByName('Sheet1');
   if (leer && leer.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(leer);
   mbDokOrdner_();
+  mbNachruesten_(ss, true);
   ss.setActiveSheet(e);
   Logger.log('Fertig! Jetzt: 1) Im Blatt „Einstellungen“ den Link zur Kassa-Tabelle eintragen. ' +
              '2) Bereitstellen → Neue Bereitstellung → Web-App (Ausführen als: Ich, Zugriff: Jeder). ' +
@@ -524,6 +551,7 @@ function mbAlteSitzungenWeg_(props) {
 
 /** Prüft bei JEDEM Aufruf: Sitzung gültig, Person noch aktiv; Rechte frisch aus dem Blatt „Rechte“. */
 function mbSitzung_(token) {
+  MB_CACHE = {};
   if (!token) throw new Error('ABGEMELDET');
   var cache = CacheService.getScriptCache(), email = cache.get('s:' + token);
   if (!email) {
@@ -604,6 +632,7 @@ function mbCode_() { return String(100000 + Math.floor(Math.random() * 900000));
 // 4. Start (Übersicht nach dem Login)
 // =====================================================================================
 function mbStart(token) {
+  mbNachruesten_(mbSS_(), false);
   var p = mbSitzung_(token), r = p.rechte;
   var res = { ich: { name: p.name, email: p.email, rolle: p.rolle }, rechte: r, verein: MB_VEREIN,
               termine: mbTermine_(p), pinnwand: mbPinnwand_(p), kassa: null, kassaFehler: '', mitglieder: null,
@@ -626,14 +655,49 @@ function mbSichtbar_(text, rolle) {
 }
 
 function mbTermine_(p) {
+  var heute = new Date(); heute.setHours(0, 0, 0, 0);
+  var liste = mbTermineAlle_().filter(function (t) { return t.d >= heute && mbSichtbar_(t.fuer, p.rolle); }).slice(0, 30);
+  return mbTermineAusgeben_(p, liste);
+}
+
+/** Alle Termine aus dem Blatt (mit ID und Art), nach Datum sortiert. Fehlende IDs werden vergeben. */
+function mbTermineAlle_() {
   var sh = mbSS_().getSheetByName(MB_BLATT.termine);
   if (!sh || sh.getLastRow() < 2) return [];
+  var n = sh.getLastRow() - 1, w = sh.getRange(2, 1, n, 8).getValues(), neu = false;
+  var liste = w.map(function (r, i) {
+    if (!(r[0] instanceof Date) || !String(r[2]).trim()) return null;
+    if (!String(r[7]).trim()) { r[7] = 'T' + Utilities.getUuid().replace(/-/g, '').slice(0, 8); neu = true; }
+    if (MB_ARTEN.indexOf(String(r[6]).trim()) < 0) { r[6] = mbArtRaten_(r[2]); neu = true; }
+    return { zeile: i + 2, d: r[0], zeit: String(r[1] || ''), was: String(r[2] || ''), ort: String(r[3] || ''), fuer: String(r[4] || ''),
+             art: String(r[6]), id: String(r[7]) };
+  }).filter(Boolean);
+  if (neu) sh.getRange(2, 7, n, 2).setValues(w.map(function (r) { return [r[6] || '', r[7] || '']; }));
+  return liste.sort(function (a, b) { return a.d - b.d; });
+}
+
+function mbArtRaten_(was) {
+  var t = String(was).toLowerCase();
+  if (t.indexOf('training') >= 0) return 'Training';
+  if (/spiel|match|turnier|cup/.test(t)) return 'Spiel';
+  return 'Sonstiges';
+}
+
+/** Termine für die Seite aufbereiten, inkl. Zu-/Absagen und der eigenen Rückmeldung. */
+function mbTermineAusgeben_(p, liste) {
+  var anw = mbAnwAlle_(), ich = mbMeinName_(p).toLowerCase();
   var heute = new Date(); heute.setHours(0, 0, 0, 0);
-  return sh.getRange(2, 1, sh.getLastRow() - 1, 6).getValues().map(function (r, i) {
-    return { zeile: i + 2, d: r[0], zeit: String(r[1] || ''), was: String(r[2] || ''), ort: String(r[3] || ''), fuer: String(r[4] || '') };
-  }).filter(function (t) { return t.d instanceof Date && t.d >= heute && t.was && mbSichtbar_(t.fuer, p.rolle); })
-    .sort(function (a, b) { return a.d - b.d; }).slice(0, 30)
-    .map(function (t) { t.datum = mbD_(t.d); t.tag = Utilities.formatDate(t.d, MB_TZ, 'u'); t.iso = Utilities.formatDate(t.d, MB_TZ, 'yyyy-MM-dd'); delete t.d; return t; });
+  return liste.map(function (t) {
+    var zeilen = anw.filter(function (a) { return a.id === t.id; });
+    var zu = zeilen.filter(function (a) { return a.status === 'zugesagt'; }), ab = zeilen.filter(function (a) { return a.status === 'abgesagt'; });
+    var mein = zeilen.filter(function (a) { return a.name.toLowerCase() === ich; })[0];
+    return { zeile: t.zeile, id: t.id, art: t.art, was: t.was, zeit: t.zeit, ort: t.ort, fuer: t.fuer,
+             datum: mbD_(t.d), iso: Utilities.formatDate(t.d, MB_TZ, 'yyyy-MM-dd'), tag: Utilities.formatDate(t.d, MB_TZ, 'u'), vorbei: t.d < heute,
+             zu: zu.length, ab: ab.length, gaeste: zu.reduce(function (s, a) { return s + a.gaeste.length; }, 0),
+             anwesend: zeilen.filter(function (a) { return a.anwesend === true; }).length,
+             zuNamen: zu.map(function (a) { return a.name; }), abNamen: ab.map(function (a) { return a.name; }),
+             ich: mein ? { status: mein.status, grund: mein.grund, gaeste: mein.gaeste, anwesend: mein.anwesend } : null };
+  });
 }
 
 function mbPinnwand_(p) {
@@ -668,9 +732,19 @@ function mbTerminSpeichern(token, d) {
   var p = mbSitzung_(token); mbDarf_(p, 'termineSchreiben');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d.datum || '')) throw new Error('Datum fehlt.');
   if (!mbText_(d.was)) throw new Error('Bitte angeben, was stattfindet.');
-  var t = d.datum.split('-');
-  mbSS_().getSheetByName(MB_BLATT.termine).appendRow([new Date(+t[0], +t[1] - 1, +t[2], 12), mbText_(d.zeit, 40), mbText_(d.was, 200), mbText_(d.ort, 200), mbFuer_(d.fuer), p.name]);
-  mbProtokoll_(p.email, 'Termin eingetragen: ' + d.datum + ' ' + d.was);
+  var t = d.datum.split('-'), start = new Date(+t[0], +t[1] - 1, +t[2], 12), tage = [start];
+  if (/^\d{4}-\d{2}-\d{2}$/.test(d.bis || '')) {   // Serie: jede Woche bis …
+    var b = d.bis.split('-'), ende = new Date(+b[0], +b[1] - 1, +b[2], 12);
+    for (var x = new Date(start.getTime() + 7 * 864e5); x <= ende && tage.length < 60; x = new Date(x.getTime() + 7 * 864e5)) tage.push(x);
+  }
+  var art = MB_ARTEN.indexOf(d.art) >= 0 ? d.art : mbArtRaten_(d.was), fuer = mbFuer_(d.fuer);
+  var zeilen = tage.map(function (tag) {
+    return [tag, mbText_(d.zeit, 40), mbText_(d.was, 200), mbText_(d.ort, 200), fuer, p.name, art, 'T' + Utilities.getUuid().replace(/-/g, '').slice(0, 8)];
+  });
+  var sh = mbSS_().getSheetByName(MB_BLATT.termine);
+  sh.getRange(sh.getLastRow() + 1, 1, zeilen.length, 8).setValues(zeilen);
+  sh.getRange(2, 1, sh.getLastRow() - 1, 1).setNumberFormat('dd.MM.yyyy');
+  mbProtokoll_(p.email, 'Termin eingetragen: ' + d.datum + ' ' + d.was + (tage.length > 1 ? ' (' + tage.length + ' Termine, wöchentlich)' : ''));
   return mbTermine_(p);
 }
 
@@ -1187,7 +1261,291 @@ function mbEinladungSenden_(email, name, von) {
 
 
 // =====================================================================================
-// 9. Hilfsfunktionen
+// 9. Training, Spiele, Anwesenheit, Statistik, Trainingsgeld
+// =====================================================================================
+var MB_CACHE = {};   // gilt nur für einen Aufruf (wird in mbSitzung_ geleert)
+
+/** Fehlende Blätter, Spalten, Rechte und Einstellungen in älteren Tabellen ergänzen. */
+function mbNachruesten_(ss, immer) {
+  var props = PropertiesService.getScriptProperties();
+  if (!immer && props.getProperty('STAND') === MB_STAND) return;
+  var gruen = '#1b5e20';
+  var r = ss.getSheetByName(MB_BLATT.rechte);
+  if (r && r.getLastRow() > 0) {
+    var kopf = r.getRange(1, 1, 1, r.getLastColumn()).getValues()[0].map(function (x) { return String(x).trim(); });
+    var keys = r.getRange(1, 1, r.getLastRow(), 1).getValues().map(function (x) { return String(x[0]).trim(); });
+    var letzte = 1;
+    keys.forEach(function (k, i) { if (k) letzte = i + 1; });
+    MB_RECHTE.forEach(function (z) {
+      if (keys.indexOf(z[0]) >= 0) return;
+      r.insertRowAfter(letzte); letzte++;
+      var werte = [z[0], z[1]].concat(kopf.slice(2).map(function (rolle) { var i = MB_ROLLEN.indexOf(rolle); return i >= 0 ? z[2 + i] === 1 : false; }));
+      r.getRange(letzte, 1, 1, werte.length).setValues([werte]);
+      if (werte.length > 2) r.getRange(letzte, 3, 1, werte.length - 2).insertCheckboxes().setHorizontalAlignment('center');
+      keys.push(z[0]);
+    });
+  }
+  var t = ss.getSheetByName(MB_BLATT.termine);
+  if (t) {
+    if (String(t.getRange(1, 7).getValue()) !== 'Art') t.getRange(1, 7, 1, 2).setValues([['Art', 'ID']]).setBackground(gruen).setFontColor('#ffffff').setFontWeight('bold');
+    t.getRange(2, 7, 500, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(MB_ARTEN, true).build());
+  }
+  var a = ss.getSheetByName(MB_BLATT.anwesenheit) || ss.insertSheet(MB_BLATT.anwesenheit);
+  if (a.getLastRow() === 0) {
+    a.getRange(1, 1, 1, MB_ANW_SPALTEN.length).setValues([MB_ANW_SPALTEN]).setBackground(gruen).setFontColor('#ffffff').setFontWeight('bold');
+    a.setFrozenRows(1);
+    [90, 95, 200, 170, 190, 105, 200, 85, 220, 140, 130].forEach(function (b, i) { a.setColumnWidth(i + 1, b); });
+    a.getRange('B:B').setNumberFormat('dd.MM.yyyy'); a.getRange('K:K').setNumberFormat('dd.MM.yyyy HH:mm');
+  }
+  var g = ss.getSheetByName(MB_BLATT.tgeld) || ss.insertSheet(MB_BLATT.tgeld);
+  if (g.getLastRow() === 0) {
+    g.getRange(1, 1, 1, 5).setValues([['Datum', 'Name', 'Betrag €', 'Eingetragen von', 'Notiz']]).setBackground(gruen).setFontColor('#ffffff').setFontWeight('bold');
+    g.setFrozenRows(1);
+    [100, 180, 90, 150, 300].forEach(function (b, i) { g.setColumnWidth(i + 1, b); });
+    g.getRange('A:A').setNumberFormat('dd.MM.yyyy'); g.getRange('C:C').setNumberFormat('#,##0.00 €');
+  }
+  var e = ss.getSheetByName(MB_BLATT.einst);
+  if (e && e.getLastRow() > 0) {
+    var da = e.getRange(1, 1, e.getLastRow(), 1).getValues().map(function (x) { return String(x[0]).trim(); });
+    [[MB_E.preisTraining, 10, 'Wer kein Abo hat, zahlt das pro besuchtem Training.'],
+     [MB_E.preisGast, 5, 'Pro mitgebrachtem Gast und Training. Wird dem Spieler zugerechnet, der den Gast mitbringt.']].forEach(function (x) {
+      if (da.indexOf(x[0]) < 0) { e.appendRow(x); e.getRange(e.getLastRow(), 1).setFontWeight('bold'); e.getRange(e.getLastRow(), 3).setFontColor('#777777'); }
+    });
+  }
+  mbZugaengeFormatieren_(ss);
+  props.setProperty('STAND', MB_STAND);
+}
+
+/** Spielerliste: Mitglieder mit Tätigkeit Spieler/Tormann + Zugänge mit Rolle Spieler. */
+function mbKader_() {
+  if (MB_CACHE.kader) return MB_CACHE.kader;
+  var m = {}, add = function (name, mail, art, quelle) {
+    name = String(name || '').trim(); if (!name) return;
+    var k = name.toLowerCase();
+    if (m[k]) { if (!m[k].mail && mail) m[k].mail = mail; if (!m[k].art && art) m[k].art = art; return; }
+    m[k] = { name: name, mail: mail || '', art: art || '', quelle: quelle };
+  };
+  mbMitgliederSicher_().forEach(function (x) { if (/spieler|tormann|torwart|goalie/i.test(x.taetigkeit)) add(x.name, x.mail.toLowerCase(), x.art, 'Mitglied'); });
+  mbPersonen_().forEach(function (p) { if (p.aktiv && p.rolle === 'Spieler') add(mbMeinName_(p), p.email, '', 'Zugang'); });
+  MB_CACHE.kader = Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return a.name.localeCompare(b.name, 'de'); });
+  return MB_CACHE.kader;
+}
+
+function mbMitgliederSicher_() {
+  if (!MB_CACHE.mitgl) { try { MB_CACHE.mitgl = mbMitgliederLesen_().liste; } catch (err) { MB_CACHE.mitgl = []; } }
+  return MB_CACHE.mitgl;
+}
+
+/** Unter welchem Namen eine angemeldete Person in Listen steht (Mitglieds-Name über die E-Mail, sonst Name aus „Zugänge“). */
+function mbMeinName_(p) {
+  var x = mbMitgliederSicher_().filter(function (y) { return y.mail && y.mail.toLowerCase() === p.email; })[0];
+  return x ? x.name : p.name;
+}
+
+function mbAnwAlle_() {
+  if (MB_CACHE.anw) return MB_CACHE.anw;
+  var sh = mbSS_().getSheetByName(MB_BLATT.anwesenheit);
+  if (!sh || sh.getLastRow() < 2) return (MB_CACHE.anw = []);
+  MB_CACHE.anw = sh.getRange(2, 1, sh.getLastRow() - 1, MB_ANW_SPALTEN.length).getValues().map(function (r, i) {
+    return { zeile: i + 2, id: String(r[0]).trim(), name: String(r[3]).trim(), mail: String(r[4] || ''), status: String(r[5] || '').trim(), grund: String(r[6] || ''),
+             anwesend: r[7] === true || String(r[7]).toLowerCase() === 'ja' ? true : (r[7] === false || String(r[7]).toLowerCase() === 'nein' ? false : null),
+             gaeste: String(r[8] || '').split(',').map(function (x) { return x.trim(); }).filter(String) };
+  }).filter(function (a) { return a.id && a.name; });
+  return MB_CACHE.anw;
+}
+
+/** Schreibt Einträge (je Termin + Name eine Zeile). felder: status, grund, anwesend, gaeste */
+function mbAnwSchreiben_(t, eintraege, wer) {
+  var ss = mbSS_(), sh = ss.getSheetByName(MB_BLATT.anwesenheit);
+  if (!sh) { mbNachruesten_(ss, true); sh = ss.getSheetByName(MB_BLATT.anwesenheit); }
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    MB_CACHE.anw = null;
+    var alle = mbAnwAlle_(), neu = [];
+    eintraege.forEach(function (x) {
+      var alt = alle.filter(function (a) { return a.id === t.id && a.name.toLowerCase() === x.name.toLowerCase(); })[0];
+      var w = alt ? sh.getRange(alt.zeile, 1, 1, MB_ANW_SPALTEN.length).getValues()[0] : [t.id, t.d, t.was, x.name, x.mail || '', '', '', '', '', '', ''];
+      var vorher = w.join('|');
+      if (x.status !== undefined) w[5] = x.status;
+      if (x.grund !== undefined) w[6] = x.grund;
+      if (x.anwesend !== undefined) w[7] = x.anwesend === null ? '' : x.anwesend;
+      if (x.gaeste !== undefined) w[8] = x.gaeste.join(', ');
+      if (x.mail && !w[4]) w[4] = x.mail;
+      if (w.join('|') === vorher) return;
+      w[9] = wer; w[10] = new Date();
+      if (alt) sh.getRange(alt.zeile, 1, 1, w.length).setValues([w]); else neu.push(w);
+    });
+    if (neu.length) sh.getRange(sh.getLastRow() + 1, 1, neu.length, MB_ANW_SPALTEN.length).setValues(neu);
+    SpreadsheetApp.flush();
+  } finally { lock.releaseLock(); MB_CACHE.anw = null; }
+}
+
+function mbTerminFinden_(id, p) {
+  var t = mbTermineAlle_().filter(function (x) { return x.id === id; })[0];
+  if (!t || !mbSichtbar_(t.fuer, p.rolle)) throw new Error('Den Termin gibt es nicht mehr. Bitte neu laden.');
+  return t;
+}
+
+/** Kalender: alle sichtbaren Termine (letzte 6 Monate bis 15 Monate voraus). */
+function mbKalender(token) {
+  var p = mbSitzung_(token);
+  var von = new Date(); von.setMonth(von.getMonth() - 6); var bis = new Date(); bis.setMonth(bis.getMonth() + 15);
+  var liste = mbTermineAlle_().filter(function (t) { return t.d >= von && t.d <= bis && mbSichtbar_(t.fuer, p.rolle); });
+  var e = mbEinst_();
+  return { termine: mbTermineAusgeben_(p, liste), preisGast: e.preisGast, ich: mbMeinName_(p) };
+}
+
+/** Eigene Zu-/Absage (status: zugesagt | abgesagt | vielleicht) mit Grund und Gästen. */
+function mbRueckmelden(token, id, status, grund, gaeste) {
+  var p = mbSitzung_(token); mbDarf_(p, 'teilnehmen');
+  var t = mbTerminFinden_(id, p), heute = new Date(); heute.setHours(0, 0, 0, 0);
+  if (t.d < heute && !p.rechte.anwesenheit) throw new Error('Der Termin ist schon vorbei. Änderungen macht jetzt der Vorstand.');
+  if (['zugesagt', 'abgesagt', 'vielleicht'].indexOf(status) < 0) throw new Error('Bitte zusagen oder absagen.');
+  var g = status === 'zugesagt' ? mbGaesteSauber_(gaeste) : [];
+  mbAnwSchreiben_(t, [{ name: mbMeinName_(p), mail: p.email, status: status, grund: status === 'zugesagt' ? '' : mbText_(grund, 200), gaeste: g }], p.name);
+  mbProtokoll_(p.email, 'Rückmeldung ' + mbD_(t.d) + ' ' + t.was + ': ' + status + (g.length ? ' + ' + g.length + ' Gast/Gäste' : ''));
+  MB_CACHE = {};
+  return mbTermineAusgeben_(p, [t])[0];
+}
+
+function mbGaesteSauber_(g) {
+  return (g || []).map(function (x) { return mbText_(x, 60).replace(/,/g, ' '); }).filter(String).slice(0, 5);
+}
+
+/** Anwesenheitsliste eines Termins (alle Spieler + wer sich gemeldet hat). */
+function mbAnwesenheit(token, id) {
+  var p = mbSitzung_(token); mbDarf_(p, 'anwesenheit');
+  var t = mbTerminFinden_(id, p), zeilen = mbAnwAlle_().filter(function (a) { return a.id === id; });
+  var m = {};
+  mbKader_().forEach(function (k) { m[k.name.toLowerCase()] = { name: k.name, status: '', grund: '', anwesend: null, gaeste: [], kader: true }; });
+  zeilen.forEach(function (a) {
+    var k = a.name.toLowerCase(), x = m[k] || (m[k] = { name: a.name, kader: false });
+    x.status = a.status; x.grund = a.grund; x.anwesend = a.anwesend; x.gaeste = a.gaeste;
+  });
+  var rang = { zugesagt: 0, vielleicht: 1, '': 2, abgesagt: 3 };
+  var liste = Object.keys(m).map(function (k) { return m[k]; })
+    .sort(function (a, b) { return (rang[a.status] - rang[b.status]) || a.name.localeCompare(b.name, 'de'); });
+  return { termin: mbTermineAusgeben_(p, [t])[0], liste: liste, erfasst: zeilen.some(function (a) { return a.anwesend !== null; }) };
+}
+
+/** Anwesenheit speichern: liste = [{ name, anwesend: true|false|null, gaeste: [..] }] */
+function mbAnwesenheitSpeichern(token, id, liste) {
+  var p = mbSitzung_(token); mbDarf_(p, 'anwesenheit');
+  var t = mbTerminFinden_(id, p);
+  var eintraege = (liste || []).map(function (x) {
+    return { name: mbText_(x.name, 80), anwesend: x.anwesend === true ? true : x.anwesend === false ? false : null, gaeste: mbGaesteSauber_(x.gaeste) };
+  }).filter(function (x) { return x.name; });
+  // Wer gar nicht da war und nichts gemeldet hat, wird als „nicht da“ gespeichert, sobald jemand abgehakt ist
+  mbAnwSchreiben_(t, eintraege, p.name);
+  mbProtokoll_(p.email, 'Anwesenheit ' + mbD_(t.d) + ' ' + t.was + ': ' + eintraege.filter(function (x) { return x.anwesend; }).length + ' da');
+  MB_CACHE = {};
+  return mbAnwesenheit(token, id);
+}
+
+/** Auswertung eines Jahres: Beteiligung und Trainingsgeld pro Spieler. */
+function mbAuswertung_(jahr) {
+  var e = mbEinst_(), heute = new Date(); heute.setHours(23, 59, 59, 0);
+  var termine = mbTermineAlle_().filter(function (t) { return t.d.getFullYear() === jahr && t.d <= heute; });
+  var anw = mbAnwAlle_(), proId = {};
+  anw.forEach(function (a) { (proId[a.id] = proId[a.id] || []).push(a); });
+  var trainings = termine.filter(function (t) { return t.art === 'Training'; });
+  var erfasst = trainings.filter(function (t) { return (proId[t.id] || []).some(function (a) { return a.anwesend === true; }); });
+  var spiele = termine.filter(function (t) { return t.art === 'Spiel'; });
+  var kader = mbKader_(), s = {};
+  var person = function (name) {
+    var k = name.toLowerCase();
+    if (!s[k]) {
+      var kd = kader.filter(function (x) { return x.name.toLowerCase() === k; })[0];
+      var abo = kd && (kd.art === 'jahr' || kd.art === 'halb');
+      s[k] = { name: name, abo: !!abo, trainings: 0, zugesagt: 0, abgesagt: 0, spiele: 0, gaeste: 0, eigeneKosten: 0, gaesteKosten: 0, bezahlt: 0, details: [] };
+    }
+    return s[k];
+  };
+  kader.forEach(function (k) { person(k.name); });
+  erfasst.forEach(function (t) {
+    (proId[t.id] || []).forEach(function (a) {
+      var x = person(a.name);
+      if (a.anwesend === true) {
+        x.trainings++;
+        if (!x.abo) x.eigeneKosten += e.preisTraining;
+        x.gaeste += a.gaeste.length; x.gaesteKosten += a.gaeste.length * e.preisGast;
+        x.details.push({ datum: mbD_(t.d), was: t.was, eigen: x.abo ? 0 : e.preisTraining, gaeste: a.gaeste, gaesteBetrag: a.gaeste.length * e.preisGast });
+      }
+    });
+  });
+  trainings.forEach(function (t) { (proId[t.id] || []).forEach(function (a) { var x = person(a.name); if (a.status === 'zugesagt') x.zugesagt++; if (a.status === 'abgesagt') x.abgesagt++; }); });
+  spiele.forEach(function (t) { (proId[t.id] || []).forEach(function (a) { if (a.anwesend === true || (a.anwesend === null && a.status === 'zugesagt')) person(a.name).spiele++; }); });
+  var g = mbSS_().getSheetByName(MB_BLATT.tgeld), zahlungen = [];
+  if (g && g.getLastRow() > 1) g.getRange(2, 1, g.getLastRow() - 1, 5).getValues().forEach(function (r, i) {
+    if (!(r[0] instanceof Date) || r[0].getFullYear() !== jahr || !String(r[1]).trim()) return;
+    person(String(r[1]).trim()).bezahlt += Number(r[2]) || 0;
+    zahlungen.push({ zeile: i + 2, datum: mbD_(r[0]), name: String(r[1]).trim(), betrag: Number(r[2]) || 0, von: String(r[3] || ''), notiz: String(r[4] || '') });
+  });
+  var r2 = function (v) { return Math.round(v * 100) / 100; };
+  var liste = Object.keys(s).map(function (k) {
+    var x = s[k];
+    x.quote = erfasst.length ? Math.round(x.trainings / erfasst.length * 100) : 0;
+    x.betrag = r2(x.eigeneKosten + x.gaesteKosten); x.bezahlt = r2(x.bezahlt); x.offen = r2(x.betrag - x.bezahlt);
+    return x;
+  });
+  return {
+    jahr: jahr, preisTraining: e.preisTraining, preisGast: e.preisGast, liste: liste,
+    trainings: trainings.length, erfasst: erfasst.length, spiele: spiele.length, zahlungen: zahlungen.reverse(),
+    verlauf: erfasst.map(function (t) {
+      var z = (proId[t.id] || []).filter(function (a) { return a.anwesend === true; });
+      return { datum: mbD_(t.d), da: z.length, gaeste: z.reduce(function (n, a) { return n + a.gaeste.length; }, 0) };
+    })
+  };
+}
+
+/** Statistik (nur mit Recht „statistik“) und Trainingsgeld (Recht „trainingsgeld“, sonst nur die eigenen Zahlen). */
+function mbStatistik(token, jahr) {
+  var p = mbSitzung_(token), r = p.rechte;
+  jahr = Number(jahr) || new Date().getFullYear();
+  var a = mbAuswertung_(jahr), ich = mbMeinName_(p).toLowerCase();
+  var res = { jahr: jahr, preisTraining: a.preisTraining, preisGast: a.preisGast, trainings: a.trainings, erfasst: a.erfasst, spiele: a.spiele };
+  var mein = a.liste.filter(function (x) { return x.name.toLowerCase() === ich; })[0];
+  if (mein && r.teilnehmen) res.ich = mein;
+  if (r.statistik) {
+    res.statistik = a.liste.map(function (x) { return { name: x.name, trainings: x.trainings, quote: x.quote, zugesagt: x.zugesagt, abgesagt: x.abgesagt, spiele: x.spiele, gaeste: x.gaeste }; })
+      .sort(function (x, y) { return y.trainings - x.trainings || x.name.localeCompare(y.name, 'de'); });
+    res.verlauf = a.verlauf;
+  }
+  if (r.trainingsgeld) {
+    res.geld = a.liste.filter(function (x) { return x.betrag || x.bezahlt; })
+      .map(function (x) { return { name: x.name, abo: x.abo, trainings: x.trainings, gaeste: x.gaeste, eigeneKosten: x.eigeneKosten, gaesteKosten: x.gaesteKosten, betrag: x.betrag, bezahlt: x.bezahlt, offen: x.offen, details: x.details }; })
+      .sort(function (x, y) { return y.offen - x.offen || x.name.localeCompare(y.name, 'de'); });
+    res.zahlungen = a.zahlungen.slice(0, 50);
+    res.kader = mbKader_().map(function (k) { return k.name; });
+  }
+  return res;
+}
+
+/** Trainingsgeld-Zahlung eintragen (und auf Wunsch gleich als Einnahme in die Kassa). */
+function mbTrainingsgeldZahlung(token, d) {
+  var p = mbSitzung_(token); mbDarf_(p, 'trainingsgeldBearbeiten');
+  var name = mbText_(d.name, 80), betrag = Math.round(Number(String(d.betrag).replace(',', '.')) * 100) / 100;
+  if (!name) throw new Error('Bitte den Spieler auswählen.');
+  if (!(betrag > 0)) throw new Error('Betrag fehlt.');
+  var datum = /^\d{4}-\d{2}-\d{2}$/.test(d.datum || '') ? new Date(d.datum + 'T12:00:00') : mbHeute_();
+  var hinweis = '';
+  if (d.kassa) {
+    try {
+      var k = mbBelegEinreichen(token, { art: 'einnahme', betrag: betrag, datum: Utilities.formatDate(datum, MB_TZ, 'yyyy-MM-dd'), was: 'Trainingsgeld ' + name,
+                                        partner: name, eingang: 'ja', notiz: mbText_(d.notiz, 200) });
+      hinweis = 'Auch in der Kassa eingetragen (' + k.nr + ').';
+    } catch (err) { hinweis = 'In der Kassa NICHT eingetragen: ' + (err.message || err); }
+  }
+  mbSS_().getSheetByName(MB_BLATT.tgeld).appendRow([datum, name, betrag, p.name, mbText_(d.notiz, 200) + (hinweis.indexOf('(') > 0 ? ' · Kassa ' + hinweis.match(/\(([^)]+)\)/)[1] : '')]);
+  mbProtokoll_(p.email, 'Trainingsgeld ' + name + ': ' + mbEuro_(betrag));
+  MB_CACHE = {};
+  var res = mbStatistik(token, datum.getFullYear());
+  res.hinweis = hinweis;
+  return res;
+}
+
+// =====================================================================================
+// 10. Hilfsfunktionen
 // =====================================================================================
 function mbSS_() {
   var ss = null;
@@ -1207,7 +1565,9 @@ function mbEinstZeile_(e, label) {
 function mbEinst_() {
   var e = mbSS_().getSheetByName(MB_BLATT.einst), m = {};
   if (e && e.getLastRow() > 1) e.getRange(2, 1, e.getLastRow() - 1, 2).getValues().forEach(function (r) { m[String(r[0]).trim()] = String(r[1] || '').trim(); });
-  return { mail: m[MB_E.mail] || MB_MAIL_STANDARD, kassa: m[MB_E.kassa] || '', mitglieder: m[MB_E.mitglieder] || '', link: m[MB_E.link] || '' };
+  var zahl = function (k, std) { var v = Number(String(m[k] === undefined ? '' : m[k]).replace(',', '.')); return m[k] === undefined || m[k] === '' || isNaN(v) ? std : v; };
+  return { mail: m[MB_E.mail] || MB_MAIL_STANDARD, kassa: m[MB_E.kassa] || '', mitglieder: m[MB_E.mitglieder] || '', link: m[MB_E.link] || '',
+           preisTraining: zahl(MB_E.preisTraining, 10), preisGast: zahl(MB_E.preisGast, 5) };
 }
 
 function mbProtokoll_(wer, was) {
@@ -1313,6 +1673,32 @@ function mbIbanGueltig_(s) {
     var t = s.split('|'); var f = G.mbDokOrdner_().createFile(G.Utilities.newBlob('Demo', 'application/pdf', t[0] + '.pdf'));
     mb.getSheetByName('Dokumente').appendRow([t[0], f.getUrl(), t[1], t[2], 'Vorstand Demo', new Date()]);
   });
+  // Trainings (jeden Donnerstag) und Spiele, mit Zusagen und Anwesenheit
+  var h0 = new Date(); h0.setHours(12, 0, 0, 0);
+  var iso = function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+  var start = new Date(h0.getTime() - 56 * 864e5); while (start.getDay() !== 4) start = new Date(start.getTime() + 864e5);
+  G.mbTerminSpeichern(tv, { art: 'Training', datum: iso(start), bis: iso(new Date(h0.getTime() + 84 * 864e5)), zeit: '20:30–22:00', was: 'Training', ort: 'LSZ Sportland Steiermark', fuer: ['Alle'] });
+  [[10, 'Heimspiel gegen FC Beispiel', '18:00', 'LSZ Sportland Steiermark'], [24, 'Auswärtsspiel bei SV Muster', '19:30', 'Sportplatz Liebenau'], [-12, 'Testspiel gegen Union Demo', '17:00', 'LSZ Sportland Steiermark']].forEach(function (x) {
+    var d = new Date(h0.getTime() + x[0] * 864e5);
+    G.mbTerminSpeichern(tv, { art: 'Spiel', datum: iso(d), zeit: x[2], was: x[1], ort: x[3], fuer: ['Alle'] });
+  });
+  var spieler = G.mbKader_().map(function (k) { return k.name; });
+  var alle = G.mbTermineAlle_(), heute0 = new Date(); heute0.setHours(0, 0, 0, 0);
+  alle.filter(function (t) { return t.art !== 'Sonstiges' && t.d < heute0; }).forEach(function (t, ti) {
+    G.mbAnwesenheitSpeichern(tv, t.id, spieler.map(function (n, i) {
+      var da = (i * 7 + ti * 3) % 10 < 7;
+      return { name: n, anwesend: da, gaeste: da && (i + ti) % 6 === 0 ? ['Gast ' + ['Paul', 'Felix', 'Nico', 'Leon'][(i + ti) % 4]] : [] };
+    }));
+  });
+  alle.filter(function (t) { return t.art !== 'Sonstiges' && t.d >= heute0; }).slice(0, 4).forEach(function (t, ti) {
+    G.mbAnwSchreiben_(t, spieler.filter(function (n) { return n !== 'Max Muster'; }).map(function (n, i) {
+      var st = (i + ti) % 5 === 0 ? 'abgesagt' : (i + ti) % 4 === 0 ? 'vielleicht' : 'zugesagt';
+      return { name: n, status: st, grund: st === 'abgesagt' ? ['Arbeit', 'Urlaub', 'verletzt'][i % 3] : '', gaeste: st === 'zugesagt' && i === 1 ? ['Gast Felix'] : [] };
+    }), 'Demo');
+  });
+  var tk0 = G.mbLogin('kassier@demo.at', 'demo1234').token;
+  G.mbTrainingsgeldZahlung(tk0, { name: 'Lukas Wagner', betrag: 30, datum: iso(new Date(h0.getTime() - 20 * 864e5)), notiz: 'bar beim Training', kassa: false });
+  G.mbAbmelden(tk0);
   G.mbAbmelden(tv);
   G.mails.length = 0;
   // google.script.run nachbauen
@@ -1345,7 +1731,7 @@ function mbIbanGueltig_(s) {
   document.head.appendChild(css);
   var leiste = document.createElement('div');
   leiste.className = 'demoleiste';
-  leiste.innerHTML = '<span>Demo mit Beispieldaten · Änderungen sind nach dem Neuladen weg</span><a href="index.html">← Zur Website</a>';
+  leiste.innerHTML = '<span>Demo mit Beispieldaten (Neu laden setzt alles zurück)</span><a href="index.html">← Zur Website</a>';
   document.body.insertBefore(leiste, document.body.firstChild);
   try { localStorage.removeItem('mb_token'); } catch (e) {}
   var rollen = [['Admin', 'admin'], ['Vorstand', 'vorstand'], ['Kassier', 'kassier'], ['Spieler', 'spieler'], ['Fan', 'fan']];
@@ -1383,6 +1769,7 @@ var ICON = {
   beleg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>',
   mitglieder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c3 0 5 2 5 5"/></svg>',
   dokumente: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h7l2 2h9v11H3z"/></svg>',
+  kalender: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l2 2 4-4"/></svg>',
   mehr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg>'
 };
 
@@ -1522,7 +1909,7 @@ function abmelden() {
 function reiterListe() {
   var r = S.daten.rechte, l = [['start', 'Start']];
   if (r.kontostand || r.buchungen || r.kassaBearbeiten) l.push(['kassa', 'Kassa']);
-  if (r.belegEinreichen || r.einnahmen) l.push(['beleg', 'Beleg']);
+  l.push(['kalender', 'Termine']);
   if (r.mitglieder) l.push(['mitglieder', 'Mitglieder']);
   l.push(['dokumente', 'Dokumente']);
   l.push(['mehr', r.zugaenge ? 'Verwaltung' : 'Mein Konto']);
@@ -1541,7 +1928,7 @@ function zeige(v) {
   $$('.nav button').forEach(function (b) { b.classList.toggle('an', b.dataset.v === v); });
   window.scrollTo(0, 0);
   var m = $('#inhalt'); m.innerHTML = '<div class="lade">Lädt …</div>';
-  ({ start: zeigeStart, kassa: zeigeKassa, beleg: zeigeBeleg, mitglieder: zeigeMitglieder, dokumente: zeigeDokumente, mehr: zeigeMehr }[v] || zeigeStart)(m);
+  ({ start: zeigeStart, kalender: zeigeKalender, kassa: zeigeKassa, beleg: zeigeBeleg, mitglieder: zeigeMitglieder, dokumente: zeigeDokumente, mehr: zeigeMehr }[v] || zeigeStart)(m);
 }
 function ladeStart() {
   $('#app').innerHTML = '<div class="lade" style="padding-top:30vh">Lädt …</div>';
@@ -1584,26 +1971,8 @@ function zeigeStart(m) {
   $$('[data-geh]', m).forEach(function (b) { b.onclick = function () { zeige(b.dataset.geh); }; });
   $('#ibanKopie').onclick = function () { try { navigator.clipboard.writeText(d.iban.replace(/\s/g, '')).then(function () { toast('IBAN kopiert'); }, function () { toast(d.iban); }); } catch (e) { toast(d.iban); } };
   termineZeichnen(); pinnwandZeichnen();
-  if ($('#tNeu')) $('#tNeu').onclick = terminDialog;
+  if ($('#tNeu')) $('#tNeu').onclick = function () { terminDialog(function () { ladeStart(); }); };
   if ($('#pNeu')) $('#pNeu').onclick = pinnwandDialog;
-}
-function termineZeichnen() {
-  var d = S.daten, el = $('#termine'), tage = ['', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
-  var liste = d.termine.slice(0, el.dataset.alle ? 30 : 5);
-  el.innerHTML = liste.length ? liste.map(function (t) {
-    var p = t.datum.split('.');
-    return '<div class="zeile"><div class="datum"><b>' + p[0] + '</b><span>' + tage[t.tag] + ' ' + p[1] + '.</span></div><div class="haupt"><b>' + esc(t.was) + '</b>' +
-      '<span class="klein">' + esc([t.zeit, t.ort].filter(String).join(' · ')) + (t.fuer && t.fuer !== 'Alle' && d.rechte.termineSchreiben ? ' · nur ' + esc(t.fuer) : '') + '</span></div>' +
-      (d.rechte.termineSchreiben ? '<button class="knopf mini rand" data-tl="' + t.zeile + '" data-was="' + esc(t.was) + '" aria-label="Löschen">✕</button>' : '') + '</div>';
-  }).join('') + (d.termine.length > 5 && !el.dataset.alle ? '<button class="textknopf" id="tAlle">Alle ' + d.termine.length + ' Termine zeigen</button>' : '')
-  : '<div class="leer">Keine Termine eingetragen.</div>';
-  if ($('#tAlle')) $('#tAlle').onclick = function () { el.dataset.alle = 1; termineZeichnen(); };
-  $$('[data-tl]', el).forEach(function (b) { b.onclick = function () {
-    fragen('Termin „' + b.dataset.was + '“ löschen?').then(function (ja) { if (!ja) return;
-    knopfLaden(b, true);
-    rufe('mbTerminLoeschen', S.token, Number(b.dataset.tl), b.dataset.was).then(function (t) { d.termine = t; termineZeichnen(); toast('Termin gelöscht'); })
-      .catch(function (e) { knopfLaden(b, false); toast(meldung(e)); }); });
-  }; });
 }
 function pinnwandZeichnen() {
   var d = S.daten, el = $('#pinnwand');
@@ -1619,19 +1988,6 @@ function pinnwandZeichnen() {
   }; });
 }
 function rollenVonDaten() { return S.rollen || ['Admin', 'Vorstand', 'Kassier', 'Spieler', 'Fan']; }
-function terminDialog() {
-  var dl = dialog('<h2>Termin eintragen</h2><form id="tf"><div class="zwei"><div class="feld"><label>Datum</label><input type="date" name="datum" required value="' + heute() + '"></div>' +
-    '<div class="feld"><label>Uhrzeit</label><input name="zeit" placeholder="z. B. 19:00–20:00"></div></div>' +
-    '<div class="feld"><label>Was</label><input name="was" required placeholder="z. B. Heimspiel gegen …"></div>' +
-    '<div class="feld"><label>Ort</label><input name="ort"></div><div class="feld"><span class="lbl">Sichtbar für</span>' + rollenTags('fuer', rollenVonDaten()) + '</div>' +
-    '<div id="te"></div><button class="knopf voll">Speichern</button></form>');
-  $('#tf', dl).onsubmit = function (e) {
-    e.preventDefault(); var f = e.target, b = $('button.knopf', f); knopfLaden(b, true);
-    rufe('mbTerminSpeichern', S.token, { datum: f.datum.value, zeit: f.zeit.value, was: f.was.value, ort: f.ort.value, fuer: gewaehlt('fuer', f) })
-      .then(function (t) { S.daten.termine = t; dl.remove(); termineZeichnen(); toast('Termin gespeichert'); })
-      .catch(function (er) { knopfLaden(b, false); $('#te', dl).innerHTML = '<div class="fehler">' + esc(meldung(er)) + '</div>'; });
-  };
-}
 function pinnwandDialog() {
   var dl = dialog('<h2>Auf die Pinnwand</h2><form id="pf"><div class="feld"><label>Titel</label><input name="titel" required maxlength="120"></div>' +
     '<div class="feld"><label>Text</label><textarea name="text"></textarea></div><div class="feld"><span class="lbl">Sichtbar für</span>' + rollenTags('fuer', rollenVonDaten()) + '</div>' +
@@ -1644,13 +2000,318 @@ function pinnwandDialog() {
   };
 }
 
+// ---------- Termine: Kalender, Zu-/Absage, Gäste ----------
+var ARTFARBE = { Training: 'var(--gm)', Spiel: 'var(--gold)', Sonstiges: '#8a958c' };
+var TAGE = ['', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+var MONATE = ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+function statusChip(t) {
+  if (!t.ich) return '';
+  if (t.ich.anwesend === true) return '<span class="chip g">war da</span>';
+  if (t.ich.status === 'zugesagt') return '<span class="chip g">✓ dabei' + (t.ich.gaeste.length ? ' +' + t.ich.gaeste.length : '') + '</span>';
+  if (t.ich.status === 'abgesagt') return '<span class="chip r">✗ abgesagt</span>';
+  if (t.ich.status === 'vielleicht') return '<span class="chip o">? vielleicht</span>';
+  return '';
+}
+function terminZeile(t, mitDatum) {
+  var p = t.datum.split('.');
+  var kann = S.daten.rechte.teilnehmen && t.art !== 'Sonstiges';
+  return '<div class="zeile tz" data-tid="' + esc(t.id) + '" style="cursor:pointer">' +
+    (mitDatum !== false ? '<div class="datum" style="border-top:3px solid ' + ARTFARBE[t.art] + '"><b>' + p[0] + '</b><span>' + TAGE[t.tag] + ' ' + p[1] + '.</span></div>' : '') +
+    '<div class="haupt"><b>' + esc(t.was) + '</b><span class="klein">' + esc([t.zeit, t.ort].filter(String).join(' · ')) + '</span>' +
+    '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:5px;align-items:center">' + statusChip(t) +
+    (t.art !== 'Sonstiges' ? '<span class="klein">' + (t.vorbei && t.anwesend ? t.anwesend + ' waren da' : t.zu + ' dabei' + (t.gaeste ? ' + ' + t.gaeste + ' Gäste' : '') + (t.ab ? ' · ' + t.ab + ' abgesagt' : '')) + '</span>' : '') +
+    (kann && !t.vorbei && !t.ich ? '<span class="chip o">Rückmeldung fehlt</span>' : '') + '</div></div>' +
+    '<div class="klein" style="align-self:center;font-size:20px">›</div></div>';
+}
+function termineBinden(el, liste, nachher) {
+  $$('[data-tid]', el).forEach(function (z) { z.onclick = function () {
+    var t = liste.filter(function (x) { return x.id === z.dataset.tid; })[0]; if (t) terminDetail(t, nachher);
+  }; });
+}
+function termineZeichnen() {
+  var d = S.daten, el = $('#termine');
+  el.innerHTML = d.termine.length ? d.termine.slice(0, 4).map(function (t) { return terminZeile(t); }).join('') +
+    '<button class="textknopf" data-geh="kalender">Alle Termine im Kalender ›</button>'
+    : '<div class="leer">Keine Termine eingetragen.</div>';
+  termineBinden(el, d.termine, function () { rufe('mbStart', S.token).then(function (n) { S.daten.termine = n.termine; termineZeichnen(); }); });
+  $$('[data-geh]', el).forEach(function (b) { b.onclick = function () { zeige(b.dataset.geh); }; });
+}
+function terminDetail(t, nachher) {
+  var r = S.daten.rechte, kann = r.teilnehmen && t.art !== 'Sonstiges' && (!t.vorbei || r.anwesenheit);
+  var ich = t.ich || { status: '', grund: '', gaeste: [] };
+  var gaeste = ich.gaeste.slice();
+  var h = '<span class="chip" style="background:' + ARTFARBE[t.art] + ';color:#fff">' + esc(t.art) + '</span>' +
+    '<h2 style="margin-top:8px">' + esc(t.was) + '</h2><p style="margin:0 0 10px">' + TAGE[t.tag] + ', ' + esc(t.datum) + (t.zeit ? ' · ' + esc(t.zeit) : '') + (t.ort ? '<br><span class="klein">' + esc(t.ort) + '</span>' : '') + '</p>';
+  if (t.art !== 'Sonstiges') h += '<div class="raster" style="grid-template-columns:repeat(3,1fr)"><div class="kz"><small>Dabei</small><b>' + t.zu + '</b></div><div class="kz gold"><small>Gäste</small><b>' + t.gaeste + '</b></div><div class="kz rot"><small>Abgesagt</small><b>' + t.ab + '</b></div></div>' +
+    (t.zuNamen.length ? '<p class="klein"><b>Dabei:</b> ' + t.zuNamen.map(esc).join(', ') + '</p>' : '') + (t.abNamen.length ? '<p class="klein"><b>Abgesagt:</b> ' + t.abNamen.map(esc).join(', ') + '</p>' : '');
+  if (kann) {
+    h += '<div class="karte" style="margin-top:12px"><h3>Bist du dabei?</h3><div class="zwei" style="grid-template-columns:1fr 1fr 1fr">' +
+      [['zugesagt', '✓ Dabei'], ['vielleicht', '? Vielleicht'], ['abgesagt', '✗ Nein']].map(function (x) {
+        return '<button type="button" class="knopf ' + (ich.status === x[0] ? '' : 'rand') + '" data-st="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+      '<div id="grundF" class="feld" style="margin-top:10px"><label>Grund (optional)</label><input id="grund" value="' + esc(ich.grund) + '" placeholder="z. B. Arbeit, Urlaub, verletzt"></div>' +
+      '<div id="gastF" style="margin-top:10px"><span class="lbl">Ich nehme Gäste mit</span><div class="tags" id="gastTags"></div>' +
+      '<div style="display:flex;gap:8px;margin-top:8px"><input id="gastName" placeholder="Name des Gastes" style="flex:1;border:1.5px solid var(--linie);padding:10px;font-size:16px"><button type="button" class="knopf hell" id="gastPlus">+ Gast</button></div>' +
+      '<div class="klein" style="margin-top:4px">Gäste werden dir zugerechnet (' + euro(S.kal ? S.kal.preisGast : 5) + ' pro Gast und Training).</div></div>' +
+      '<div id="rmErr"></div><button class="knopf gold voll" id="rmSpeichern" style="margin-top:12px">Speichern</button></div>';
+  } else if (t.vorbei && t.art !== 'Sonstiges') h += '<div class="hinweis">Der Termin ist vorbei.' + (t.ich && t.ich.anwesend === true ? ' Du warst dabei.' : '') + '</div>';
+  var akt = [];
+  if (r.anwesenheit && t.art !== 'Sonstiges') akt.push('<button class="knopf" id="anwListe">✓ Anwesenheitsliste</button>');
+  if (r.termineSchreiben) akt.push('<button class="knopf rand" id="tDel">Termin löschen</button>');
+  if (akt.length) h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' + akt.join('') + '</div>';
+  var dl = dialog(h), status = ich.status || 'zugesagt';
+  var setStatus = function (s) {
+    status = s;
+    $$('[data-st]', dl).forEach(function (b) { b.classList.toggle('rand', b.dataset.st !== s); });
+    if ($('#grundF', dl)) $('#grundF', dl).classList.toggle('versteckt', s === 'zugesagt');
+    if ($('#gastF', dl)) $('#gastF', dl).classList.toggle('versteckt', s !== 'zugesagt');
+  };
+  var gastZeichnen = function () {
+    $('#gastTags', dl).innerHTML = gaeste.length ? gaeste.map(function (g, i) { return '<label>' + esc(g) + ' <button type="button" data-gx="' + i + '" style="border:0;background:none;color:var(--rot);font-weight:700;cursor:pointer">×</button></label>'; }).join('') : '<span class="klein">Keine Gäste</span>';
+    $$('[data-gx]', dl).forEach(function (b) { b.onclick = function () { gaeste.splice(Number(b.dataset.gx), 1); gastZeichnen(); }; });
+  };
+  if (kann) {
+    setStatus(ich.status || 'zugesagt'); gastZeichnen();
+    if (!ich.status) $$('[data-st]', dl).forEach(function (b) { b.classList.add('rand'); });
+    $$('[data-st]', dl).forEach(function (b) { b.onclick = function () { setStatus(b.dataset.st); }; });
+    var plus = function () { var n = $('#gastName', dl).value.trim(); if (!n) { $('#gastName', dl).focus(); return; } if (gaeste.length >= 5) { toast('Höchstens 5 Gäste'); return; } gaeste.push(n); $('#gastName', dl).value = ''; gastZeichnen(); };
+    $('#gastPlus', dl).onclick = plus;
+    $('#gastName', dl).onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); plus(); } };
+    $('#rmSpeichern', dl).onclick = function () {
+      var b = this; if ($('#gastName', dl).value.trim()) plus();
+      knopfLaden(b, true);
+      rufe('mbRueckmelden', S.token, t.id, status, $('#grund', dl).value, gaeste).then(function (neu) {
+        dl.remove(); toast(status === 'zugesagt' ? 'Zugesagt' + (gaeste.length ? ' mit ' + gaeste.length + ' Gast/Gästen' : '') : status === 'abgesagt' ? 'Abgesagt' : 'Gespeichert');
+        Object.assign(t, neu); if (nachher) nachher(neu);
+      }).catch(function (e) { knopfLaden(b, false); $('#rmErr', dl).innerHTML = '<div class="fehler">' + esc(meldung(e)) + '</div>'; });
+    };
+  }
+  if ($('#anwListe', dl)) $('#anwListe', dl).onclick = function () { dl.remove(); anwesenheitZeigen(t.id, nachher); };
+  if ($('#tDel', dl)) $('#tDel', dl).onclick = function () {
+    fragen('Termin „' + t.was + '“ am ' + t.datum + ' löschen?').then(function (ja) { if (!ja) return;
+      rufe('mbTerminLoeschen', S.token, t.zeile, t.was).then(function () { dl.remove(); toast('Termin gelöscht'); if (nachher) nachher(null); }).catch(function (e) { toast(meldung(e)); }); });
+  };
+}
+function terminDialog(nachher) {
+  var dl = dialog('<h2>Termin eintragen</h2><form id="tf"><div class="feld"><span class="lbl">Art</span><div class="tags">' +
+    ['Training', 'Spiel', 'Sonstiges'].map(function (a, i) { return '<label><input type="radio" name="art" value="' + a + '"' + (i === 0 ? ' checked' : '') + '>' + a + '</label>'; }).join('') + '</div></div>' +
+    '<div class="zwei"><div class="feld"><label>Datum</label><input type="date" name="datum" required value="' + heute() + '"></div>' +
+    '<div class="feld"><label>Uhrzeit</label><input name="zeit" placeholder="z. B. 19:00–20:00"></div></div>' +
+    '<div class="feld"><label>Was</label><input name="was" required value="Training" placeholder="z. B. Heimspiel gegen …"></div>' +
+    '<div class="feld"><label>Ort</label><input name="ort"></div>' +
+    '<label class="haken"><input type="checkbox" id="serie"> Jede Woche wiederholen</label><div class="feld versteckt" id="bisF"><label>Bis (letzter Termin)</label><input type="date" name="bis"></div>' +
+    '<div class="feld"><span class="lbl">Sichtbar für</span>' + rollenTags('fuer', rollenVonDaten()) + '</div>' +
+    '<div id="te"></div><button class="knopf voll">Speichern</button></form>');
+  var f = $('#tf', dl);
+  $$('input[name=art]', f).forEach(function (x) { x.onchange = function () { if (['Training', 'Spiel', 'Sonstiges', ''].indexOf(f.was.value) >= 0 || f.was.value === 'Heimspiel') f.was.value = x.value === 'Sonstiges' ? '' : x.value === 'Spiel' ? 'Heimspiel' : 'Training'; }; });
+  $('#serie', f).onchange = function () { $('#bisF', f).classList.toggle('versteckt', !this.checked); };
+  f.onsubmit = function (e) {
+    e.preventDefault(); var b = $('button.knopf.voll', f); knopfLaden(b, true);
+    rufe('mbTerminSpeichern', S.token, { art: (f.querySelector('input[name=art]:checked') || {}).value, datum: f.datum.value, zeit: f.zeit.value, was: f.was.value, ort: f.ort.value,
+      bis: $('#serie', f).checked ? f.bis.value : '', fuer: gewaehlt('fuer', f) })
+      .then(function (tl) { dl.remove(); toast('Termin gespeichert'); if (nachher) nachher(tl); })
+      .catch(function (er) { knopfLaden(b, false); $('#te', dl).innerHTML = '<div class="fehler">' + esc(meldung(er)) + '</div>'; });
+  };
+}
+
+function zeigeKalender(m) {
+  var r = S.daten.rechte, tabs = [['kal', 'Kalender']];
+  if (r.statistik) tabs.push(['stat', 'Statistik']);
+  if (r.trainingsgeld) tabs.push(['geld', 'Trainingsgeld']);
+  else if (r.teilnehmen) tabs.push(['mein', 'Mein Training']);
+  S.kalReiter = S.kalReiter || 'kal';
+  if (!tabs.some(function (t) { return t[0] === S.kalReiter; })) S.kalReiter = 'kal';
+  m.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>Termine</h2>' + (r.termineSchreiben ? '<button class="knopf mini gold" id="kNeu">+ Termin</button>' : '') + '</div>' +
+    (tabs.length > 1 ? '<div class="reiter">' + tabs.map(function (t) { return '<button data-kr="' + t[0] + '" class="' + (t[0] === S.kalReiter ? 'an' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>' : '') + '<div id="kalInhalt"><div class="lade">Lädt …</div></div>';
+  $$('[data-kr]', m).forEach(function (b) { b.onclick = function () { S.kalReiter = b.dataset.kr; zeigeKalender(m); }; });
+  if ($('#kNeu', m)) $('#kNeu', m).onclick = function () { terminDialog(function () { ladeKalender($('#kalInhalt', m)); }); };
+  var el = $('#kalInhalt', m);
+  if (S.kalReiter === 'kal') ladeKalender(el);
+  else ladeStatistik(el, S.kalReiter, S.statJahr || new Date().getFullYear());
+}
+function ladeKalender(el) {
+  rufe('mbKalender', S.token).then(function (k) { S.kal = k; kalenderZeichnen(el); })
+    .catch(function (e) { el.innerHTML = '<div class="fehler">' + esc(meldung(e)) + '</div>'; });
+}
+function kalenderZeichnen(el) {
+  var k = S.kal, jetzt = new Date();
+  if (!S.kalMonat) S.kalMonat = [jetzt.getFullYear(), jetzt.getMonth()];
+  var j = S.kalMonat[0], mo = S.kalMonat[1];
+  var proTag = {};
+  k.termine.forEach(function (t) { (proTag[t.iso] = proTag[t.iso] || []).push(t); });
+  var erster = new Date(j, mo, 1), versatz = (erster.getDay() + 6) % 7, tage = new Date(j, mo + 1, 0).getDate();
+  var hIso = heute(), zellen = '';
+  for (var i = 0; i < versatz; i++) zellen += '<div class="kt leer"></div>';
+  for (var tg = 1; tg <= tage; tg++) {
+    var iso = j + '-' + ('0' + (mo + 1)).slice(-2) + '-' + ('0' + tg).slice(-2), l = proTag[iso] || [];
+    zellen += '<button class="kt' + (iso === hIso ? ' heute' : '') + (iso === S.kalTag ? ' gew' : '') + (l.length ? ' hat' : '') + '" data-iso="' + iso + '"><span>' + tg + '</span><i>' +
+      l.slice(0, 3).map(function (t) {
+        var mark = t.ich ? (t.ich.status === 'zugesagt' || t.ich.anwesend ? '✓' : t.ich.status === 'abgesagt' ? '✗' : '?') : '';
+        return '<em style="background:' + ARTFARBE[t.art] + '">' + mark + '</em>'; }).join('') + '</i></button>';
+  }
+  var imMonat = k.termine.filter(function (t) { return t.iso.slice(0, 7) === j + '-' + ('0' + (mo + 1)).slice(-2); });
+  var auswahl = S.kalTag ? (proTag[S.kalTag] || []) : imMonat;
+  var offen = k.termine.filter(function (t) { return !t.vorbei && !t.ich && t.art !== 'Sonstiges'; });
+  el.innerHTML = (S.daten.rechte.teilnehmen && offen.length ? '<div class="hinweis">Bei <b>' + offen.length + '</b> Termin' + (offen.length > 1 ? 'en' : '') + ' fehlt noch deine Rückmeldung. Tipp den Termin an.</div>' : '') +
+    '<div class="karte kal"><div class="kalkopf"><button class="knopf mini rand" id="kVor">‹</button><b>' + MONATE[mo] + ' ' + j + '</b><button class="knopf mini rand" id="kNach">›</button></div>' +
+    '<div class="kgrid">' + ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map(function (x) { return '<div class="kw">' + x + '</div>'; }).join('') + zellen + '</div>' +
+    '<div class="legende" style="margin-top:10px;flex-wrap:wrap"><span><i style="background:var(--gm)"></i>Training</span><span><i class="a"></i>Spiel</span><span><i style="background:#8a958c"></i>Sonstiges</span><span>✓ dabei · ✗ abgesagt</span></div></div>' +
+    '<div class="karte"><div style="display:flex;justify-content:space-between;align-items:center"><h3>' + (S.kalTag ? TAGE[(new Date(S.kalTag + 'T12:00:00').getDay() || 7)] + ', ' + S.kalTag.split('-').reverse().join('.') : 'Im ' + MONATE[mo]) + '</h3>' +
+    (S.kalTag ? '<button class="textknopf" id="kAlle">ganzer Monat</button>' : '') + '</div><div id="kListe">' +
+    (auswahl.length ? auswahl.map(function (t) { return terminZeile(t); }).join('') : '<div class="leer">Keine Termine.</div>') + '</div></div>';
+  $('#kVor', el).onclick = function () { S.kalMonat = mo === 0 ? [j - 1, 11] : [j, mo - 1]; S.kalTag = ''; kalenderZeichnen(el); };
+  $('#kNach', el).onclick = function () { S.kalMonat = mo === 11 ? [j + 1, 0] : [j, mo + 1]; S.kalTag = ''; kalenderZeichnen(el); };
+  if ($('#kAlle', el)) $('#kAlle', el).onclick = function () { S.kalTag = ''; kalenderZeichnen(el); };
+  $$('.kt[data-iso]', el).forEach(function (b) { b.onclick = function () {
+    var l = proTag[b.dataset.iso] || [];
+    S.kalTag = b.dataset.iso; kalenderZeichnen(el);
+    if (l.length === 1) terminDetail(l[0], function () { ladeKalender(el); });
+  }; });
+  termineBinden($('#kListe', el), auswahl, function () { ladeKalender(el); });
+}
+
+// ---------- Anwesenheitsliste ----------
+function anwesenheitZeigen(id, nachher) {
+  S.ansichtVorher = S.ansicht;
+  var m = $('#inhalt'); m.innerHTML = '<div class="lade">Lädt …</div>'; window.scrollTo(0, 0);
+  rufe('mbAnwesenheit', S.token, id).then(function (a) { anwesenheitZeichnen(m, a, nachher); })
+    .catch(function (e) { m.innerHTML = '<div class="fehler">' + esc(meldung(e)) + '</div>'; });
+}
+function anwesenheitZeichnen(m, a, nachher) {
+  var t = a.termin, liste = a.liste.map(function (x) { return { name: x.name, status: x.status, grund: x.grund, anwesend: x.anwesend, gaeste: (x.gaeste || []).slice(), kader: x.kader }; });
+  var geaendert = false;
+  var kopf = function () {
+    var da = liste.filter(function (x) { return x.anwesend === true; }), g = da.reduce(function (s, x) { return s + x.gaeste.length; }, 0);
+    return '<b>' + da.length + '</b> da' + (g ? ' + <b>' + g + '</b> Gäste' : '') + ' · ' + liste.filter(function (x) { return x.status === 'zugesagt'; }).length + ' hatten zugesagt';
+  };
+  m.innerHTML = '<button class="textknopf" id="anwZur">‹ Zurück zu den Terminen</button><h2>Anwesenheit</h2>' +
+    '<p style="margin:-6px 0 10px"><b>' + esc(t.was) + '</b> · ' + TAGE[t.tag] + ', ' + esc(t.datum) + (t.zeit ? ' · ' + esc(t.zeit) : '') + '</p>' +
+    (a.erfasst ? '<div class="ok" style="margin-top:0">Liste schon geführt – du kannst sie hier nachträglich ändern.</div>' : '') +
+    '<div class="karte" style="position:sticky;top:60px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span id="anwZahl">' + kopf() + '</span>' +
+    '<button class="knopf mini hell" id="anwAlleZu">Alle Zugesagten abhaken</button></div>' +
+    '<div class="karte" id="anwListe"></div>' +
+    '<div class="karte"><h3>Spieler fehlt in der Liste?</h3><div style="display:flex;gap:8px"><input id="anwNeu" placeholder="Name" style="flex:1;border:1.5px solid var(--linie);padding:10px;font-size:16px"><button class="knopf hell" id="anwNeuBtn">+ Dazu</button></div>' +
+    '<div class="klein" style="margin-top:6px">Gäste trägst du beim Spieler ein, der sie mitgebracht hat (Knopf „+ Gast“).</div></div>' +
+    '<div id="anwErr"></div><button class="knopf gold voll" id="anwSpeichern" style="position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:6">Anwesenheit speichern</button>';
+  var zeichne = function () {
+    $('#anwZahl', m).innerHTML = kopf();
+    $('#anwListe', m).innerHTML = liste.map(function (x, i) {
+      var st = x.status === 'zugesagt' ? '<span class="chip g">zugesagt</span>' : x.status === 'abgesagt' ? '<span class="chip r">abgesagt</span>' : x.status === 'vielleicht' ? '<span class="chip o">vielleicht</span>' : '<span class="klein">keine Rückmeldung</span>';
+      return '<div class="zeile"><button class="anwk ' + (x.anwesend === true ? 'an' : '') + '" data-ai="' + i + '" aria-label="anwesend">' + (x.anwesend === true ? '✓' : '') + '</button>' +
+        '<div class="haupt"><b>' + esc(x.name) + '</b><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:3px">' + st + (x.grund ? '<span class="klein">' + esc(x.grund) + '</span>' : '') + '</div>' +
+        (x.gaeste.length ? '<div class="tags" style="margin-top:6px">' + x.gaeste.map(function (g, gi) { return '<label style="background:var(--goldl)">Gast: ' + esc(g) + ' <button type="button" data-gd="' + i + '-' + gi + '" style="border:0;background:none;color:var(--rot);font-weight:700;cursor:pointer">×</button></label>'; }).join('') + '</div>' : '') +
+        '</div><button class="knopf mini rand" data-ga="' + i + '">+ Gast</button></div>';
+    }).join('') || '<div class="leer">Noch keine Spieler. Unten Namen hinzufügen.</div>';
+    $$('[data-ai]', m).forEach(function (b) { b.onclick = function () { var x = liste[Number(b.dataset.ai)]; x.anwesend = x.anwesend === true ? false : true; geaendert = true; zeichne(); }; });
+    $$('[data-gd]', m).forEach(function (b) { b.onclick = function () { var p = b.dataset.gd.split('-'); liste[+p[0]].gaeste.splice(+p[1], 1); geaendert = true; zeichne(); }; });
+    $$('[data-ga]', m).forEach(function (b) { b.onclick = function () {
+      var x = liste[Number(b.dataset.ga)];
+      var dl = dialog('<h2>Gast von ' + esc(x.name) + '</h2><div class="feld"><label>Name des Gastes</label><input id="gn"></div><button class="knopf voll" id="gok">Hinzufügen</button>');
+      $('#gn', dl).focus();
+      var ok = function () { var n = $('#gn', dl).value.trim(); if (!n) return; x.gaeste.push(n); if (x.anwesend !== true) x.anwesend = true; geaendert = true; dl.remove(); zeichne(); };
+      $('#gok', dl).onclick = ok; $('#gn', dl).onkeydown = function (e) { if (e.key === 'Enter') ok(); };
+    }; });
+  };
+  zeichne();
+  $('#anwAlleZu', m).onclick = function () { liste.forEach(function (x) { if (x.status === 'zugesagt') x.anwesend = true; }); geaendert = true; zeichne(); };
+  $('#anwNeuBtn', m).onclick = function () {
+    var n = $('#anwNeu', m).value.trim(); if (!n) return;
+    if (liste.some(function (x) { return x.name.toLowerCase() === n.toLowerCase(); })) { toast('Steht schon in der Liste'); return; }
+    liste.push({ name: n, status: '', grund: '', anwesend: true, gaeste: [], kader: false }); $('#anwNeu', m).value = ''; geaendert = true; zeichne();
+  };
+  var zurueck = function () { zeige('kalender'); };
+  $('#anwZur', m).onclick = function () {
+    if (!geaendert) { zurueck(); return; }
+    fragen('Änderungen an der Liste verwerfen?', 'Verwerfen').then(function (ja) { if (ja) zurueck(); });
+  };
+  $('#anwSpeichern', m).onclick = function () {
+    var b = this; knopfLaden(b, true);
+    var daten = liste.map(function (x) { return { name: x.name, anwesend: x.anwesend === true ? true : (liste.some(function (y) { return y.anwesend === true; }) ? false : null), gaeste: x.gaeste }; });
+    rufe('mbAnwesenheitSpeichern', S.token, t.id, daten).then(function (neu) { toast('Anwesenheit gespeichert'); anwesenheitZeichnen(m, neu, nachher); window.scrollTo(0, 0); })
+      .catch(function (e) { knopfLaden(b, false); $('#anwErr', m).innerHTML = '<div class="fehler">' + esc(meldung(e)) + '</div>'; });
+  };
+}
+
+// ---------- Statistik, Trainingsgeld, Mein Training ----------
+function ladeStatistik(el, reiter, jahr) {
+  S.statJahr = jahr;
+  rufe('mbStatistik', S.token, jahr).then(function (s) { S.stat = s; statistikZeichnen(el, reiter); })
+    .catch(function (e) { el.innerHTML = '<div class="fehler">' + esc(meldung(e)) + '</div>'; });
+}
+function statistikZeichnen(el, reiter) {
+  var s = S.stat, h = '<div class="kalkopf" style="margin-bottom:12px"><button class="knopf mini rand" id="jVor">‹</button><b>' + s.jahr + '</b><button class="knopf mini rand" id="jNach">›</button></div>';
+  if (reiter === 'stat' && s.statistik) {
+    var aktiv = s.statistik.filter(function (x) { return x.trainings; });
+    var schnitt = s.verlauf && s.verlauf.length ? Math.round(s.verlauf.reduce(function (n, v) { return n + v.da; }, 0) / s.verlauf.length * 10) / 10 : 0;
+    var maxV = Math.max.apply(null, (s.verlauf || []).map(function (v) { return v.da + v.gaeste; }).concat([1]));
+    h += '<div class="raster"><div class="kz"><small>Trainings mit Liste</small><b>' + s.erfasst + ' / ' + s.trainings + '</b></div><div class="kz gold"><small>Ø Spieler pro Training</small><b>' + String(schnitt).replace('.', ',') + '</b></div>' +
+      '<div class="kz"><small>Aktive Spieler</small><b>' + aktiv.length + '</b></div><div class="kz"><small>Spiele</small><b>' + s.spiele + '</b></div></div>';
+    if (s.verlauf && s.verlauf.length) h += '<div class="karte"><h3>Teilnehmer pro Training</h3><div class="balken" style="height:90px">' + s.verlauf.slice(-30).map(function (v) {
+      return '<div title="' + esc(v.datum) + ': ' + v.da + ' Spieler, ' + v.gaeste + ' Gäste"><i style="height:' + (v.da / maxV * 100) + '%"></i><i class="a" style="height:' + (v.gaeste / maxV * 100) + '%"></i></div>'; }).join('') +
+      '</div><div class="legende" style="margin-top:8px"><span><i></i>Spieler</span><span><i class="a"></i>Gäste</span></div></div>';
+    h += '<div class="karte"><h3>Trainingsbeteiligung</h3>' + (s.statistik.length ? s.statistik.map(function (x) {
+      return '<div class="zeile" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><b>' + esc(x.name) + '</b><span class="betrag">' + x.trainings + ' × · ' + x.quote + ' %</span></div>' +
+        '<div style="height:8px;background:var(--gl);margin:6px 0"><div style="height:100%;width:' + x.quote + '%;background:' + (x.quote >= 60 ? 'var(--gm)' : x.quote >= 30 ? 'var(--gold)' : 'var(--rot)') + '"></div></div>' +
+        '<span class="klein">' + x.abgesagt + ' Absagen · ' + x.spiele + ' Spiele' + (x.gaeste ? ' · ' + x.gaeste + ' Gäste mitgebracht' : '') + '</span></div>';
+    }).join('') : '<div class="leer">Noch keine Daten.</div>') + '<p class="klein">Quote = Trainings, bei denen jemand da war, geteilt durch alle Trainings mit geführter Anwesenheitsliste in ' + s.jahr + '.</p></div>';
+  } else if (reiter === 'geld' && s.geld) {
+    var summe = function (k) { return s.geld.reduce(function (n, x) { return n + x[k]; }, 0); };
+    h += '<div class="raster"><div class="kz"><small>Trainingsgeld gesamt</small><b>' + euro(summe('betrag')) + '</b></div><div class="kz gold"><small>Bezahlt</small><b>' + euro(summe('bezahlt')) + '</b></div>' +
+      '<div class="kz rot"><small>Noch offen</small><b>' + euro(s.geld.reduce(function (n, x) { return n + Math.max(0, x.offen); }, 0)) + '</b></div><div class="kz"><small>Preise</small><b style="font-size:16px">' + euro(s.preisTraining) + ' / Training<br>' + euro(s.preisGast) + ' / Gast</b></div></div>';
+    if (S.daten.rechte.trainingsgeldBearbeiten) h += '<button class="knopf gold voll" id="zNeu" style="margin-bottom:14px">€ Zahlung eintragen</button>';
+    h += '<div class="karte"><h3>Wer schuldet was?</h3>' + (s.geld.length ? s.geld.map(function (x, i) {
+      return '<div class="zeile" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div><b>' + esc(x.name) + '</b><div class="klein">' +
+        (x.abo ? 'Abo · ' : x.trainings + ' × ' + euro(s.preisTraining) + ' · ') + (x.gaeste ? x.gaeste + ' Gäste × ' + euro(s.preisGast) + ' · ' : '') + 'bezahlt ' + euro(x.bezahlt) + '</div></div>' +
+        '<div style="text-align:right"><div class="betrag" style="color:' + (x.offen > 0 ? 'var(--rot)' : 'var(--gm)') + '">' + (x.offen > 0 ? euro(x.offen) : x.offen < 0 ? 'Guthaben ' + euro(-x.offen) : 'bezahlt ✓') + '</div>' +
+        '<button class="textknopf" data-det="' + i + '" style="padding:2px 0;font-size:13px">Details</button></div></div><div class="det versteckt" id="det' + i + '">' +
+        x.details.map(function (d) { return '<div class="klein">' + esc(d.datum) + ' ' + esc(d.was) + ': ' + (d.eigen ? euro(d.eigen) : 'Abo') + (d.gaeste.length ? ' + Gäste ' + d.gaeste.map(esc).join(', ') + ' (' + euro(d.gaesteBetrag) + ')' : '') + '</div>'; }).join('') + '</div></div>';
+    }).join('') : '<div class="leer">Noch keine Beträge. Sie entstehen, sobald die Anwesenheit eingetragen ist.</div>') + '</div>';
+    if (s.zahlungen.length) h += '<div class="karte"><h3>Letzte Zahlungen</h3>' + s.zahlungen.map(function (z) {
+      return '<div class="zeile"><div class="haupt"><b>' + esc(z.name) + '</b><span class="klein">' + esc(z.datum) + ' · eingetragen von ' + esc(z.von) + (z.notiz ? ' · ' + esc(z.notiz) : '') + '</span></div><div class="betrag ein">+' + euro(z.betrag) + '</div></div>'; }).join('') + '</div>';
+  } else {
+    var x = s.ich;
+    if (!x) h += '<div class="leer">Für dich gibt es in ' + s.jahr + ' noch keine Einträge.</div>';
+    else {
+      h += '<div class="raster"><div class="kz"><small>Trainings besucht</small><b>' + x.trainings + '</b></div><div class="kz gold"><small>Gäste mitgebracht</small><b>' + x.gaeste + '</b></div>' +
+        '<div class="kz ' + (x.offen > 0 ? 'rot' : '') + '"><small>Offen</small><b>' + euro(Math.max(0, x.offen)) + '</b></div><div class="kz"><small>Bezahlt</small><b>' + euro(x.bezahlt) + '</b></div></div>';
+      h += '<div class="karte"><h3>So setzt sich das zusammen</h3>' + (x.abo ? '<p class="klein">Du hast ein Abo, deine eigenen Trainings sind damit bezahlt.</p>' : '<p class="klein">' + euro(s.preisTraining) + ' pro Training ohne Abo, ' + euro(s.preisGast) + ' pro Gast.</p>') +
+        (x.details.length ? x.details.map(function (d) { return '<div class="zeile"><div class="haupt"><b>' + esc(d.datum) + '</b><span class="klein">' + esc(d.was) + (d.gaeste.length ? ' · Gäste: ' + d.gaeste.map(esc).join(', ') : '') + '</span></div><div class="betrag">' + euro(d.eigen + d.gaesteBetrag) + '</div></div>'; }).join('') : '<div class="leer">Noch nichts.</div>') +
+        '<p class="klein" style="margin-top:10px">Zahlen aufs Vereinskonto: ' + esc(S.daten.kontoinhaber) + ', IBAN ' + esc(S.daten.iban) + ', Verwendungszweck „Trainingsgeld ' + esc(x.name) + '“.</p></div>';
+    }
+  }
+  el.innerHTML = h;
+  $('#jVor', el).onclick = function () { ladeStatistik(el, reiter, s.jahr - 1); };
+  $('#jNach', el).onclick = function () { ladeStatistik(el, reiter, s.jahr + 1); };
+  $$('[data-det]', el).forEach(function (b) { b.onclick = function () { $('#det' + b.dataset.det, el).classList.toggle('versteckt'); }; });
+  if ($('#zNeu', el)) $('#zNeu', el).onclick = function () { zahlungTrainingDialog(el); };
+}
+function zahlungTrainingDialog(el) {
+  var s = S.stat, namen = s.kader.slice();
+  s.geld.forEach(function (x) { if (namen.indexOf(x.name) < 0) namen.push(x.name); });
+  namen.sort(function (a, b) { return a.localeCompare(b, 'de'); });
+  var offenVon = function (n) { var x = s.geld.filter(function (g) { return g.name === n; })[0]; return x && x.offen > 0 ? x.offen : ''; };
+  var dl = dialog('<h2>Trainingsgeld bezahlt</h2><form id="tzf"><div class="feld"><label>Spieler</label><select name="name" required><option value="">– bitte wählen –</option>' +
+    namen.map(function (n) { var o = offenVon(n); return '<option value="' + esc(n) + '">' + esc(n) + (o ? ' (offen ' + euro(o) + ')' : '') + '</option>'; }).join('') + '</select></div>' +
+    '<div class="zwei"><div class="feld"><label>Betrag in €</label><input name="betrag" inputmode="decimal" required></div><div class="feld"><label>Am</label><input type="date" name="datum" value="' + heute() + '"></div></div>' +
+    '<div class="feld"><label>Notiz (optional)</label><input name="notiz" placeholder="z. B. bar beim Training"></div>' +
+    (S.daten.rechte.einnahmen ? '<label class="haken"><input type="checkbox" name="kassa" checked> Auch als Einnahme in die Kassa eintragen</label>' : '') +
+    '<div id="tze"></div><button class="knopf voll">Speichern</button></form>');
+  var f = $('#tzf', dl);
+  f.name.onchange = function () { var o = offenVon(f.name.value); if (o) f.betrag.value = String(o).replace('.', ','); };
+  f.onsubmit = function (e) {
+    e.preventDefault(); var b = $('button.knopf', f); knopfLaden(b, true);
+    rufe('mbTrainingsgeldZahlung', S.token, { name: f.name.value, betrag: f.betrag.value, datum: f.datum.value, notiz: f.notiz.value, kassa: f.kassa ? f.kassa.checked : false })
+      .then(function (n) { S.stat = n; dl.remove(); toast('Zahlung gespeichert. ' + (n.hinweis || '')); statistikZeichnen(el, 'geld'); })
+      .catch(function (er) { knopfLaden(b, false); $('#tze', dl).innerHTML = '<div class="fehler">' + esc(meldung(er)) + '</div>'; });
+  };
+}
+
 // ---------- Kassa ----------
 function zeigeKassa(m) {
   rufe('mbKassa', S.token).then(function (k) { S.kassa = k; kassaZeichnen(m, 'offen'); })
     .catch(function (e) { m.innerHTML = '<h2>Kassa</h2><div class="fehler">' + esc(meldung(e)) + '</div>'; });
 }
 function kassaZeichnen(m, reiter) {
-  var k = S.kassa, r = S.daten.rechte, h = '<h2>Kassa ' + k.jahr + '</h2>';
+  var k = S.kassa, r = S.daten.rechte, h = '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>Kassa ' + k.jahr + '</h2>' + (r.belegEinreichen || r.einnahmen ? '<button class="knopf mini gold" data-geh="beleg">+ Beleg</button>' : '') + '</div>';
   if (k.kontostand != null) {
     h += '<div class="raster"><div class="kz"><small>Kontostand laut Kassa</small><b>' + euro(k.kontostand) + '</b></div>' +
       '<div class="kz gold"><small>Einnahmen</small><b>' + euro(k.einnahmen) + '</b></div><div class="kz"><small>Ausgaben</small><b>' + euro(k.ausgaben) + '</b></div>' +
@@ -1664,6 +2325,7 @@ function kassaZeichnen(m, reiter) {
   if (k.tabelle) h += '<p class="klein" style="margin-top:16px">Alles im Detail: <a href="' + esc(k.tabelle) + '" target="_blank" rel="noopener">Kassa-Tabelle öffnen</a> (braucht Google-Zugriff auf die Tabelle).</p>';
   m.innerHTML = h;
   $$('.reiter button', m).forEach(function (b) { b.onclick = function () { kassaZeichnen(m, b.dataset.r); }; });
+  $$('[data-geh]', m).forEach(function (b) { b.onclick = function () { zeige(b.dataset.geh); }; });
   var el = $('#kInhalt', m);
   if (reiter === 'monate') {
     var mon = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'], max = Math.max.apply(null, k.monE.concat(k.monA).concat([1]));
