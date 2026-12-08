@@ -178,6 +178,8 @@ tr.me td{background:var(--g);color:#fff;font-weight:700}
 .kg .wd{font:600 12px "IBM Plex Mono";text-transform:uppercase;letter-spacing:.08em;color:var(--mut);text-align:center;padding:4px 0}
 .kg button{aspect-ratio:1/.6;border:1px solid var(--ln);background:#fff;font:600 16px Inter;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;padding:0}
 .kg button.e{background:var(--g3)}
+.kg button.x{background:#f6d9d6;border-color:#e3aaa4;color:var(--red)}
+.kg button.x.sel{background:var(--red);color:#fff;border-color:var(--red)}.kg button.x.sel .dot.f{background:#fff}
 .kg button.past{opacity:.45}
 .kg button.today{outline:2px solid var(--ink);outline-offset:-2px}
 .kg button.sel{background:var(--g);color:#fff;border-color:var(--g)}
@@ -347,7 +349,7 @@ footer a{color:#fff}
   <div class="kal rv" id="kal">
    <div class="kh"><button id="kp" aria-label="Voriger Monat">‹</button><h4 id="km"></h4><button id="kn" aria-label="Nächster Monat">›</button></div>
    <div class="kg" id="kg"></div>
-   <div class="leg"><span><i class="dot k"></i>Training</span><span><i class="dot s"></i>Spiel</span><span><i class="dot t"></i>Turnier</span><span><i class="dot f"></i>Feiertag, kein Training</span><span><i class="dot o"></i>Termin folgt</span></div>
+   <div class="leg"><span><i class="dot k"></i>Training</span><span><i class="dot s"></i>Spiel</span><span><i class="dot t"></i>Turnier</span><span><i class="dot f"></i>Kein Training (rot hinterlegt)</span><span><i class="dot o"></i>Termin folgt</span></div>
    <div class="kd" id="kd"></div>
   </div>
   <div class="note rv"><b>Wichtig</b><span>Mittrainieren geht nur mit ausgefülltem Mitgliedsantrag.</span></div>
@@ -465,7 +467,7 @@ function kDraw(){
  let h=['Mo','Di','Mi','Do','Fr','Sa','So'].map(w=>'<span class="wd">'+w+'</span>').join('');
  for(let i=0;i<off;i++)h+='<button disabled aria-hidden="true"></button>';
  for(let d=1;d<=n;d++){const dt=new Date(kM.getFullYear(),kM.getMonth(),d),es=by[dkey(dt)]||[];
-  const c=(es.length?'e ':'')+(dt<tday?'past ':'')+(+dt===+tday?'today ':'')+(kSel&&+dt===+kSel?'sel':'');
+  const c=(es.length?(es.every(e=>e.typ==='f')?'x ':'e '):'')+(dt<tday?'past ':'')+(+dt===+tday?'today ':'')+(kSel&&+dt===+kSel?'sel':'');
   h+='<button class="'+c+'" data-d="'+d+'"'+(es.length?'':' tabindex="-1"')+' aria-label="'+d+'. '+MN[kM.getMonth()]+(es.length?', '+es.length+' Termin'+(es.length>1?'e':''):'')+'">'+d+'<span class="ds">'+es.map(e=>'<i class="dot '+e.typ+'"></i>').join('')+'</span></button>'}
  $('kg').innerHTML=h;
  $('kg').querySelectorAll('button[data-d]').forEach(b=>b.onclick=()=>{kSel=new Date(kM.getFullYear(),kM.getMonth(),+b.dataset.d);kDraw()});
