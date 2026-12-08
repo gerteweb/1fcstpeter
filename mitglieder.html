@@ -738,6 +738,21 @@ function kassaZeichnen(m, reiter) {
       '<div class="kz gold"><small>Einnahmen</small><b>' + euro(k.einnahmen) + '</b></div><div class="kz"><small>Ausgaben</small><b>' + euro(k.ausgaben) + '</b></div>' +
       '<div class="kz ' + (k.offenAnzahl ? 'rot' : '') + '"><small>Noch zu überweisen</small><b>' + euro(k.offenSumme) + '</b></div></div>';
   }
+  if (k.bank || k.bankEintragen) {
+    h += '<div class="karte"><h3>Vergleich mit der Bank</h3>';
+    if (k.bank) {
+      var stimmt = Math.abs(k.bank.diff) < 0.005;
+      h += '<div class="raster"><div class="kz"><small>Bank am ' + esc(k.bank.am) + '</small><b>' + euro(k.bank.betrag) + '</b></div>' +
+        '<div class="kz"><small>Kassa am selben Tag</small><b>' + euro(k.bank.kassa) + '</b></div>' +
+        '<div class="kz ' + (stimmt ? '' : 'rot') + '"><small>Differenz</small><b>' + (stimmt ? '✔ stimmt' : euro(k.bank.diff)) + '</b></div></div>' +
+        (stimmt ? '' : '<div class="fehler">Bank und Kassa weichen ab. Mögliche Gründe: ein Beleg fehlt, ein offener Posten ist schon bezahlt, oder Bankspesen.</div>') +
+        (k.bank.alt ? '<div class="hinweis">Der Bank-Kontostand ist älter als 14 Tage. Bitte neu eintragen.</div>' : '');
+    } else h += '<p class="klein">Noch kein Kontostand laut Bank eingetragen.</p>';
+    if (k.bankEintragen) h += '<div class="zwei" style="margin-top:12px"><div class="feld"><label>Bank-Kontostand (€)</label><input id="bkBetrag" inputmode="decimal" placeholder="z. B. 1.234,56"></div>' +
+      '<div class="feld"><label>Stand vom</label><input id="bkAm" type="date" value="' + heute() + '"></div></div>' +
+      '<button class="knopf" id="bkLos">Kontostand eintragen</button>';
+    h += '</div>';
+  }
   if (k.anderesJahr) h += '<div class="hinweis">' + k.anderesJahr + ' Buchung(en) haben ein Datum außerhalb von ' + k.jahr + ' und sind nicht mitgezählt.</div>';
   var tabs = [['offen', 'Offen (' + k.offenAnzahl + ')']];
   if (k.buchungen.length || r.buchungen) tabs.push(['alle', 'Alle Buchungen']);
@@ -747,6 +762,12 @@ function kassaZeichnen(m, reiter) {
   m.innerHTML = h;
   $$('.reiter button', m).forEach(function (b) { b.onclick = function () { kassaZeichnen(m, b.dataset.r); }; });
   $$('[data-geh]', m).forEach(function (b) { b.onclick = function () { zeige(b.dataset.geh); }; });
+  if ($('#bkLos', m)) $('#bkLos', m).onclick = function () {
+    var btn = this; knopfLaden(btn, true);
+    rufe('mbBankstand', S.token, { betrag: $('#bkBetrag', m).value, datum: $('#bkAm', m).value })
+      .then(function (k2) { S.kassa = k2; kassaZeichnen(m, reiter); })
+      .catch(function (e) { knopfLaden(btn, false); toast(meldung(e)); });
+  };
   var el = $('#kInhalt', m);
   if (reiter === 'monate') {
     var mon = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'], max = Math.max.apply(null, k.monE.concat(k.monA).concat([1]));
@@ -1027,7 +1048,7 @@ function zeigeMehr(m) {
         .catch(function (er) { knopfLaden(b, false); $('#pwe', dl).innerHTML = '<div class="fehler">' + esc(meldung(er)) + '</div>'; });
     };
   };
-  var namen = { kontostand: 'Kontostand sehen', buchungen: 'Buchungen und Belege sehen', kassaBearbeiten: 'Überweisungen eintragen', belegEinreichen: 'Belege einreichen',
+  var namen = { kontostand: 'Kontostand sehen', buchungen: 'Buchungen und Belege sehen', kassaBearbeiten: 'Überweisungen eintragen', bankstand: 'Bank-Kontostand eintragen', belegEinreichen: 'Belege einreichen',
     einnahmen: 'Einnahmen eintragen', mitglieder: 'Mitgliederliste', kontakte: 'Kontaktdaten', mitgliederBearbeiten: 'Mitglieder bearbeiten', beitraege: 'Beiträge sehen',
     beitraegeBearbeiten: 'Beiträge eintragen', dokumenteHochladen: 'Dokumente verwalten', pinnwandSchreiben: 'Pinnwand schreiben', termineSchreiben: 'Termine eintragen', zugaenge: 'Zugänge verwalten' };
   $('#meineRechte').innerHTML = '<div class="tags" style="margin-top:8px">' + Object.keys(r).filter(function (k) { return r[k]; }).map(function (k) { return '<span class="chip g">' + esc(namen[k] || k) + '</span>'; }).join('') + '</div>';
