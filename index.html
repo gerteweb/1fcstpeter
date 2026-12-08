@@ -48,6 +48,8 @@ nav a.lgn{color:var(--g);font-weight:700}
 .nxt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px max(5vw,16px);background:var(--g);color:#fff;text-decoration:none}
 .nxt .l{font:600 13px/1.2 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.12em;color:#bfe3c3}
 .nxt b{font:700 20px/1.1 Oswald,sans-serif;text-transform:uppercase}
+.nxt .go{background:#fff;color:var(--g);font:700 13px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;padding:10px 14px;white-space:nowrap}
+.nxt:hover .go{background:var(--g3)}
 .nxt .in{margin-left:auto;font:600 13px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.1em}
 /* Bühne */
 .hero{position:relative;color:#fff;overflow:hidden;background:var(--g)}
@@ -111,12 +113,12 @@ tr.me td{background:var(--g);color:#fff;font-weight:700}
 .grp{padding:30px 0 0;margin-top:30px;border-top:2px solid var(--ink)}
 .grp h3{font-size:clamp(26px,2.8vw,34px);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:20px}
 .grp h3 span{font:600 12.5px "IBM Plex Mono";letter-spacing:.1em;color:var(--mut)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
-.pc{background:#fff;border-top:4px solid var(--g);position:relative}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.pc{background:#fff;border-left:4px solid var(--g);display:flex;align-items:center;gap:14px;padding:10px 14px}
 .pc .tint{aspect-ratio:4/5}
 .pc:hover .tint img{transform:scale(1.04)}
-.pc .nr{position:absolute;top:8px;left:8px;z-index:2;background:#fff;color:var(--g);font:700 22px/1 Oswald;padding:6px 9px;min-width:40px;text-align:center}
-.pc .nm{padding:12px 14px 14px}
+.pc .nr{color:var(--g);font:700 30px/1 Oswald;min-width:44px;text-align:center}
+.pc .nm{padding:0}
 .pc .nm b{display:block;font:600 17px/1.15 Oswald;text-transform:uppercase;letter-spacing:.02em}
 .pc .nm small{display:block;font:600 11.5px/1.5 "IBM Plex Mono";color:var(--mut);margin-top:6px;text-transform:uppercase;letter-spacing:.04em}
 .pc .nm i{font-style:normal;color:var(--g2)}
@@ -262,7 +264,7 @@ footer a{color:#fff}
 }
 @media(max-width:520px){
  .id{flex-direction:column;align-items:flex-start}
- .cards{grid-template-columns:1fr 1fr;gap:10px}
+ .cards{grid-template-columns:1fr;gap:8px}
  .vs .t img{width:60px;height:60px}
  .gm{grid-template-columns:70px 1fr auto;gap:8px}
  .teamimg{aspect-ratio:4/3}
@@ -278,10 +280,10 @@ footer a{color:#fff}
  <div class="hd">
   <a class="brand" href="#verein"><img src="img/wappen.png" alt="Wappen 1. FC St. Peter"><span><b>1. FC St. Peter</b><small>Graz · VIII. Bezirk</small></span></a>
   <nav><a class="on" href="#verein">Verein</a><a href="#spiel">Spiele</a><a href="#kader">Kader</a><a href="#vorstand">Vorstand</a><a href="#training">Training</a><a href="#sponsoren">Sponsoren</a><a href="#turnier">Turnier</a><a href="#kontakt">Kontakt</a><a class="lgn" href="mitglieder.html">Login</a></nav>
-  <a class="btn b-green" href="https://docs.google.com/forms/d/e/1FAIpQLSdXBIXVmu3op7tmGMDP4cjFD0uhECZFoFfLVbsuH8EeXkPKtw/viewform" target="_blank" rel="noopener">Mitgliedsantrag</a>
+  <a class="btn b-green" href="mitglieder.html#kalender">Training zu-/absagen</a>
  </div>
 </header>
-<a class="nxt" id="nxt" href="#training"><span class="l">Nächstes Training</span><b id="nxd">–</b><span id="nxw"></span><span class="in" id="nxi"></span></a>
+<a class="nxt" id="nxt" href="mitglieder.html#kalender"><span class="l">Nächstes Training</span><b id="nxd">–</b><span id="nxw"></span><span class="in" id="nxi"></span><span class="go">Zu- oder absagen ›</span></a>
 
 <main>
 <section class="hero" id="verein">
@@ -291,8 +293,8 @@ footer a{color:#fff}
   <div class="id"><img src="img/wappen.png" alt="Wappen"><h1>1. FC<em>St. Peter</em></h1></div>
   <p class="s">Wir sind eine Hobbymannschaft aus dem 8. Bezirk. Wir trainieren jede Woche, spielen seit 2023 in der Hobby-Fußball-Liga Graz und richten jeden Sommer unser eigenes Turnier aus. Jeder ist willkommen, am Platz und daneben.</p>
   <div class="cta">
-   <a class="btn b-gold" href="https://docs.google.com/forms/d/e/1FAIpQLSdXBIXVmu3op7tmGMDP4cjFD0uhECZFoFfLVbsuH8EeXkPKtw/viewform" target="_blank" rel="noopener">Mitgliedsantrag ausfüllen</a>
-   <a class="btn b-line" href="#spiel">Nächstes Spiel</a>
+   <a class="btn b-gold" href="mitglieder.html#kalender">Zum Training zu- oder absagen</a>
+   <a class="btn b-line" href="https://docs.google.com/forms/d/e/1FAIpQLSdXBIXVmu3op7tmGMDP4cjFD0uhECZFoFfLVbsuH8EeXkPKtw/viewform" target="_blank" rel="noopener">Mitgliedsantrag ausfüllen</a>
   </div>
   <div class="facts">
    <div><b id="f-k">37</b><span>Spieler im Kader</span></div>
@@ -512,7 +514,7 @@ function render(D){
  if(S.platz){$('f-p').textContent=S.platz+'.';$('f-pl').textContent='Platz '+(S.liga||'')+' '+(S.jahr||'')}
  const K=D.kader||[];$('f-k').textContent=K.length;
  const GR=[['ab 1. Runde','Stammkader','seit Saisonstart spielberechtigt'],['ab 10. Runde','Verstärkung','ab der 10. Runde dazugekommen'],['ab nächster Saison','Neu ab 2027','spielberechtigt ab der neuen Saison']];
- const card=k=>'<div class="pc rv"><span class="nr">'+esc(k.nr||'–')+'</span><div class="tint">'+(k.foto?'<img src="'+esc(k.foto)+'" alt="'+esc(k.name)+'" loading="lazy">':'')+'</div><div class="nm"><b>'+esc(k.name)+'</b><small>'+(k.spiele||0)+' Spiele · '+(k.tore||0)+' Tore'+(k.saisontore?' · <i>'+k.saisontore+' in '+esc(S.jahr||'')+'</i>':'')+'</small></div></div>';
+ const card=k=>'<div class="pc rv"><span class="nr">'+esc(k.nr||'–')+'</span><div class="nm"><b>'+esc(k.name)+'</b><small>'+(k.spiele||0)+' Spiele · '+(k.tore||0)+' Tore'+(k.saisontore?' · <i>'+k.saisontore+' in '+esc(S.jahr||'')+'</i>':'')+'</small></div></div>';
  $('groups').innerHTML=GR.map(g=>{const ks=K.filter(k=>k.gruppe===g[0]).sort((a,b)=>(+a.nr||99)-(+b.nr||99));return ks.length?'<div class="grp"><h3 class="rv">'+g[1]+' <span>'+ks.length+' Spieler, '+g[2]+'</span></h3><div class="cards">'+ks.map(card).join('')+'</div></div>':''}).join('');
  $('stand').textContent='Daten: Hobby-Fußball-Liga Graz'+(D.stand?' · Stand '+new Date(D.stand).toLocaleString('de-AT',{dateStyle:'medium',timeStyle:'short'}):'');
  reveal();
