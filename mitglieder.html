@@ -188,7 +188,7 @@ function rufe(fn) {
           if (d.fehler) { if (d.fehler.indexOf('ABGEMELDET') >= 0) { abgemeldet(); return; } nein(new Error(d.fehler)); return; }
           ok(d.ok);
         })
-        .catch(function (e) { nein(new Error(/fetch|network|Failed/i.test(String(e && e.message)) ? 'Keine Verbindung zum Server. Bitte Internet prüfen und nochmal versuchen.' : meldung(e))); });
+        .catch(function (e) { nein(new Error(/fetch|network|Failed/i.test(String(e && e.message)) ? 'Keine Verbindung zum Server. Bitte nochmal versuchen oder unten „Mitgliederbereich direkt öffnen“ antippen.' : meldung(e))); });
       return;
     }
     if (!window.google || !google.script) { nein(new Error('Nur über den Web-App-Link nutzbar.')); return; }
@@ -279,7 +279,7 @@ function zeigeLogin(info, modus, mail) {
       '<button class="textknopf" id="zur">Zurück zur Anmeldung</button></div>';
   }
   html += '</div><div class="unten">' + (modus === 'login' ? '<button class="knopf gold" id="gastLos" style="margin-bottom:10px">Rechnung ohne Login einreichen</button><br>' : '') +
-    'Kein Zugang? Melde dich beim Vorstand.' + (window.MB_API ? '<br><a href="./" style="color:inherit">← Zur Vereinswebsite</a>' : '') + '</div></div>';
+    'Kein Zugang? Melde dich beim Vorstand.' + (window.MB_API ? '<br><a href="' + window.MB_API + '" style="color:inherit">Klappt die Anmeldung hier nicht? Mitgliederbereich direkt öffnen</a><br><a href="./" style="color:inherit">← Zur Vereinswebsite</a>' : '') + '</div></div>';
   $('#app').innerHTML = html;
   var f = $('#f'), err = $('#err'), btn = $('#los');
   if ($('#gastLos')) $('#gastLos').onclick = function () { location.hash = 'gast'; zeigeGast(); };
