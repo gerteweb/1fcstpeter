@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-08T13:31",
+ "stand": "2026-12-09T22:22",
  "quelle": "https://hflgraz.at/team.php?teamid=121",
  "team": {
   "name": "1.FC St.Peter",
@@ -684,6 +684,18 @@
    "name": "Noah Scherz",
    "gruppe": "ab 10. Runde",
    "foto": "img/hfl/spieler_5405.jpg",
+   "spiele": 0,
+   "tore": 0,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 0
+  },
+  {
+   "id": "5671",
+   "nr": "00",
+   "name": "Miloš Tucović",
+   "gruppe": "ab nächster Saison",
+   "foto": "img/hfl/spieler_5671.jpg",
    "spiele": 0,
    "tore": 0,
    "blau": 0,
