@@ -519,14 +519,10 @@ function zeigeStart(m) {
   var d = S.daten, r = d.rechte, h = '';
   var stunde = new Date().getHours(), gruss = stunde < 11 ? 'Guten Morgen' : stunde < 18 ? 'Servus' : 'Guten Abend';
   h += '<h2>' + gruss + ', ' + esc(d.ich.name.split(' ')[0]) + '!</h2>';
-  if (d.kassa && r.kontostand) {
-    h += '<div class="raster"><div class="kz"><small>Kontostand</small><b>' + euro(d.kassa.kontostand) + '</b></div>' +
-      '<div class="kz gold"><small>Einnahmen ' + d.kassa.jahr + '</small><b>' + euro(d.kassa.einnahmen) + '</b></div>' +
-      '<div class="kz"><small>Ausgaben ' + d.kassa.jahr + '</small><b>' + euro(d.kassa.ausgaben) + '</b></div>' +
-      '<div class="kz ' + (d.kassa.offen ? 'rot' : '') + '"><small>Offene Posten</small><b>' + d.kassa.offen + '</b></div></div>';
-  } else if (d.kassa && r.kassaBearbeiten) {
-    h += '<div class="raster"><div class="kz ' + (d.kassa.offen ? 'rot' : '') + '"><small>Offene Posten</small><b>' + d.kassa.offen + '</b></div></div>';
-  } else if (d.kassaFehler && (r.kontostand || r.kassaBearbeiten)) h += '<div class="hinweis">Kassa: ' + esc(d.kassaFehler) + '</div>';
+
+  // Pinnwand
+  h += '<div class="karte"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Pinnwand</h3>' +
+       (r.pinnwandSchreiben ? '<button class="knopf mini hell" id="pNeu">+ Beitrag</button>' : '') + '</div><div id="pinnwand"></div></div>';
 
   // Schnellzugriff
   var links = [];
@@ -540,9 +536,6 @@ function zeigeStart(m) {
   // Termine
   h += '<div class="karte"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Nächste Termine</h3>' +
        (r.termineSchreiben ? '<button class="knopf mini hell" id="tNeu">+ Termin</button>' : '') + '</div><div id="termine"></div></div>';
-  // Pinnwand
-  h += '<div class="karte"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Pinnwand</h3>' +
-       (r.pinnwandSchreiben ? '<button class="knopf mini hell" id="pNeu">+ Beitrag</button>' : '') + '</div><div id="pinnwand"></div></div>';
   // Mitgliedsbeiträge (nur für Angemeldete, nicht öffentlich auf der Website)
   var bt = d.beitraege || { jahr: '', training: 10, gast: 5 };
   h += '<div class="karte"><h3>Mitgliedsbeiträge' + (bt.jahr ? ' ' + esc(bt.jahr) : '') + '</h3><table class="liste">' +
