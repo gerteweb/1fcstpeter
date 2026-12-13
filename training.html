@@ -1596,8 +1596,8 @@ function zugaengeZeichnen(z) {
         (p.aktiv && !p.ich ? '<button class="knopf mini hell" data-ein="' + i + '">✉ Einladen</button>' : '') + '</div></div>';
     }).join('') + '</div>';
   h += '<div class="karte"><h3>Rollen – wer darf was?</h3><div style="overflow-x:auto"><table class="liste"><tr><th></th>' + z.rollen.map(function (r) { return '<th style="text-align:center">' + esc(r) + '</th>'; }).join('') + '</tr>' +
-    z.rechte.map(function (r) { return '<tr><td>' + esc(r.text) + '</td>' + z.rollen.map(function (ro) { return '<td style="text-align:center;color:' + (ro === 'Admin' || r.rollen[ro] ? 'var(--g)' : '#bbb') + '">' + (ro === 'Admin' || r.rollen[ro] ? '✔' : '–') + '</td>'; }).join('') + '</tr>'; }).join('') +
-    '</table></div><p class="klein">Ändern: im Blatt „Rechte“ der Verwaltungs-Tabelle Häkchen setzen oder entfernen' + (S.daten.links.verwaltung ? ' (<a href="' + esc(S.daten.links.verwaltung) + '" target="_blank" rel="noopener">Tabelle öffnen</a>)' : '') + '.</p></div>';
+    z.rechte.map(function (r) { return '<tr><td>' + esc(r.text) + '</td>' + z.rollen.map(function (ro) { var ja = ro === 'Admin' || r.rollen[ro] || ((z.vorstand || []).indexOf(ro) >= 0 && (z.sehen || []).indexOf(r.key) >= 0); return '<td style="text-align:center;color:' + (ja ? 'var(--g)' : '#bbb') + '">' + (ja ? '✔' : '–') + '</td>'; }).join('') + '</tr>'; }).join('') +
+    '</table></div><p class="klein">Alle Vorstandsfunktionen (Obmann bis Rechnungsprüfer) <b>sehen immer alles</b>, die Häkchen regeln das Bearbeiten. Admin darf immer alles. Ändern: im Blatt „Rechte“ der Verwaltungs-Tabelle Häkchen setzen oder entfernen' + (S.daten.links.verwaltung ? ' (<a href="' + esc(S.daten.links.verwaltung) + '" target="_blank" rel="noopener">Tabelle öffnen</a>)' : '') + '.</p></div>';
   $('#zg').innerHTML = h;
   $('#zNeu').onclick = function () { zugangDialog(null, z); };
   $('#zAlle').onclick = function () {
