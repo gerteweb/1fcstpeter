@@ -915,9 +915,14 @@ function kassaZeichnen(m, reiter) {
       h += '<div class="raster"><div class="kz"><small>Bank am ' + esc(k.bank.am) + '</small><b>' + euro(k.bank.betrag) + '</b></div>' +
         '<div class="kz"><small>Kassa am selben Tag</small><b>' + euro(k.bank.kassa) + '</b></div>' +
         '<div class="kz ' + (stimmt ? '' : 'rot') + '"><small>Differenz</small><b>' + (stimmt ? '✔ stimmt' : euro(k.bank.diff)) + '</b></div></div>' +
-        (stimmt ? '' : '<div class="fehler">Bank und Kassa weichen ab. Mögliche Gründe: ein Beleg fehlt, ein offener Posten ist schon bezahlt, oder Bankspesen.</div>') +
+        (stimmt ? '' : '<div class="fehler">Bank und Kassa weichen ab. Mögliche Gründe: ein Beleg fehlt, ein offener Posten ist schon bezahlt, oder Bankspesen.' +
+          (k.bankEintragen ? '<div style="margin-top:8px;color:var(--txt)">Ist das der Start der Kassa? Dann übernimm den Bank-Stand als Anfangsstand: <button class="knopf mini" id="bkAnf" style="margin-top:6px">Bank-Stand als Anfangsstand übernehmen</button></div>' : '') + '</div>') +
         (k.bank.alt ? '<div class="hinweis">Der Bank-Kontostand ist älter als 14 Tage. Bitte neu eintragen.</div>' : '');
     } else h += '<p class="klein">Noch kein Kontostand laut Bank eingetragen.</p>';
+    if (k.bankEintragen) h += '<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;color:var(--g)">Kassa auf den aktuellen Stand einstellen (z. B. beim Start)</summary>' +
+      '<p class="klein" style="margin:8px 0">Trag ein, was <b>jetzt</b> wirklich am Vereinskonto und in der Bargeld-Kassa ist. Die Kassa rechnet den Anfangsstand so um, dass genau diese Werte herauskommen. Bisherige Buchungen bleiben.</p>' +
+      '<div class="zwei"><div class="feld"><label>Vereinskonto jetzt (€)</label><input id="stKonto" inputmode="decimal" placeholder="z. B. 61,62"></div><div class="feld"><label>Bargeld jetzt (€)</label><input id="stBar" inputmode="decimal" placeholder="z. B. 75,00"></div></div>' +
+      '<button class="knopf" id="stLos">Stand übernehmen</button></details>';
     if (k.bankEintragen) h += '<div class="zwei" style="margin-top:12px"><div class="feld"><label>Bank-Kontostand (€)</label><input id="bkBetrag" inputmode="decimal" placeholder="z. B. 1.234,56"></div>' +
       '<div class="feld"><label>Stand vom</label><input id="bkAm" type="date" value="' + heute() + '"></div></div>' +
       '<button class="knopf" id="bkLos">Kontostand eintragen</button>';
@@ -934,6 +939,20 @@ function kassaZeichnen(m, reiter) {
   if ($('#kXls', m)) $('#kXls', m).onclick = function () { excelLaden(this, 'kassa', k.jahr); };
   $$('.reiter button', m).forEach(function (b) { b.onclick = function () { kassaZeichnen(m, b.dataset.r); }; });
   $$('[data-geh]', m).forEach(function (b) { b.onclick = function () { zeige(b.dataset.geh); }; });
+  if ($('#stLos', m)) $('#stLos', m).onclick = function () {
+    var btn = this; knopfLaden(btn, true);
+    rufe('mbStandEinstellen', S.token, { konto: $('#stKonto', m).value, bar: $('#stBar', m).value })
+      .then(function (k2) { S.kassa = k2; kassaZeichnen(m, reiter); toast('Stand übernommen'); })
+      .catch(function (e) { knopfLaden(btn, false); toast(meldung(e)); });
+  };
+  if ($('#bkAnf', m)) $('#bkAnf', m).onclick = function () {
+    var btn = this;
+    fragen('Den Anfangsstand des Kontos so ändern, dass die Kassa genau dem Bank-Stand entspricht? (Wird im Verlauf vermerkt.)', 'Übernehmen').then(function (ja) {
+      if (!ja) return; knopfLaden(btn, true);
+      rufe('mbAnfangAngleichen', S.token).then(function (k2) { S.kassa = k2; kassaZeichnen(m, reiter); toast('Anfangsstand angeglichen'); })
+        .catch(function (e) { knopfLaden(btn, false); toast(meldung(e)); });
+    });
+  };
   if ($('#bkLos', m)) $('#bkLos', m).onclick = function () {
     var btn = this; knopfLaden(btn, true);
     rufe('mbBankstand', S.token, { betrag: $('#bkBetrag', m).value, datum: $('#bkAm', m).value })
