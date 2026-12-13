@@ -510,7 +510,7 @@ function zeige(v) {
 }
 function ladeStart() {
   $('#app').innerHTML = '<div class="lade" style="padding-top:30vh">Lädt …</div>';
-  rufe('mbStart', S.token).then(function (d) { S.daten = d; S.rollen = d.rollen; geruest(); zeige(S.ansicht || 'start'); })
+  rufe('mbStart', S.token).then(function (d) { S.daten = d; S.rollen = d.rollen; geruest(); zeige(S.ansicht || 'start'); if (d.pwNeu) pwNeuDialog(); })
     .catch(function (e) { zeigeLogin(meldung(e)); });
 }
 
@@ -1639,7 +1639,9 @@ function zugangDialog(p, z) {
     '<div class="feld"><label>E-Mail</label><input name="email" type="email" required value="' + esc(p.email) + '"' + (p.ich ? ' readonly' : '') + '>' + (neu || p.ich ? '' : '<div class="klein">Wird die E-Mail geändert, bekommt die neue Adresse eine Einladung und legt ein neues Passwort fest.</div>') + '</div>' +
     '<div class="feld"><label>Rolle</label><select name="rolle">' + z.rollen.map(function (r) { return '<option' + (r === p.rolle ? ' selected' : '') + '>' + esc(r) + '</option>'; }).join('') + '</select></div>' +
     '<label class="haken"><input type="checkbox" name="aktiv"' + (p.aktiv ? ' checked' : '') + '> Aktiv (darf sich anmelden)</label>' +
-    (neu ? '<label class="haken"><input type="checkbox" name="einladen" checked> Gleich eine Einladung mit Code per Mail schicken</label>' : '') +
+    (S.daten.ich.rolle === 'Admin' && !p.ich ? '<div class="feld" style="margin-top:10px"><label>Startpasswort (optional, mind. 8 Zeichen)</label>' +
+      '<input name="startPw" autocomplete="off" minlength="8" placeholder="z. B. Kassier1"><div class="klein">E-Mail + dieses Passwort sind dann die Anmeldedaten. Beim ersten Anmelden muss die Person sofort ein eigenes Passwort festlegen.</div></div>' : '') +
+    (p.ich ? '' : '<label class="haken"><input type="checkbox" name="einladen"' + (neu ? ' checked' : '') + '> <span id="zfEl">' + 'Einladung mit Code per Mail schicken' + '</span></label>') +
     '<div id="zfe"></div><button class="knopf voll">Speichern</button></form>' +
     (neu || p.ich ? '' : '<button class="knopf voll rand" id="zDel" style="margin-top:10px;color:var(--rot);border-color:var(--rot)">Zugang entfernen</button>'));
   if ($('#zDel', dl)) $('#zDel', dl).onclick = function () {
@@ -1650,15 +1652,45 @@ function zugangDialog(p, z) {
         .catch(function (er) { knopfLaden(b, false); $('#zfe', dl).innerHTML = '<div class="fehler">' + esc(meldung(er)) + '</div>'; });
     });
   };
+  var zf = $('#zf', dl);
+  if (!neu && zf.einladen) zf.email.oninput = function () { if (this.value.trim().toLowerCase() !== p.email) zf.einladen.checked = true; };
+  if (zf.startPw && $('#zfEl', dl)) zf.startPw.oninput = function () {
+    $('#zfEl', dl).textContent = this.value.trim() ? 'Zugangsdaten (E-Mail + Startpasswort) per Mail schicken' : 'Einladung mit Code per Mail schicken';
+    if (this.value.trim()) zf.einladen.checked = true;
+  };
   $('#zf', dl).onsubmit = function (e) {
     e.preventDefault(); var f = e.target, b = $('button.knopf', f); knopfLaden(b, true);
-    rufe('mbZugangSpeichern', S.token, { alt: neu ? '' : p.email, name: f.name.value, email: f.email.value, rolle: f.rolle.value, aktiv: f.aktiv.checked, einladen: f.einladen ? f.einladen.checked : false })
-      .then(function (n) { dl.remove(); zugaengeZeichnen(n); toast('Gespeichert'); })
+    var spw = f.startPw ? f.startPw.value.trim() : '';
+    rufe('mbZugangSpeichern', S.token, { alt: neu ? '' : p.email, name: f.name.value, email: f.email.value, rolle: f.rolle.value, aktiv: f.aktiv.checked, einladen: f.einladen ? f.einladen.checked : false, startPw: spw })
+      .then(function (n) {
+        dl.remove(); zugaengeZeichnen(n);
+        var gemailt = f.einladen && f.einladen.checked;
+        toast(spw && gemailt ? 'Gespeichert – Zugangsdaten per Mail gesendet' : 'Gespeichert');
+        if (spw && !gemailt) {
+          var url = location.href.split('#')[0].split('?')[0];
+          var txt = 'Hallo ' + f.name.value.trim().split(' ')[0] + ', hier deine Zugangsdaten für den Mitgliederbereich vom ' + S.daten.verein + ':\n' + url + '\nE-Mail: ' + f.email.value.trim() + '\nPasswort: ' + spw + '\nBeim ersten Anmelden legst du dein eigenes Passwort fest.';
+          var d2 = dialog('<h2>Zugangsdaten</h2><p class="klein">Zum Weitergeben (z. B. per WhatsApp):</p><textarea id="zdT" rows="7" style="width:100%">' + esc(txt) + '</textarea><button class="knopf voll" id="zdK" style="margin-top:10px">Text kopieren</button>');
+          $('#zdK', d2).onclick = function () { var t = $('#zdT', d2); t.select(); try { navigator.clipboard.writeText(t.value).then(function () { toast('Kopiert'); }, function () { document.execCommand('copy'); toast('Kopiert'); }); } catch (x) { document.execCommand('copy'); toast('Kopiert'); } };
+        }
+      })
       .catch(function (er) { knopfLaden(b, false); $('#zfe', dl).innerHTML = '<div class="fehler">' + esc(meldung(er)) + '</div>'; });
   };
 }
 
 // ---------- Los ----------
+function pwNeuDialog() {
+  var dl = dialog('<h2>Eigenes Passwort festlegen</h2><p>Du hast dich mit einem Startpasswort angemeldet. Bitte leg jetzt dein eigenes Passwort fest.</p><form id="pnf">' +
+    '<input type="hidden" name="alt"><div class="feld"><label>Neues Passwort (min. 8 Zeichen)</label><input type="password" name="neu" autocomplete="new-password" minlength="8" required></div>' +
+    '<div class="feld"><label>Startpasswort (zur Bestätigung)</label><input type="password" name="alt2" autocomplete="current-password" required></div>' +
+    '<div id="pne"></div><button class="knopf voll">Speichern</button></form>');
+  var x = $('.zu', dl); if (x) x.remove();
+  dl.addEventListener('click', function (e) { if (e.target === dl) e.stopImmediatePropagation(); }, true);
+  $('#pnf', dl).onsubmit = function (e) {
+    e.preventDefault(); var f = e.target, b = $('button.knopf', f); knopfLaden(b, true);
+    rufe('mbPasswortAendern', S.token, f.alt2.value, f.neu.value).then(function () { dl.remove(); S.daten.pwNeu = false; toast('Passwort gespeichert'); })
+      .catch(function (er) { knopfLaden(b, false); $('#pne', dl).innerHTML = '<div class="fehler">' + esc(meldung(er)) + '</div>'; });
+  };
+}
 function startAnsicht() {
   var h = String(location.hash || '').replace('#', '');
   if (['export', 'zugaenge', 'import'].indexOf(h) >= 0) { S.mehrReiter = h; return 'mehr'; }
