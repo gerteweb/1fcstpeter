@@ -97,6 +97,10 @@ summary:after{content:"+";margin-left:auto;font:600 24px "IBM Plex Mono";color:v
 details[open] summary:after{content:"–"}
 summary span{font:600 12px "IBM Plex Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 details .dc{padding:0 20px 20px;overflow-x:auto}
+.tbl{margin-top:16px;background:#fff;border:2px solid var(--ln)}
+.tbl .dc{padding:0 20px 20px;overflow-x:auto}
+.tblh{padding:16px 20px;font:700 20px Oswald;text-transform:uppercase;display:flex;align-items:center;gap:12px;margin:0}
+.tblh span{font:600 12px "IBM Plex Mono";letter-spacing:.1em;color:var(--mut)}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
 th{font:600 12px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;background:var(--ink);color:#fff;text-align:left;padding:10px 8px}
 td{padding:9px 8px;border-bottom:1px solid var(--ln);white-space:nowrap}
@@ -304,7 +308,7 @@ footer a{color:#fff}
 <header>
  <div class="hd">
   <a class="brand" href="#verein"><img src="img/wappen.png" alt="Wappen 1. FC St. Peter"><span><b>1. FC St. Peter</b><small>Graz · VIII. Bezirk</small></span></a>
-  <nav><a class="on" href="#verein">Verein</a><a href="#spiel">Spiele</a><a href="#kader">Kader</a><a href="#vorstand">Vorstand</a><a href="#training">Mitmachen</a><a href="#sponsoren">Sponsoren</a><a href="#turnier">Turnier</a><a href="#kontakt">Kontakt</a></nav>
+  <nav><a href="#spiel">Spiele</a><a href="#kader">Mannschaft</a><a href="#training">Training</a><a href="#turnier">Turnier</a><a href="#sponsoren">Sponsoren</a><a href="#vorstand">Vorstand</a><a href="#kontakt">Kontakt</a></nav>
   <div class="acts"><a class="btn b-green" href="training.html"><span class="l">Trainingstermine</span><span class="s">Termine</span></a><a class="btn" href="mitglieder.html"><span class="l">Mitgliederbereich</span><span class="s">Mitglieder</span></a></div>
  </div>
 </header>
@@ -332,7 +336,7 @@ footer a{color:#fff}
 
 <section class="sec" id="spiel">
  <div class="wrap">
-  <div class="rv"><span class="kick">Spielbetrieb</span><h2 class="h2">Nächstes Spiel</h2>
+  <div class="rv"><span class="kick">Hobby-Fußball-Liga Graz</span><h2 class="h2">Spiele &amp; Tabelle</h2>
   <p class="lead">Ergebnisse, Termine und Tabelle kommen direkt von der Hobby-Fußball-Liga Graz.</p></div>
   <div class="poster">
    <div class="match rv" id="match"></div>
@@ -341,32 +345,24 @@ footer a{color:#fff}
     <div class="box rv" id="ntr"><h4>Nächstes Training</h4></div>
    </div>
   </div>
-  <details class="rv"><summary>Tabelle <span id="tabt"></span></summary><div class="dc"><table><thead><tr><th>#</th><th>Team</th><th class="n">Sp</th><th class="n">S</th><th class="n">U</th><th class="n">N</th><th class="n">Tore</th><th class="n">Pkt</th></tr></thead><tbody id="tab"></tbody></table></div></details>
-  <details class="rv"><summary>Alle Spiele</summary><div class="dc" id="games"></div></details>
+  <div class="tbl rv"><h3 class="tblh">Tabelle <span id="tabt"></span></h3><div class="dc"><table><thead><tr><th>#</th><th>Team</th><th class="n">Sp</th><th class="n">S</th><th class="n">U</th><th class="n">N</th><th class="n">Tore</th><th class="n">Pkt</th></tr></thead><tbody id="tab"></tbody></table></div></div>
+  <details class="rv"><summary>Alle Spiele der Saison <span>aufklappen</span></summary><div class="dc" id="games"></div></details>
   <p class="stand" id="stand"></p>
  </div>
 </section>
 
 <section class="sec alt" id="kader">
  <div class="wrap">
-  <div class="rv"><span class="kick">Mannschaft</span><h2 class="h2">Kader</h2>
+  <div class="rv"><span class="kick">Grün-Weiß am Platz</span><h2 class="h2">Mannschaft</h2>
   <p class="lead">Unsere Spieler mit Rückennummer, Spielen und Toren in der HFL. Die Zahlen werden laufend von der Liga übernommen.</p></div>
   <div class="teamimg tint rv"><img src="img/hfl/mannschaft.jpg" alt="Mannschaftsfoto" loading="lazy"></div>
   <div id="groups"></div>
  </div>
 </section>
 
-<section class="sec" id="vorstand">
+<section class="sec" id="training">
  <div class="wrap">
-  <div class="rv"><span class="kick">Wer wir sind</span><h2 class="h2">Vorstand</h2>
-  <p class="lead">Diese Leute kümmern sich um den Verein. Bei Fragen kannst du jeden von uns direkt ansprechen.</p></div>
-  <div class="vgrid" id="vgrid"></div>
- </div>
-</section>
-
-<section class="sec alt" id="training">
- <div class="wrap">
-  <div class="rv"><span class="kick">Mitmachen</span><h2 class="h2">Training &amp; Mitglied werden</h2>
+  <div class="rv"><span class="kick">Komm vorbei</span><h2 class="h2">Training &amp; Mitspielen</h2>
   <p class="lead">Wir trainieren einmal pro Woche, das ganze Jahr über. Der Platz wechselt mit der Jahreszeit.</p></div>
   <div class="three">
    <div class="pl rv"><span class="per">Jänner – Februar</span><h3>KICKIT</h3><p>Kunstrasen, Winterbetrieb</p><span class="tm">Samstag 19:00 – 20:00</span></div>
@@ -388,9 +384,26 @@ footer a{color:#fff}
  </div>
 </section>
 
+<section class="sec alt" id="turnier">
+ <div class="wrap">
+  <div class="rv"><span class="kick">Jeden ersten Samstag im August</span><h2 class="h2">Sommerturnier</h2></div>
+  <div class="tgrid">
+   <div class="rv"><p class="lead">Im August 2026 haben wir unser Turnier ausgerichtet: Gastteams, Buffet, Sonne und viel Fußball. Das Turnier findet jedes Jahr am ersten Samstag im August statt.</p>
+    <div class="facts2"><div><b>Wann</b>Jeden 1. Samstag im August</div><div><b>Wo</b>Sportland Steiermark, Graz</div><div><b>Wer</b>Hobbyteams aus Graz und Umgebung</div><div><b>Dabei sein</b>Anmeldung über Kontakt</div></div>
+   </div>
+   <div class="rv"><div class="cdown"><b id="cd">–</b><span id="cdl">Tage bis zum Turnier<br>Samstag, 07.08.2027</span></div></div>
+  </div>
+  <div class="gal" id="gal"></div>
+  <div class="vid rv">
+   <video controls preload="none" poster="img/tore.jpg"><source src="img/tore.mp4" type="video/mp4"></video>
+   <div><span class="kick">Video</span><h3 style="font-size:28px;text-transform:uppercase;margin-bottom:10px">Tor des Jahres 2026</h3><p class="lead">Die schönsten Tore der Saison in einem Zusammenschnitt.</p></div>
+  </div>
+ </div>
+</section>
+
 <section class="sec" id="sponsoren">
  <div class="wrap">
-  <div class="rv"><span class="kick">Partner</span><h2 class="h2">Sponsoren</h2>
+  <div class="rv"><span class="kick">Danke an unsere Partner</span><h2 class="h2">Sponsoren</h2>
   <p class="lead">Ohne unsere Partner gäbe es keine Trikots und kein Turnier. Danke!</p></div>
   <div class="spons">
    <div class="sp rv">Oachkatzlstubn</div><div class="sp rv">Speis</div><div class="sp rv">Rauchkuchl</div>
@@ -419,20 +432,11 @@ footer a{color:#fff}
  </div>
 </section>
 
-<section class="sec alt" id="turnier">
+<section class="sec alt" id="vorstand">
  <div class="wrap">
-  <div class="rv"><span class="kick">Unser Sommerfest</span><h2 class="h2">Turnier 2026</h2></div>
-  <div class="tgrid">
-   <div class="rv"><p class="lead">Im August 2026 haben wir unser Turnier ausgerichtet: Gastteams, Buffet, Sonne und viel Fußball. Das Turnier findet jedes Jahr am ersten Samstag im August statt.</p>
-    <div class="facts2"><div><b>Wann</b>Jeden 1. Samstag im August</div><div><b>Wo</b>Sportland Steiermark, Graz</div><div><b>Wer</b>Hobbyteams aus Graz und Umgebung</div><div><b>Dabei sein</b>Anmeldung über Kontakt</div></div>
-   </div>
-   <div class="rv"><div class="cdown"><b id="cd">–</b><span id="cdl">Tage bis zum Turnier<br>Samstag, 07.08.2027</span></div></div>
-  </div>
-  <div class="gal" id="gal"></div>
-  <div class="vid rv">
-   <video controls preload="none" poster="img/tore.jpg"><source src="img/tore.mp4" type="video/mp4"></video>
-   <div><span class="kick">Video</span><h3 style="font-size:28px;text-transform:uppercase;margin-bottom:10px">Tor des Jahres 2026</h3><p class="lead">Die schönsten Tore der Saison in einem Zusammenschnitt.</p></div>
-  </div>
+  <div class="rv"><span class="kick">Wer hinter dem Verein steht</span><h2 class="h2">Vorstand</h2>
+  <p class="lead">Diese Leute kümmern sich um den Verein. Bei Fragen kannst du jeden von uns direkt ansprechen.</p></div>
+  <div class="vgrid" id="vgrid"></div>
  </div>
 </section>
 
