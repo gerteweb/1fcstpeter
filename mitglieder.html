@@ -1344,9 +1344,10 @@ function zeigeMails(el) {
     .catch(function (e) { el.innerHTML = '<div class="fehler">' + esc(meldung(e)) + '</div>'; });
 }
 function mailsZeichnen(el) {
-  var e = S.mail, gew = S.mailWahl || (S.mailWahl = { gruppen: [], personen: [] });
+  var e = S.mail, gew = S.mailWahl || (S.mailWahl = { gruppen: [], personen: [], ohne: [], und: false });
   var h = '<form id="mlf" class="karte" novalidate><h3>1. An wen?</h3><span class="lbl">Gruppen</span><div class="tags">' + e.gruppen.map(function (g) {
       return '<label><input type="checkbox" name="mg" value="' + esc(g.key) + '"' + (gew.gruppen.indexOf(g.key) >= 0 ? ' checked' : '') + '>' + esc(g.titel) + ' <span class="klein">(' + g.anzahl + ')</span></label>'; }).join('') + '</div>' +
+    '<label class="haken" style="margin-top:8px"><input type="checkbox" id="mlUnd"' + (gew.und ? ' checked' : '') + '><span>Nur wer in <b>allen</b> gewählten Gruppen ist <span class="klein">(z. B. Spieler und Halbjahr)</span></span></label>' +
     '<span class="lbl" style="margin-top:12px">Einzelne Personen</span><input class="suche" id="mlq" placeholder="Name suchen …" style="margin-bottom:6px">' +
     '<div id="mlp" style="max-height:220px;overflow:auto;border:1px solid var(--linie);padding:4px 8px;background:#fff"></div>' +
     '<div class="feld" style="margin-top:10px"><label>Weitere Adressen (mit Komma getrennt, optional)</label><input name="extra" inputmode="email" placeholder="z. B. sponsor@firma.at"></div>' +
@@ -1364,16 +1365,26 @@ function mailsZeichnen(el) {
   var f = $('#mlf', el);
   var empf = function () {
     var g = gewaehlt('mg', f), p = $$('input[name=mp]:checked', f).map(function (x) { return x.value; });
-    gew.gruppen = g; gew.personen = p;
+    gew.gruppen = g; gew.personen = p; gew.und = $('#mlUnd', f).checked;
     var an = {};
-    e.personen.forEach(function (x) { if (p.indexOf(x.key) >= 0 || x.gruppen.some(function (k) { return g.indexOf(k) >= 0; })) an[x.mail] = x.name; });
+    var passt = function (x) { return g.length && (gew.und ? g.every(function (k) { return x.gruppen.indexOf(k) >= 0; }) : x.gruppen.some(function (k) { return g.indexOf(k) >= 0; })); };
+    e.personen.forEach(function (x) { if (passt(x) && gew.ohne.indexOf(x.mail) < 0) an[x.mail] = x.name; });
+    e.personen.forEach(function (x) { if (p.indexOf(x.key) >= 0) an[x.mail] = x.name; });
     f.extra.value.split(/[,;\s]+/).filter(function (x) { return x.indexOf('@') > 0; }).forEach(function (x) { an[x.toLowerCase()] = x; });
     return an;
   };
   var anzeigen = function () {
     var an = empf(), n = Object.keys(an).length;
-    $('#mlAnz', el).innerHTML = n ? '<b>Geht an ' + n + ' Person' + (n > 1 ? 'en' : '') + '</b><div class="klein">' + Object.keys(an).map(function (k) { return esc(an[k]); }).slice(0, 60).join(', ') + (n > 60 ? ' …' : '') + '</div>'
-      : 'Noch niemand ausgewählt.';
+    var weg = gew.ohne.length;
+    $('#mlAnz', el).innerHTML = (n ? '<b>Geht an ' + n + ' Person' + (n > 1 ? 'en' : '') + '</b> <span class="klein">· mit × einzelne wieder herausnehmen</span><div class="tags" style="margin-top:8px">' +
+      Object.keys(an).map(function (k) { return '<label title="' + esc(k) + '">' + esc(an[k]) + ' <button type="button" data-weg="' + esc(k) + '" style="border:0;background:none;color:var(--rot);font-weight:700;cursor:pointer;padding:0 2px" aria-label="herausnehmen">×</button></label>'; }).join('') + '</div>'
+      : 'Noch niemand ausgewählt.') +
+      (weg ? '<div class="klein" style="margin-top:8px">' + weg + ' herausgenommen · <button type="button" class="textknopf" id="mlZur" style="padding:0">alle wieder dazu</button></div>' : '');
+    $$('[data-weg]', el).forEach(function (b) { b.onclick = function () {
+      var m = b.dataset.weg; if (gew.ohne.indexOf(m) < 0) gew.ohne.push(m);
+      $$('input[name=mp]', f).forEach(function (x) { if (x.value === m) x.checked = false; });
+      anzeigen(); }; });
+    if ($('#mlZur', el)) $('#mlZur', el).onclick = function () { gew.ohne = []; anzeigen(); };
     $('#mlSend', el).textContent = n ? 'An ' + n + ' senden' : 'Senden';
   };
   var personen = function () {
@@ -1389,6 +1400,7 @@ function mailsZeichnen(el) {
   };
   $('#mlq', el).oninput = function () { empf(); personen(); };
   $$('input[name=mg]', el).forEach(function (x) { x.onchange = anzeigen; });
+  $('#mlUnd', el).onchange = anzeigen;
   f.extra.oninput = anzeigen;
   $('#mlDat', el).onchange = function (ev) {
     Promise.all(Array.prototype.slice.call(ev.target.files).map(function (x) { return dateiLesen(x, 0); }))
@@ -1400,7 +1412,7 @@ function mailsZeichnen(el) {
     if (!test && !n) { err.innerHTML = '<div class="fehler">Bitte mindestens eine Gruppe oder Person auswählen.</div>'; return; }
     var los = function () {
       knopfLaden(btn, true);
-      rufe('mbMailSenden', S.token, { gruppen: gew.gruppen, personen: gew.personen, extra: f.extra.value, betreff: f.betreff.value, text: f.text.value, test: test,
+      rufe('mbMailSenden', S.token, { gruppen: gew.gruppen, und: gew.und, ohne: gew.ohne, personen: gew.personen, extra: f.extra.value, betreff: f.betreff.value, text: f.text.value, test: test,
         anhaenge: S.mailAnh.map(function (a) { return { name: a.name, typ: a.typ, daten: a.daten }; }) })
         .then(function (res) {
           knopfLaden(btn, false);
