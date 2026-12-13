@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>1. FC St. Peter – Alles für Grün-Weiß</title>
-<meta name="claude:search" content="Website eines Hobby-Fußballvereins aus Graz mit Kader, Spielplan, Terminen, Vorstand, Training, Sponsoren, Turnier und Mitgliedsantrag, dazu ein Mitglieder-Login. Helles, eckiges Design in Vereinsgrün und Gold mit Wappen, sportlich wie ein Matchplakat.">
+<meta name="claude:search" content="Website eines Hobby-Fußballvereins aus Graz mit Kader, Spielplan, Terminen, Vorstand, Training, Sponsoren, Turnier und Mitgliedsantrag, dazu eine Terminseite und ein Mitgliederbereich. Helles, eckiges Design in Vereinsgrün und Gold mit Wappen, sportlich wie ein Matchplakat.">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -43,7 +43,9 @@ nav{display:flex;gap:2px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
 nav a{flex:none;font:600 13px/1 "IBM Plex Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:12px 8px;border-bottom:2px solid transparent}
 nav a:hover,nav a.on{color:var(--g);border-color:var(--g2)}
-nav a.lgn{color:var(--g);font-weight:700}
+nav a.ter{color:var(--g);font-weight:700}
+nav a.lgn{color:var(--mut);font-weight:500;margin-left:10px;padding-left:14px;border-left:1px solid var(--ln)}
+nav a.lgn:hover{color:var(--g)}
 .hd .btn{min-height:42px;padding:0 16px;font-size:12px;flex:none}
 .nxt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px max(5vw,16px);background:var(--g);color:#fff;text-decoration:none}
 .nxt .l{font:600 13px/1.2 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.12em;color:#bfe3c3}
@@ -244,7 +246,7 @@ footer a{color:#fff}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-@media(max-width:1100px){.hd .btn{display:none}}
+@media(max-width:1440px){.hd .btn{display:none}}
 @media(max-width:900px){
  .poster,.tgrid,.vid,.kgrid{grid-template-columns:minmax(0,1fr)}
  .box{border-left:0;border-top:2px solid var(--g)}
@@ -279,11 +281,11 @@ footer a{color:#fff}
 <header>
  <div class="hd">
   <a class="brand" href="#verein"><img src="img/wappen.png" alt="Wappen 1. FC St. Peter"><span><b>1. FC St. Peter</b><small>Graz · VIII. Bezirk</small></span></a>
-  <nav><a class="on" href="#verein">Verein</a><a href="#spiel">Spiele</a><a href="#kader">Kader</a><a href="#vorstand">Vorstand</a><a href="#training">Training</a><a href="#sponsoren">Sponsoren</a><a href="#turnier">Turnier</a><a href="#kontakt">Kontakt</a><a class="lgn" href="mitglieder.html">Login</a></nav>
-  <a class="btn b-green" href="mitglieder.html#kalender">Training zu-/absagen</a>
+  <nav><a class="on" href="#verein">Verein</a><a class="ter" href="training.html">Termine</a><a href="#spiel">Spiele</a><a href="#kader">Kader</a><a href="#vorstand">Vorstand</a><a href="#training">Mitmachen</a><a href="#sponsoren">Sponsoren</a><a href="#turnier">Turnier</a><a href="#kontakt">Kontakt</a><a class="lgn" href="mitglieder.html">Mitgliederbereich</a></nav>
+  <a class="btn b-green" href="training.html">Trainingstermine</a>
  </div>
 </header>
-<a class="nxt" id="nxt" href="mitglieder.html#kalender"><span class="l">Nächstes Training</span><b id="nxd">–</b><span id="nxw"></span><span class="in" id="nxi"></span><span class="go">Zu- oder absagen ›</span></a>
+<a class="nxt" id="nxt" href="training.html"><span class="l">Nächstes Training</span><b id="nxd">–</b><span id="nxw"></span><span class="in" id="nxi"></span><span class="go">Alle Termine ›</span></a>
 
 <main>
 <section class="hero" id="verein">
@@ -293,7 +295,7 @@ footer a{color:#fff}
   <div class="id"><img src="img/wappen.png" alt="Wappen"><h1>1. FC<em>St. Peter</em></h1></div>
   <p class="s">Wir sind eine Hobbymannschaft aus dem 8. Bezirk. Wir trainieren jede Woche, spielen seit 2023 in der Hobby-Fußball-Liga Graz und richten jeden Sommer unser eigenes Turnier aus. Jeder ist willkommen, am Platz und daneben.</p>
   <div class="cta">
-   <a class="btn b-gold" href="mitglieder.html#kalender">Zum Training zu- oder absagen</a>
+   <a class="btn b-gold" href="training.html">Trainingstermine ansehen</a>
    <a class="btn b-line" href="https://docs.google.com/forms/d/e/1FAIpQLSdXBIXVmu3op7tmGMDP4cjFD0uhECZFoFfLVbsuH8EeXkPKtw/viewform" target="_blank" rel="noopener">Mitgliedsantrag ausfüllen</a>
   </div>
   <div class="facts">
@@ -409,7 +411,7 @@ footer a{color:#fff}
   <div class="kgrid">
    <div class="kb rv"><h3>E-Mail</h3><div class="mail"><a id="em" href="mailto:1fcstpeter@gmail.com">1fcstpeter@gmail.com</a><button class="cp" id="copy">Kopieren</button></div>
     <p class="imp">Für Fragen zu Training, Mitgliedschaft, Sponsoring oder zum Turnier.</p>
-    <p style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn b-green" href="mitglieder.html">Mitglieder-Login</a><a class="btn" href="mitglieder.html#beleg">Rechnung einreichen</a></p>
+    <p style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn b-green" href="mitglieder.html">Mitgliederbereich</a><a class="btn" href="mitglieder.html#beleg">Rechnung einreichen</a></p>
     <p class="imp" style="margin-top:10px">Ausgaben für den Verein? Rechnung oder Beleg einfach fotografieren und hochladen, auch ohne Login.</p></div>
    <div class="kb rv"><h3>Impressum</h3><dl class="imp">
     <dt>Verein</dt><dd>1. FC St. Peter – Verein zur Förderung des Hobbysports, Graz</dd>
@@ -422,7 +424,7 @@ footer a{color:#fff}
 </section>
 </main>
 
-<footer><div class="wrap"><b>Alles für <span>Grün-Weiß</span></b><span>© 2026 1. FC St. Peter · <a href="#kontakt">Kontakt</a> · <a href="mitglieder.html">Mitglieder-Login</a> · <a href="mitglieder.html#beleg">Rechnung einreichen</a> · <a href="#verein">Nach oben</a></span></div></footer>
+<footer><div class="wrap"><b>Alles für <span>Grün-Weiß</span></b><span>© 2026 1. FC St. Peter · <a href="#kontakt">Kontakt</a> · <a href="training.html">Termine</a> · <a href="mitglieder.html">Mitgliederbereich</a> · <a href="mitglieder.html#beleg">Rechnung einreichen</a> · <a href="#verein">Nach oben</a></span></div></footer>
 
 <script>
 {
