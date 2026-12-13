@@ -927,6 +927,7 @@ function kassaZeichnen(m, reiter) {
   var tabs = [['offen', 'Offen (' + k.offenAnzahl + ')']];
   if (k.buchungen.length || r.buchungen) tabs.push(['alle', 'Alle Buchungen']);
   if (k.bar) tabs.push(['bar', 'Bargeld']);
+  if (k.kategorien) tabs.push(['kat', 'Kategorien & Sponsoren']);
   if (k.monE) tabs.push(['monate', 'Nach Monat']);
   h += '<div class="reiter">' + tabs.map(function (t) { return '<button data-r="' + t[0] + '" class="' + (t[0] === reiter ? 'an' : '') + '">' + t[1] + '</button>'; }).join('') + '</div><div id="kInhalt"></div>';
   if (k.tabelle) h += '<p class="klein" style="margin-top:16px">Alles im Detail: <a href="' + esc(k.tabelle) + '" target="_blank" rel="noopener">Vereins-Tabelle öffnen</a> (Blatt „Buchungen“, braucht Google-Zugriff).</p>';
@@ -950,6 +951,20 @@ function kassaZeichnen(m, reiter) {
     ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'].map(function (n, i) {
       return '<tr><td>' + n + '</td><td class="betrag" style="text-align:right">' + euro(k.monE[i]) + '</td><td class="betrag" style="text-align:right">' + euro(k.monA[i]) + '</td></tr>';
     }).join('') + '</table>' + (k.turnier && (k.turnier.e || k.turnier.a) ? '<p class="klein">Turnier: Einnahmen ' + euro(k.turnier.e) + ', Ausgaben ' + euro(k.turnier.a) + ', Ergebnis <b>' + euro(k.turnier.e - k.turnier.a) + '</b></p>' : '') + '</div>';
+    return;
+  }
+  if (reiter === 'kat') {
+    var tab = function (titel, o, kl) {
+      var keys = Object.keys(o).sort(function (a, b) { return o[b] - o[a]; }), sum = keys.reduce(function (s, c) { return s + o[c]; }, 0);
+      return '<div class="karte"><h3>' + titel + '</h3>' + (keys.length ? '<table class="liste">' + keys.map(function (c) {
+        return '<tr><td>' + esc(c) + '</td><td class="betrag ' + kl + '" style="text-align:right">' + euro(o[c]) + '</td><td class="klein" style="text-align:right;width:52px">' + (sum ? Math.round(o[c] / sum * 100) : 0) + ' %</td></tr>';
+      }).join('') + '</table>' : '<div class="leer">Noch nichts.</div>') + '</div>';
+    };
+    var sp = k.sponsoren || [], spSum = sp.reduce(function (s, o) { return s + o.summe; }, 0);
+    el.innerHTML = '<div class="karte"><h3>Sponsoren ' + k.jahr + '</h3>' + (sp.length ? '<div class="kz gold" style="margin-bottom:10px"><small>Sponsorgeld gesamt</small><b>' + euro(spSum) + '</b></div><table class="liste"><tr><th>Sponsor</th><th style="text-align:right">Summe</th><th style="text-align:right">Zuletzt</th></tr>' +
+      sp.map(function (o) { return '<tr><td><b>' + esc(o.name) + '</b>' + (o.anzahl > 1 ? ' <span class="klein">(' + o.anzahl + '×)</span>' : '') + (o.offen ? ' <span class="chip r">' + euro(o.offen) + ' offen</span>' : '') + '</td><td class="betrag ein" style="text-align:right">' + euro(o.summe) + '</td><td class="klein" style="text-align:right">' + esc(o.zuletzt) + '</td></tr>'; }).join('') + '</table>'
+      : '<div class="leer">Noch keine Sponsor-Zahlung. Beim Eintragen einer Einnahme Kategorie „Sponsor“ wählen und bei „Von wem“ den Sponsor angeben.</div>') + '</div>' +
+      tab('Einnahmen nach Kategorie', k.kategorien.e, 'ein') + tab('Ausgaben nach Kategorie', k.kategorien.a, 'aus');
     return;
   }
   var liste = reiter === 'offen' ? k.offen : reiter === 'bar' ? k.buchungen.filter(function (x) { return x.kasse && x.kasse !== 'konto'; }) : k.buchungen;
@@ -986,7 +1001,7 @@ function buchungZeile(x, bearbeiten, verwalten) {
   var KN = { bar: 'bar', einzahlen: 'Bar → Konto', abheben: 'Konto → Bar' };
   if (KN[x.kasse]) st += '<span class="chip o">' + KN[x.kasse] + '</span>';
   return '<div class="zeile"><div class="haupt"><b>' + esc(x.was) + '</b><span class="klein">' + esc(x.nr) + ' · ' + esc(x.datum) + ' · ' + esc(x.von) +
-    (x.turnier ? ' · Turnier' : '') + '</span>' +
+    (x.turnier ? ' · Turnier' : '') + (x.kategorie ? ' · ' + esc(x.kategorie) : '') + '</span>' +
     (x.status === 'offen' && !x.einnahme && x.iban ? '<div class="klein">An: <b>' + esc(x.an) + '</b> · <span style="white-space:nowrap">' + esc(x.iban) + '</span></div>' : '') +
     (x.erlVon ? '<div class="klein">' + esc(x.status) + ' am ' + esc(x.erlAm) + ' von ' + esc(x.erlVon) + '</div>' : '') +
     (x.notiz ? '<div class="klein">' + esc(x.notiz) + '</div>' : '') +
@@ -995,6 +1010,10 @@ function buchungZeile(x, bearbeiten, verwalten) {
     (bearbeiten ? '<button class="knopf mini" data-erl="' + esc(x.nr) + '">' + (x.einnahme ? 'Eingegangen ✓' : 'Überwiesen ✓') + '</button>' : '') +
     (verwalten && x.nr ? '<button class="knopf mini rand" data-bea="' + esc(x.nr) + '" aria-label="Bearbeiten">✎</button>' : '') +
     '</div></div><div class="betrag ' + (x.umbuchung ? '' : x.einnahme ? 'ein' : 'aus') + '">' + (x.umbuchung ? '⇄ ' : x.einnahme ? '+' : '−') + euro(x.betrag) + '</div></div>';
+}
+function katSelect(einnahme, wert) {
+  var kl = (S.kassa && S.kassa.katListe) || { e: ['Mitgliedsbeitrag', 'Trainingsgeld', 'Sponsor', 'Spende', 'Turnier', 'Veranstaltung', 'Sonstiges'], a: ['Ausrüstung', 'Platz / Halle', 'Liga / Verband', 'Turnier', 'Veranstaltung', 'Bankspesen', 'Sonstiges'] };
+  return '<select name="kategorie"><option value="">automatisch erkennen</option>' + (einnahme ? kl.e : kl.a).map(function (c) { return '<option' + (c === wert ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select>';
 }
 function buchungDialog(nr, m, reiter) {
   var k = S.kassa, x = k.buchungen.concat(k.offen).filter(function (y) { return y.nr === nr; })[0];
@@ -1011,15 +1030,16 @@ function buchungDialog(nr, m, reiter) {
     '<div class="feld"><label>Was / wofür</label><input name="was" value="' + esc(x.was) + '" required></div>' +
     '<div class="feld"><label>Geschäft / von wem</label><input name="partner" value="' + esc(x.partner) + '"></div>' +
     '<div class="zwei"><div class="feld"><label>Überweisen an</label><input name="an" value="' + esc(x.iban ? x.an : '') + '"></div><div class="feld"><label>IBAN</label><input name="iban" value="' + esc(x.iban) + '"></div></div>' +
-    '<div class="feld"><label>Rechnungsnr.</label><input name="rechnr" value="' + esc(x.rechnr) + '"></div>' +
+    '<div class="zwei"><div class="feld"><label>Kategorie</label><span id="buKat">' + katSelect(x.einnahme, x.kategorie) + '</span></div><div class="feld"><label>Rechnungsnr.</label><input name="rechnr" value="' + esc(x.rechnr) + '"></div></div>' +
     '<div class="feld"><label>Notiz</label><input name="notiz" value="' + esc(x.notiz) + '"></div>' +
     '<label class="haken"><input type="checkbox" name="turnier"' + (x.turnier ? ' checked' : '') + '> Gehört zum Turnier</label>' +
     '<div id="bue"></div><div style="display:flex;gap:8px"><button class="knopf" style="flex:1">Speichern</button><button type="button" class="knopf rand" id="buDel">Löschen</button></div></form>');
   var f = $('#buf', dl);
+  f.art.onchange = function () { $('#buKat', dl).innerHTML = katSelect(f.art.value === 'Einnahme', f.kategorie.value); };
   f.onsubmit = function (e) {
     e.preventDefault(); var b = $('button.knopf', f); knopfLaden(b, true);
     rufe('mbBuchungAendern', S.token, nr, { datum: f.datum.value, art: f.art.value, betrag: f.betrag.value, status: f.status.value, was: f.was.value, partner: f.partner.value,
-      an: f.an.value, iban: f.iban.value, rechnr: f.rechnr.value, notiz: f.notiz.value, turnier: f.turnier.checked, kasse: f.kasse.value })
+      an: f.an.value, iban: f.iban.value, rechnr: f.rechnr.value, notiz: f.notiz.value, turnier: f.turnier.checked, kasse: f.kasse.value, kategorie: f.kategorie.value })
       .then(function (neu) { S.kassa = neu; dl.remove(); kassaZeichnen(m, reiter); toast(nr + ' gespeichert'); })
       .catch(function (er) { knopfLaden(b, false); $('#bue', dl).innerHTML = '<div class="fehler">' + esc(meldung(er)) + '</div>'; });
   };
@@ -1035,7 +1055,7 @@ function barDialog(typ, m) {
     '<div class="zwei"><div class="feld"><label>Betrag €</label><input name="betrag" inputmode="decimal" required placeholder="0,00"></div><div class="feld"><label>Datum</label><input type="date" name="datum" value="' + heute() + '"></div></div>' +
     (um ? '<div class="feld"><label>Notiz (optional)</label><input name="notiz"></div>'
         : '<div class="feld"><label>Was / wofür</label><input name="was" required placeholder="' + (typ === 'ein' ? 'z. B. Trainingsgeld, Getränke, Spende' : 'z. B. Getränke, Bälle') + '"></div>' +
-          '<div class="feld"><label>' + (typ === 'ein' ? 'Von wem' : 'Geschäft') + ' (optional)</label><input name="partner"></div>' +
+          '<div class="zwei"><div class="feld"><label>Kategorie</label>' + katSelect(typ === 'ein', '') + '</div><div class="feld"><label>' + (typ === 'ein' ? 'Von wem' : 'Geschäft') + ' (optional)</label><input name="partner"></div></div>' +
           '<div class="feld"><label>Notiz (optional)</label><input name="notiz"></div>' +
           (typ === 'aus' ? '<div class="feld"><span class="lbl">Beleg (Foto, empfohlen)</span><label class="knopf rand" style="cursor:pointer">📷 Foto / PDF<input type="file" id="bfD" accept="image/*,application/pdf" multiple style="display:none"></label><div class="tags" id="bfL" style="margin-top:6px"></div></div>' : '') +
           '<label class="haken"><input type="checkbox" name="turnier"> Gehört zum Turnier</label>') +
@@ -1049,7 +1069,7 @@ function barDialog(typ, m) {
   f.onsubmit = function (e) {
     e.preventDefault(); var b = $('button.knopf.voll', f); knopfLaden(b, true);
     rufe('mbBarBuchen', S.token, { typ: typ, betrag: f.betrag.value, datum: f.datum.value, was: f.was ? f.was.value : '', partner: f.partner ? f.partner.value : '',
-      notiz: f.notiz.value, turnier: f.turnier ? f.turnier.checked : false, dateien: dateien.map(function (d) { return { typ: d.typ, daten: d.daten, name: d.name }; }) })
+      notiz: f.notiz.value, turnier: f.turnier ? f.turnier.checked : false, kategorie: f.kategorie ? f.kategorie.value : '', dateien: dateien.map(function (d) { return { typ: d.typ, daten: d.daten, name: d.name }; }) })
       .then(function (neu) { S.kassa = neu; dl.remove(); kassaZeichnen(m, 'bar'); toast(neu.hinweis || 'Eingetragen'); })
       .catch(function (er) { knopfLaden(b, false); $('#bfe', dl).innerHTML = '<div class="fehler">' + esc(meldung(er)) + '</div>'; });
   };
@@ -1106,6 +1126,7 @@ function zeigeBeleg(m, gast) {
     '<div id="rech" class="zwei"><div class="feld"><label>Rechnungsnr. (optional)</label><input name="referenz"></div><div class="feld"><label>Zahlbar bis (optional)</label><input type="date" name="faellig"></div></div>' +
     '<div id="eing" class="feld versteckt"><span class="lbl">Ist das Geld schon am Konto?</span><div class="tags"><label><input type="radio" name="eingang" value="ja" checked> Ja</label><label><input type="radio" name="eingang" value="nein"> Nein, kommt noch</label></div></div>' +
     '<div class="feld" id="dat"><span class="lbl">Foto oder PDF der Rechnung</span><label class="knopf rand voll" style="cursor:pointer">📷 Foto machen / Datei wählen<input type="file" id="datei" accept="image/*,application/pdf" multiple style="display:none"></label><div class="vorschau" id="vs"></div></div>' +
+    (gast ? '' : '<div class="feld"><label>Kategorie</label><span id="bKat">' + katSelect(false, '') + '</span></div>') +
     '<label class="haken"><input type="checkbox" name="turnier"> Gehört zum Turnier</label>' +
     '<div class="feld"><label>Notiz (optional)</label><input name="notiz"></div>' +
     '<div id="be"></div><button class="knopf gold voll" id="bsend">Einreichen</button></form>';
