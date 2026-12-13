@@ -543,6 +543,13 @@ function zeigeStart(m) {
   // Pinnwand
   h += '<div class="karte"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Pinnwand</h3>' +
        (r.pinnwandSchreiben ? '<button class="knopf mini hell" id="pNeu">+ Beitrag</button>' : '') + '</div><div id="pinnwand"></div></div>';
+  // Mitgliedsbeiträge (nur für Angemeldete, nicht öffentlich auf der Website)
+  var bt = d.beitraege || { jahr: '', training: 10, gast: 5 };
+  h += '<div class="karte"><h3>Mitgliedsbeiträge' + (bt.jahr ? ' ' + esc(bt.jahr) : '') + '</h3><table class="liste">' +
+       [['Jahresabo', '200 € pro Jahr', 'Alle Trainings und Spiele für das ganze Jahr'], ['Halbjahresabo', '2 × 100 €', 'In zwei Raten, einmal pro Halbjahr'],
+        ['Ohne Abo', euro(bt.training) + ' pro Training', 'Für alle, die nur ab und zu dabei sind'], ['Unterstützer', '8 € pro Jahr', 'Mitgliederspende, 8 € für den 8. Bezirk, oder ein freiwilliger Betrag'],
+        ['Gäste', euro(bt.gast) + ' pro Training', 'Wer jemanden mitbringt']].map(function (z) {
+         return '<tr><td><b>' + z[0] + '</b><div class="klein">' + z[2] + '</div></td><td class="betrag" style="text-align:right;white-space:nowrap">' + z[1] + '</td></tr>'; }).join('') + '</table></div>';
   // Zahlungsinfos
   h += '<div class="karte gruen"><h3>Vereinskonto</h3><div>Kontoinhaber: <b>' + esc(d.kontoinhaber) + '</b><br>IBAN: <b style="white-space:nowrap">' + esc(d.iban) +
        '</b></div><button class="knopf gold klein" style="margin-top:10px" id="ibanKopie">IBAN kopieren</button></div>';

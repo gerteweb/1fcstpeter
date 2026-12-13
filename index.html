@@ -156,7 +156,7 @@ tr.me td{background:var(--g);color:#fff;font-weight:700}
 .fees{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--g);margin-top:40px}
 .fee{padding:24px 20px;border-left:2px solid var(--g);background:#fff}
 .fee:first-child{border-left:0;background:var(--g);color:#fff}
-.fee .p{font:700 48px/1 Oswald;color:var(--g)}
+.fee .p{font:700 clamp(28px,2.8vw,38px)/1.05 Oswald;overflow-wrap:anywhere;color:var(--g)}
 .fee:first-child .p{color:#fff}
 .fee .p small{font-size:20px}
 .fee h4{font-size:22px;margin:10px 0 6px}
@@ -381,11 +381,12 @@ footer a{color:#fff}
   </div>
   <div class="note rv"><b>Wichtig</b><span>Mittrainieren geht nur mit ausgefülltem Mitgliedsantrag.</span></div>
   <div class="fees">
-   <div class="fee rv"><div class="p">200 €<small> / Jahr</small></div><h4>Jahresabo</h4><p>Alle Trainings und Spiele für das ganze Jahr.</p></div>
-   <div class="fee rv"><div class="p">2 × 100 €</div><h4>Halbjahresabo</h4><p>In zwei Raten, einmal pro Halbjahr.</p></div>
-   <div class="fee rv"><div class="p">10 €<small> / Training</small></div><h4>Ohne Abo</h4><p>Für alle, die nur ab und zu dabei sind.</p></div>
-   <div class="fee gold rv"><div class="p">8 €<small> / Jahr</small></div><h4>Unterstützer</h4><p>Mitgliederspende, 8 € für den 8. Bezirk. Oder ein freiwilliger Betrag.</p></div>
+   <div class="fee rv"><div class="p">Jahresabo</div><h4>Ganzes Jahr</h4><p>Alle Trainings und Spiele für das ganze Jahr.</p></div>
+   <div class="fee rv"><div class="p">Halbjahr</div><h4>In zwei Raten</h4><p>Einmal pro Halbjahr bezahlt.</p></div>
+   <div class="fee rv"><div class="p">Ohne Abo</div><h4>Pro Training</h4><p>Für alle, die nur ab und zu dabei sind.</p></div>
+   <div class="fee gold rv"><div class="p">Unterstützer</div><h4>Fördermitglied</h4><p>Für alle, die den Verein unterstützen wollen, ohne selbst zu spielen.</p></div>
   </div>
+  <p class="imp rv" style="margin-top:10px">Die Beiträge findest du im Mitgliedsantrag. Mitglieder sehen sie jederzeit im <a href="mitglieder.html">Mitgliederbereich</a>.</p>
   <div class="join rv">
    <div><h3>Werde Teil von Grün-Weiß</h3><p>Meister sind wir schon, jetzt fehlt nur noch dein Name auf der Liste. Ob Torjäger, Abwehrchef, Trainer oder lautester Fan an der Seitenlinie: Beim 1. FC St. Peter zählt jeder.</p>
    <a class="btn b-green" href="https://docs.google.com/forms/d/e/1FAIpQLSdXBIXVmu3op7tmGMDP4cjFD0uhECZFoFfLVbsuH8EeXkPKtw/viewform" target="_blank" rel="noopener">Mitgliedsantrag online</a></div>
