@@ -170,10 +170,14 @@ body.web{--g:#1b5e20;--g2:#2f9e44;--gd:#124a17;--gm:#2f9e44;--gl:#e3f0e3;--bg:#f
 .site nav a.lgn.on,.site nav a.lgn:hover{color:var(--g)}
 .site nav a.ter{color:var(--g);font-weight:700}
 .web .oeffkopf{display:none}
-.site .btn{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;font:600 12px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;border:2px solid var(--g);background:var(--g);color:#fff;flex:none}
-.site .btn:hover{background:#124a17}
-@media(max-width:1100px){.site .btn{display:none}}
-@media(max-width:760px){.site{position:static}.site .hd{flex-wrap:wrap;gap:4px}.site nav{margin:0;width:100%}}
+.site .btn{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;font:600 12px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;border:2px solid var(--g);background:#fff;color:var(--g);flex:none}
+.site .btn:hover,.site .btn.on{background:var(--g);color:#fff}
+.site .acts{display:flex;gap:8px;flex:none}
+.site .acts .s{display:none}
+@media(max-width:1360px){.site .hd{flex-wrap:wrap;gap:4px 12px}.site .acts{margin-left:auto}.site nav{order:3;width:100%;margin:0}}
+@media(max-width:760px){.site{position:static}}
+@media(max-width:520px){.site .acts .l{display:none}.site .acts .s{display:inline}.site .btn{min-height:38px;padding:0 10px;font-size:11px}.site .brand small{display:none}}
+@media(max-width:420px){.site .brand>span{display:none}}
 /* Bühne */
 .pband{position:relative;color:#fff;overflow:hidden;background:var(--g)}
 .pband>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:grayscale(1) contrast(1.05)}
@@ -206,7 +210,9 @@ body.web{--g:#1b5e20;--g2:#2f9e44;--gd:#124a17;--gm:#2f9e44;--gl:#e3f0e3;--bg:#f
 .web .nav button{font-family:"IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;font-size:10px}
 .web .nav button.an{box-shadow:inset 0 3px 0 var(--g2)}
 @media(min-width:820px){
-  .web .nav{top:71px;z-index:25}
+  .web .nav{top:71px;z-index:25}}
+@media(min-width:820px) and (max-width:1360px){.web .nav{top:115px}}
+@media(min-width:820px){
   .web .nav button{font-size:13px;padding:15px 16px;border-bottom:2px solid transparent}
   .web .nav button.an{box-shadow:none;border-bottom-color:var(--g2);color:var(--g)}
 }
@@ -241,7 +247,7 @@ body.web{--g:#1b5e20;--g2:#2f9e44;--gd:#124a17;--gm:#2f9e44;--gl:#e3f0e3;--bg:#f
 <header class="site">
  <div class="hd">
   <a class="brand" href="./"><img src="img/wappen.png" alt="Wappen 1. FC St. Peter"><span><b>1. FC St. Peter</b><small>Graz · VIII. Bezirk</small></span></a>
-  <nav><a href="./#verein">Verein</a><a class="ter on" href="training.html">Termine</a><a href="./#spiel">Spiele</a><a href="./#kader">Kader</a><a href="./#vorstand">Vorstand</a><a href="./#sponsoren">Sponsoren</a><a href="./#turnier">Turnier</a><a href="./#kontakt">Kontakt</a><a class="lgn" href="mitglieder.html">Mitgliederbereich</a></nav>
+  <nav><a href="./#verein">Verein</a><a href="./#spiel">Spiele</a><a href="./#kader">Kader</a><a href="./#vorstand">Vorstand</a><a href="./#training">Mitmachen</a><a href="./#sponsoren">Sponsoren</a><a href="./#turnier">Turnier</a><a href="./#kontakt">Kontakt</a></nav><div class="acts"><a class="btn on" href="training.html"><span class="l">Trainingstermine</span><span class="s">Termine</span></a><a class="btn" href="mitglieder.html"><span class="l">Mitgliederbereich</span><span class="s">Mitglieder</span></a></div>
  </div>
 </header>
 <section class="pband">

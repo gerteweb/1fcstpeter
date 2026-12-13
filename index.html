@@ -245,8 +245,14 @@ footer a{color:#fff}
 /* Einblenden */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
+.acts{display:flex;gap:8px;flex:none}
+.acts .btn{min-height:42px;padding:0 14px;font-size:12px;flex:none}
+.acts .btn.on{background:var(--g);color:#fff}
+.acts .s{display:none}
+@media(max-width:1360px){.hd{flex-wrap:wrap;gap:4px 12px}.acts{margin-left:auto}.hd nav{order:3;width:100%;margin:0}}
+@media(max-width:520px){.acts .l{display:none}.acts .s{display:inline}.acts .btn{min-height:38px;padding:0 10px;font-size:11px}.brand small{display:none}}
+@media(max-width:420px){.brand>span{display:none}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-@media(max-width:1440px){.hd .btn{display:none}}
 @media(max-width:900px){
  .poster,.tgrid,.vid,.kgrid{grid-template-columns:minmax(0,1fr)}
  .box{border-left:0;border-top:2px solid var(--g)}
@@ -281,8 +287,8 @@ footer a{color:#fff}
 <header>
  <div class="hd">
   <a class="brand" href="#verein"><img src="img/wappen.png" alt="Wappen 1. FC St. Peter"><span><b>1. FC St. Peter</b><small>Graz · VIII. Bezirk</small></span></a>
-  <nav><a class="on" href="#verein">Verein</a><a class="ter" href="training.html">Termine</a><a href="#spiel">Spiele</a><a href="#kader">Kader</a><a href="#vorstand">Vorstand</a><a href="#training">Mitmachen</a><a href="#sponsoren">Sponsoren</a><a href="#turnier">Turnier</a><a href="#kontakt">Kontakt</a><a class="lgn" href="mitglieder.html">Mitgliederbereich</a></nav>
-  <a class="btn b-green" href="training.html">Trainingstermine</a>
+  <nav><a class="on" href="#verein">Verein</a><a href="#spiel">Spiele</a><a href="#kader">Kader</a><a href="#vorstand">Vorstand</a><a href="#training">Mitmachen</a><a href="#sponsoren">Sponsoren</a><a href="#turnier">Turnier</a><a href="#kontakt">Kontakt</a></nav>
+  <div class="acts"><a class="btn b-green" href="training.html"><span class="l">Trainingstermine</span><span class="s">Termine</span></a><a class="btn" href="mitglieder.html"><span class="l">Mitgliederbereich</span><span class="s">Mitglieder</span></a></div>
  </div>
 </header>
 <a class="nxt" id="nxt" href="training.html"><span class="l">Nächstes Training</span><b id="nxd">–</b><span id="nxw"></span><span class="in" id="nxi"></span><span class="go">Alle Termine ›</span></a>
