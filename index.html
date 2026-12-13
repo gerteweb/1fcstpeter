@@ -227,7 +227,7 @@ tr.me td{background:var(--g);color:#fff;font-weight:700}
 .vid h3{font-size:32px;margin-bottom:10px}
 .vid p{color:#c9d8cb}
 /* Kontakt */
-.kgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:20px}
+.kgrid{display:grid;grid-template-columns:minmax(0,1fr);max-width:760px;gap:clamp(24px,4vw,56px);margin-top:20px}
 .kb h3{font-size:26px;margin-bottom:12px}
 .mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 16px}
 .mail a{font:600 18px/1.3 Inter;background:var(--bg2);padding:12px 16px;text-decoration:none;overflow-wrap:anywhere}
@@ -242,6 +242,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-bet
 footer b{font:700 28px/1 Oswald;text-transform:uppercase;color:#fff}
 footer b span{color:#b8f0c0}
 footer a{color:#fff}
+.fimp{flex-basis:100%;margin:6px 0 0;font-size:12px;line-height:1.6;color:#8fa892}
 /* Einblenden */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
@@ -419,18 +420,12 @@ footer a{color:#fff}
     <p class="imp">Für Fragen zu Training, Mitgliedschaft, Sponsoring oder zum Turnier.</p>
     <p style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn b-green" href="mitglieder.html">Mitgliederbereich</a><a class="btn" href="mitglieder.html#beleg">Rechnung einreichen</a></p>
     <p class="imp" style="margin-top:10px">Ausgaben für den Verein? Rechnung oder Beleg einfach fotografieren und hochladen, auch ohne Login.</p></div>
-   <div class="kb rv"><h3>Impressum</h3><dl class="imp">
-    <dt>Verein</dt><dd>1. FC St. Peter – Verein zur Förderung des Hobbysports, Graz</dd>
-    <dt>ZVR-Zahl</dt><dd>1973217405</dd>
-    <dt>Obmann</dt><dd>Daniel Stojke</dd>
-    <dt>Kontakt</dt><dd>1fcstpeter@gmail.com</dd>
-    <dt>Spieldaten</dt><dd>Hobby-Fußball-Liga Graz (hflgraz.at)</dd></dl></div>
   </div>
  </div>
 </section>
 </main>
 
-<footer><div class="wrap"><b>Alles für <span>Grün-Weiß</span></b><span>© 2026 1. FC St. Peter · <a href="#kontakt">Kontakt</a> · <a href="training.html">Termine</a> · <a href="mitglieder.html">Mitgliederbereich</a> · <a href="mitglieder.html#beleg">Rechnung einreichen</a> · <a href="#verein">Nach oben</a></span></div></footer>
+<footer><div class="wrap"><b>Alles für <span>Grün-Weiß</span></b><span>© 2026 1. FC St. Peter · <a href="#kontakt">Kontakt</a> · <a href="training.html">Termine</a> · <a href="mitglieder.html">Mitgliederbereich</a> · <a href="mitglieder.html#beleg">Rechnung einreichen</a> · <a href="#impressum">Impressum</a> · <a href="#verein">Nach oben</a></span><p class="fimp" id="impressum">Impressum: 1. FC St. Peter – Verein zur Förderung des Hobbysports, Graz · ZVR-Zahl 1973217405 · Obmann: Daniel Stojke · Kontakt: 1fcstpeter@gmail.com · Spieldaten: Hobby-Fußball-Liga Graz (hflgraz.at)</p></div></footer>
 
 <script>
 {
