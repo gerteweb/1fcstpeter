@@ -876,13 +876,14 @@ function zahlungTrainingDialog(el) {
     namen.map(function (n) { var o = offenVon(n); return '<option value="' + esc(n) + '">' + esc(n) + (o ? ' (offen ' + euro(o) + ')' : '') + '</option>'; }).join('') + '</select></div>' +
     '<div class="zwei"><div class="feld"><label>Betrag in €</label><input name="betrag" inputmode="decimal" required></div><div class="feld"><label>Am</label><input type="date" name="datum" value="' + heute() + '"></div></div>' +
     '<div class="feld"><label>Notiz (optional)</label><input name="notiz" placeholder="z. B. bar beim Training"></div>' +
-    (S.daten.rechte.einnahmen ? '<label class="haken"><input type="checkbox" name="kassa" checked> Auch als Einnahme in die Kassa eintragen</label>' : '') +
+    (S.daten.rechte.einnahmen ? '<label class="haken"><input type="checkbox" name="kassa" checked> Auch als Einnahme in die Kassa eintragen</label>' +
+      '<div class="feld"><span class="lbl">Wie bezahlt?</span><div class="tags"><label><input type="radio" name="kasse" value="bar" checked> bar</label><label><input type="radio" name="kasse" value="konto"> aufs Konto</label></div></div>' : '') +
     '<div id="tze"></div><button class="knopf voll">Speichern</button></form>');
   var f = $('#tzf', dl);
   f.name.onchange = function () { var o = offenVon(f.name.value); if (o) f.betrag.value = String(o).replace('.', ','); };
   f.onsubmit = function (e) {
     e.preventDefault(); var b = $('button.knopf', f); knopfLaden(b, true);
-    rufe('mbTrainingsgeldZahlung', S.token, { name: f.name.value, betrag: f.betrag.value, datum: f.datum.value, notiz: f.notiz.value, kassa: f.kassa ? f.kassa.checked : false })
+    rufe('mbTrainingsgeldZahlung', S.token, { name: f.name.value, betrag: f.betrag.value, datum: f.datum.value, notiz: f.notiz.value, kassa: f.kassa ? f.kassa.checked : false, kasse: f.kasse ? f.kasse.value : 'bar' })
       .then(function (n) { S.stat = n; dl.remove(); toast('Zahlung gespeichert. ' + (n.hinweis || '')); statistikZeichnen(el, 'geld'); })
       .catch(function (er) { knopfLaden(b, false); $('#tze', dl).innerHTML = '<div class="fehler">' + esc(meldung(er)) + '</div>'; });
   };
@@ -896,7 +897,13 @@ function zeigeKassa(m) {
 function kassaZeichnen(m, reiter) {
   var k = S.kassa, r = S.daten.rechte, h = '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>Kassa ' + k.jahr + '</h2><div style="display:flex;gap:6px">' +
     (r.export && r.buchungen ? '<button class="knopf mini rand" id="kXls">⬇ Excel</button>' : '') + (r.belegEinreichen || r.einnahmen ? '<button class="knopf mini gold" data-geh="beleg">+ Beleg</button>' : '') + '</div></div>';
-  if (k.kontostand != null) {
+  if (k.bar) {
+    h += '<div class="raster"><div class="kz"><small>Vereinskonto</small><b>' + euro(k.kontostand) + '</b></div>' +
+      '<div class="kz gold"><small>Bargeld</small><b>' + euro(k.bar.stand) + '</b></div>' +
+      '<div class="kz"><small>Gesamt</small><b>' + euro(k.bar.gesamt) + '</b></div>' +
+      '<div class="kz ' + (k.offenAnzahl ? 'rot' : '') + '"><small>Noch zu überweisen</small><b>' + euro(k.offenSumme) + '</b></div></div>' +
+      '<div class="raster" style="grid-template-columns:repeat(2,1fr)"><div class="kz"><small>Einnahmen ' + k.jahr + '</small><b>' + euro(k.einnahmen) + '</b></div><div class="kz"><small>Ausgaben ' + k.jahr + '</small><b>' + euro(k.ausgaben) + '</b></div></div>';
+  } else if (k.kontostand != null) {
     h += '<div class="raster"><div class="kz"><small>Kontostand laut Kassa</small><b>' + euro(k.kontostand) + '</b></div>' +
       '<div class="kz gold"><small>Einnahmen</small><b>' + euro(k.einnahmen) + '</b></div><div class="kz"><small>Ausgaben</small><b>' + euro(k.ausgaben) + '</b></div>' +
       '<div class="kz ' + (k.offenAnzahl ? 'rot' : '') + '"><small>Noch zu überweisen</small><b>' + euro(k.offenSumme) + '</b></div></div>';
@@ -919,6 +926,7 @@ function kassaZeichnen(m, reiter) {
   if (k.anderesJahr) h += '<div class="hinweis">' + k.anderesJahr + ' Buchung(en) haben ein Datum außerhalb von ' + k.jahr + ' und sind nicht mitgezählt.</div>';
   var tabs = [['offen', 'Offen (' + k.offenAnzahl + ')']];
   if (k.buchungen.length || r.buchungen) tabs.push(['alle', 'Alle Buchungen']);
+  if (k.bar) tabs.push(['bar', 'Bargeld']);
   if (k.monE) tabs.push(['monate', 'Nach Monat']);
   h += '<div class="reiter">' + tabs.map(function (t) { return '<button data-r="' + t[0] + '" class="' + (t[0] === reiter ? 'an' : '') + '">' + t[1] + '</button>'; }).join('') + '</div><div id="kInhalt"></div>';
   if (k.tabelle) h += '<p class="klein" style="margin-top:16px">Alles im Detail: <a href="' + esc(k.tabelle) + '" target="_blank" rel="noopener">Vereins-Tabelle öffnen</a> (Blatt „Buchungen“, braucht Google-Zugriff).</p>';
@@ -944,7 +952,21 @@ function kassaZeichnen(m, reiter) {
     }).join('') + '</table>' + (k.turnier && (k.turnier.e || k.turnier.a) ? '<p class="klein">Turnier: Einnahmen ' + euro(k.turnier.e) + ', Ausgaben ' + euro(k.turnier.a) + ', Ergebnis <b>' + euro(k.turnier.e - k.turnier.a) + '</b></p>' : '') + '</div>';
     return;
   }
-  var liste = reiter === 'offen' ? k.offen : k.buchungen;
+  var liste = reiter === 'offen' ? k.offen : reiter === 'bar' ? k.buchungen.filter(function (x) { return x.kasse && x.kasse !== 'konto'; }) : k.buchungen;
+  if (reiter === 'bar') {
+    el.innerHTML = '<div class="karte"><h3>Bargeld (Vereinskassa)</h3><div class="raster" style="margin:0"><div class="kz gold"><small>Bargeld jetzt</small><b>' + euro(k.bar.stand) + '</b></div>' +
+      '<div class="kz"><small>Am 1. Jänner</small><b>' + euro(k.bar.start) + '</b></div><div class="kz"><small>Bar eingenommen</small><b>' + euro(k.bar.ein) + '</b></div><div class="kz"><small>Bar ausgegeben</small><b>' + euro(k.bar.aus) + '</b></div></div>' +
+      (k.barBuchen ? '<div class="links" style="margin-top:12px"><button class="knopf" data-bar="ein">+ Bar-Einnahme</button><button class="knopf rand" data-bar="aus">− Bar-Ausgabe</button>' +
+        '<button class="knopf hell" data-bar="einzahlen">⇄ Bargeld aufs Konto einzahlen</button><button class="knopf hell" data-bar="abheben">⇄ Vom Konto abheben</button></div>' : '') +
+      '<p class="klein" style="margin-top:10px">Einzahlen und Abheben verschieben nur Geld zwischen Bargeld und Konto, das ist keine Einnahme oder Ausgabe. Den Bargeld-Stand am 1. Jänner trägst du im Blatt „Einstellungen“ ein.</p></div>' +
+      '<div class="karte" id="kl"></div>';
+    $$('[data-bar]', el).forEach(function (b) { b.onclick = function () { barDialog(b.dataset.bar, m); }; });
+    var lb = liste;
+    $('#kl', el).innerHTML = lb.length ? lb.map(function (x) { return buchungZeile(x, false, k.verwalten); }).join('') : '<div class="leer">Noch keine Bar-Buchungen.</div>';
+    $$('[data-beleg]', el).forEach(function (b) { b.onclick = function () { dateiOeffnen(b.dataset.beleg, b); }; });
+    $$('[data-bea]', el).forEach(function (b) { b.onclick = function () { buchungDialog(b.dataset.bea, m, reiter); }; });
+    return;
+  }
   var such = reiter === 'alle' ? '<input class="suche" placeholder="Suchen (Name, Zweck, Nr …)" id="ks">' : '';
   el.innerHTML = such + '<div class="karte" id="kl"></div>';
   var zeichne = function (q) {
@@ -961,6 +983,8 @@ function kassaZeichnen(m, reiter) {
 }
 function buchungZeile(x, bearbeiten, verwalten) {
   var st = x.status === 'offen' ? '<span class="chip r">offen</span>' : '<span class="chip g">' + esc(x.status) + '</span>';
+  var KN = { bar: 'bar', einzahlen: 'Bar → Konto', abheben: 'Konto → Bar' };
+  if (KN[x.kasse]) st += '<span class="chip o">' + KN[x.kasse] + '</span>';
   return '<div class="zeile"><div class="haupt"><b>' + esc(x.was) + '</b><span class="klein">' + esc(x.nr) + ' · ' + esc(x.datum) + ' · ' + esc(x.von) +
     (x.turnier ? ' · Turnier' : '') + '</span>' +
     (x.status === 'offen' && !x.einnahme && x.iban ? '<div class="klein">An: <b>' + esc(x.an) + '</b> · <span style="white-space:nowrap">' + esc(x.iban) + '</span></div>' : '') +
@@ -970,7 +994,7 @@ function buchungZeile(x, bearbeiten, verwalten) {
     x.belege.map(function (id, i) { return '<button class="knopf mini hell" data-beleg="' + esc(id) + '">📎 Beleg' + (x.belege.length > 1 ? ' ' + (i + 1) : '') + '</button>'; }).join('') +
     (bearbeiten ? '<button class="knopf mini" data-erl="' + esc(x.nr) + '">' + (x.einnahme ? 'Eingegangen ✓' : 'Überwiesen ✓') + '</button>' : '') +
     (verwalten && x.nr ? '<button class="knopf mini rand" data-bea="' + esc(x.nr) + '" aria-label="Bearbeiten">✎</button>' : '') +
-    '</div></div><div class="betrag ' + (x.einnahme ? 'ein' : 'aus') + '">' + (x.einnahme ? '+' : '−') + euro(x.betrag) + '</div></div>';
+    '</div></div><div class="betrag ' + (x.umbuchung ? '' : x.einnahme ? 'ein' : 'aus') + '">' + (x.umbuchung ? '⇄ ' : x.einnahme ? '+' : '−') + euro(x.betrag) + '</div></div>';
 }
 function buchungDialog(nr, m, reiter) {
   var k = S.kassa, x = k.buchungen.concat(k.offen).filter(function (y) { return y.nr === nr; })[0];
@@ -979,7 +1003,9 @@ function buchungDialog(nr, m, reiter) {
   var sel = function (name, werte, w) { return '<select name="' + name + '">' + werte.map(function (v) { return '<option' + (v === w ? ' selected' : '') + '>' + esc(v) + '</option>'; }).join('') + '</select>'; };
   var dl = dialog('<h2>Buchung ' + esc(nr) + '</h2><form id="buf">' +
     '<div class="zwei"><div class="feld"><label>Datum</label><input type="date" name="datum" value="' + iso(x.datum) + '" required></div>' +
-    '<div class="feld"><label>Art</label>' + sel('art', ['Ausgabe', 'Einnahme'], x.einnahme ? 'Einnahme' : 'Ausgabe') + '</div></div>' +
+    '<div class="feld"><label>Art</label>' + sel('art', ['Ausgabe', 'Einnahme', 'Umbuchung'], x.umbuchung ? 'Umbuchung' : x.einnahme ? 'Einnahme' : 'Ausgabe') + '</div></div>' +
+    '<div class="feld"><label>Kasse</label><select name="kasse">' + [['konto', 'Konto'], ['bar', 'Bar'], ['einzahlen', 'Bar → Konto (einzahlen)'], ['abheben', 'Konto → Bar (abheben)']].map(function (o) {
+      return '<option value="' + o[0] + '"' + ((x.kasse || 'konto') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
     '<div class="zwei"><div class="feld"><label>Betrag €</label><input name="betrag" inputmode="decimal" value="' + String(x.betrag).replace('.', ',') + '" required></div>' +
     '<div class="feld"><label>Status</label>' + sel('status', ['offen', 'überwiesen', 'eingegangen', 'erledigt'], x.status) + '</div></div>' +
     '<div class="feld"><label>Was / wofür</label><input name="was" value="' + esc(x.was) + '" required></div>' +
@@ -993,13 +1019,39 @@ function buchungDialog(nr, m, reiter) {
   f.onsubmit = function (e) {
     e.preventDefault(); var b = $('button.knopf', f); knopfLaden(b, true);
     rufe('mbBuchungAendern', S.token, nr, { datum: f.datum.value, art: f.art.value, betrag: f.betrag.value, status: f.status.value, was: f.was.value, partner: f.partner.value,
-      an: f.an.value, iban: f.iban.value, rechnr: f.rechnr.value, notiz: f.notiz.value, turnier: f.turnier.checked })
+      an: f.an.value, iban: f.iban.value, rechnr: f.rechnr.value, notiz: f.notiz.value, turnier: f.turnier.checked, kasse: f.kasse.value })
       .then(function (neu) { S.kassa = neu; dl.remove(); kassaZeichnen(m, reiter); toast(nr + ' gespeichert'); })
       .catch(function (er) { knopfLaden(b, false); $('#bue', dl).innerHTML = '<div class="fehler">' + esc(meldung(er)) + '</div>'; });
   };
   $('#buDel', dl).onclick = function () {
     fragen('Buchung ' + nr + ' („' + x.was + '“, ' + euro(x.betrag) + ') wirklich löschen? Im Verlauf bleibt ein Eintrag.').then(function (ja) { if (!ja) return;
       rufe('mbBuchungLoeschen', S.token, nr).then(function (neu) { S.kassa = neu; dl.remove(); kassaZeichnen(m, reiter); toast(nr + ' gelöscht'); }).catch(function (er) { toast(meldung(er)); }); });
+  };
+}
+function barDialog(typ, m) {
+  var titel = { ein: 'Bar-Einnahme', aus: 'Bar-Ausgabe', einzahlen: 'Bargeld aufs Konto einzahlen', abheben: 'Vom Konto abheben' }[typ], dateien = [];
+  var um = typ === 'einzahlen' || typ === 'abheben';
+  var dl = dialog('<h2>' + titel + '</h2><form id="bf">' +
+    '<div class="zwei"><div class="feld"><label>Betrag €</label><input name="betrag" inputmode="decimal" required placeholder="0,00"></div><div class="feld"><label>Datum</label><input type="date" name="datum" value="' + heute() + '"></div></div>' +
+    (um ? '<div class="feld"><label>Notiz (optional)</label><input name="notiz"></div>'
+        : '<div class="feld"><label>Was / wofür</label><input name="was" required placeholder="' + (typ === 'ein' ? 'z. B. Trainingsgeld, Getränke, Spende' : 'z. B. Getränke, Bälle') + '"></div>' +
+          '<div class="feld"><label>' + (typ === 'ein' ? 'Von wem' : 'Geschäft') + ' (optional)</label><input name="partner"></div>' +
+          '<div class="feld"><label>Notiz (optional)</label><input name="notiz"></div>' +
+          (typ === 'aus' ? '<div class="feld"><span class="lbl">Beleg (Foto, empfohlen)</span><label class="knopf rand" style="cursor:pointer">📷 Foto / PDF<input type="file" id="bfD" accept="image/*,application/pdf" multiple style="display:none"></label><div class="tags" id="bfL" style="margin-top:6px"></div></div>' : '') +
+          '<label class="haken"><input type="checkbox" name="turnier"> Gehört zum Turnier</label>') +
+    '<div id="bfe"></div><button class="knopf voll">Eintragen</button></form>');
+  var f = $('#bf', dl);
+  if ($('#bfD', dl)) $('#bfD', dl).onchange = function (ev) {
+    Promise.all(Array.prototype.slice.call(ev.target.files).map(function (x) { return dateiLesen(x, 1600); })).then(function (l) {
+      dateien = dateien.concat(l).slice(0, 8); $('#bfL', dl).innerHTML = dateien.map(function (d) { return '<label>' + esc(d.name) + '</label>'; }).join('');
+    }).catch(function (er) { toast(meldung(er)); });
+  };
+  f.onsubmit = function (e) {
+    e.preventDefault(); var b = $('button.knopf.voll', f); knopfLaden(b, true);
+    rufe('mbBarBuchen', S.token, { typ: typ, betrag: f.betrag.value, datum: f.datum.value, was: f.was ? f.was.value : '', partner: f.partner ? f.partner.value : '',
+      notiz: f.notiz.value, turnier: f.turnier ? f.turnier.checked : false, dateien: dateien.map(function (d) { return { typ: d.typ, daten: d.daten, name: d.name }; }) })
+      .then(function (neu) { S.kassa = neu; dl.remove(); kassaZeichnen(m, 'bar'); toast(neu.hinweis || 'Eingetragen'); })
+      .catch(function (er) { knopfLaden(b, false); $('#bfe', dl).innerHTML = '<div class="fehler">' + esc(meldung(er)) + '</div>'; });
   };
 }
 function dateiSpeichern(f) {
@@ -1165,6 +1217,7 @@ function zahlungDialog(zeile, m) {
   var dl = dialog('<h2>Beitrag ' + esc(x.name) + '</h2><p class="klein">' + esc(x.beitrag) + (x.betrag ? ' · ' + euro(x.betrag) : '') + '</p><form id="zf">' +
     feld(1, halb ? '1. Rate bezahlt am' : 'Bezahlt am', x.bez1) + (halb ? feld(2, '2. Rate bezahlt am', x.bez2) : '') +
     '<label class="haken"><input type="checkbox" name="kassa" checked> Neue Zahlung gleich als Einnahme in die Kassa buchen</label>' +
+    '<div class="feld"><span class="lbl">Wie bezahlt?</span><div class="tags"><label><input type="radio" name="kasse" value="konto" checked> aufs Konto überwiesen</label><label><input type="radio" name="kasse" value="bar"> bar bekommen</label></div></div>' +
     '<div id="ze"></div><button class="knopf voll">Speichern</button>' +
     (x.mail ? '<button type="button" class="knopf rand voll" id="zInfo" style="margin-top:8px">✉ Zahlungsinfo an ' + esc(x.mail) + ' schicken</button>' : '') + '</form>');
   $$('[data-heute]', dl).forEach(function (b) { b.onclick = function () { dl.querySelector('[name=d' + b.dataset.heute + ']').value = heute(); }; });
@@ -1180,8 +1233,8 @@ function zahlungDialog(zeile, m) {
     var iso = function (w) { return w ? w.split('.').reverse().join('-') : ''; };
     var p = Promise.resolve(null), hinweise = [];
     var merk = function (neu) { if (neu && neu.hinweis) hinweise.push(neu.hinweis); return neu; };
-    if (f.d1.value !== iso(x.bez1)) p = p.then(function () { return rufe('mbBeitragBezahlt', S.token, zeile, x.name, 1, f.d1.value, f.kassa.checked).then(merk); });
-    if (halb && f.d2.value !== iso(x.bez2)) p = p.then(function () { return rufe('mbBeitragBezahlt', S.token, zeile, x.name, 2, f.d2.value, f.kassa.checked).then(merk); });
+    if (f.d1.value !== iso(x.bez1)) p = p.then(function () { return rufe('mbBeitragBezahlt', S.token, zeile, x.name, 1, f.d1.value, f.kassa.checked, f.kasse.value).then(merk); });
+    if (halb && f.d2.value !== iso(x.bez2)) p = p.then(function () { return rufe('mbBeitragBezahlt', S.token, zeile, x.name, 2, f.d2.value, f.kassa.checked, f.kasse.value).then(merk); });
     p.then(function (neu) { dl.remove(); if (neu) mitgliedNeuZeichnen(m, neu, 'Gespeichert. ' + hinweise.join(' ')); })
       .catch(function (er) { knopfLaden(b, false); $('#ze', dl).innerHTML = '<div class="fehler">' + esc(meldung(er)) + '</div>'; });
   };
