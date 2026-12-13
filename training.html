@@ -1354,7 +1354,8 @@ function mailsZeichnen(el) {
     '<div class="ok" id="mlAnz" style="margin:6px 0 14px"></div>' +
     '<h3>2. Nachricht</h3><div class="feld"><label>Betreff</label><input name="betreff" required></div>' +
     '<div class="feld"><label>Text</label><textarea name="text" rows="9" placeholder="Hallo {vorname},&#10;&#10;…&#10;&#10;Sportliche Grüße&#10;' + esc(S.daten.ich.name) + '"></textarea>' +
-    '<div class="klein">{vorname} wird durch den Vornamen ersetzt. Jede Person bekommt eine eigene Mail, niemand sieht die anderen Adressen.</div></div>' +
+    '<div class="klein">Platzhalter (werden pro Person ersetzt): <b>{vorname}</b>, <b>{name}</b>, <b>{beitrag}</b> (z. B. Halbjahr 2 × 100 €), <b>{betrag}</b>, <b>{zahlung}</b> (Betrag und Fristen), <b>{faellig}</b>, <b>{faellig2}</b>, <b>{verwendungszweck}</b>, <b>{iban}</b>, <b>{jahr}</b>. Jede Person bekommt eine eigene Mail, niemand sieht die anderen Adressen.</div></div>' +
+    '<label class="haken"><input type="checkbox" id="mlZahl"' + (gew.zahlung ? ' checked' : '') + '><span>Persönliche Zahlungsinfos mit QR-Code unten anhängen <span class="klein">(Beitrag, IBAN, Verwendungszweck – passend zum gewählten Beitrag)</span></span></label>' +
     '<div class="feld"><span class="lbl">Anhänge (optional, max. 5)</span><label class="knopf rand" style="cursor:pointer">📎 Datei anhängen<input type="file" id="mlDat" multiple style="display:none"></label><div class="tags" id="mlAnh" style="margin-top:6px"></div></div>' +
     '<div id="mle"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="knopf gold" id="mlSend" style="flex:1">Senden</button><button type="button" class="knopf rand" id="mlTest">Test an mich</button></div>' +
     '<p class="klein" style="margin-top:10px">Absender: <b>' + esc(e.absender || 'Vereinskonto') + '</b> · Antworten gehen an ' + esc(e.antwortAn) + ' · Heute noch <b>' + e.frei + '</b> Mails möglich (Google-Grenze).</p></form>';
@@ -1412,7 +1413,7 @@ function mailsZeichnen(el) {
     if (!test && !n) { err.innerHTML = '<div class="fehler">Bitte mindestens eine Gruppe oder Person auswählen.</div>'; return; }
     var los = function () {
       knopfLaden(btn, true);
-      rufe('mbMailSenden', S.token, { gruppen: gew.gruppen, und: gew.und, ohne: gew.ohne, personen: gew.personen, extra: f.extra.value, betreff: f.betreff.value, text: f.text.value, test: test,
+      rufe('mbMailSenden', S.token, { zahlung: $('#mlZahl', f).checked, gruppen: gew.gruppen, und: gew.und, ohne: gew.ohne, personen: gew.personen, extra: f.extra.value, betreff: f.betreff.value, text: f.text.value, test: test,
         anhaenge: S.mailAnh.map(function (a) { return { name: a.name, typ: a.typ, daten: a.daten }; }) })
         .then(function (res) {
           knopfLaden(btn, false);
