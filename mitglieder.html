@@ -207,7 +207,8 @@ body.web{--g:#1b5e20;--g2:#2f9e44;--gd:#124a17;--gm:#2f9e44;--gl:#e3f0e3;--bg:#f
 .web .kopf .t span{color:var(--mut);font:500 12px/1.3 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
 .web .chip{background:var(--g);color:#fff;font-family:"IBM Plex Mono",monospace}
 .web .chip.g{background:var(--gl);color:var(--g)}
-.web .nav button{font-family:"IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;font-size:10px}
+.web .nav button{font-family:"IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:0;font-size:9px;overflow:hidden}
+.web .nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .web .nav button.an{box-shadow:inset 0 3px 0 var(--g2)}
 @media(min-width:820px){
   .web .nav{top:71px;z-index:25}}
@@ -268,6 +269,7 @@ var ICON = {
   mitglieder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c3 0 5 2 5 5"/></svg>',
   dokumente: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h7l2 2h9v11H3z"/></svg>',
   kalender: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l2 2 4-4"/></svg>',
+  mails: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></svg>',
   mehr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg>'
 };
 
@@ -485,11 +487,12 @@ function reiterListe() {
   if (r.kontostand || r.buchungen || r.kassaBearbeiten) l.push(['kassa', 'Kassa']);
   l.push(['kalender', 'Termine']);
   if (r.mitglieder) l.push(['mitglieder', 'Mitglieder']);
+  if (r.mailsSenden) l.push(['mails', 'Mails']);
   l.push(['dokumente', 'Dokumente']);
   l.push(['mehr', istVerwaltung(r) ? 'Verwaltung' : 'Mein Konto']);
   return l;
 }
-function istVerwaltung(r) { return !!(r.zugaenge || r.mailsSenden || r.export || r.backup); }
+function istVerwaltung(r) { return !!(r.zugaenge || r.export || r.backup); }
 function geruest() {
   var d = S.daten;
   $('#app').innerHTML =
@@ -503,7 +506,7 @@ function zeige(v) {
   $$('.nav button').forEach(function (b) { b.classList.toggle('an', b.dataset.v === v); });
   nachOben();
   var m = $('#inhalt'); m.innerHTML = '<div class="lade">Lädt …</div>';
-  ({ start: zeigeStart, kalender: zeigeKalender, kassa: zeigeKassa, beleg: zeigeBeleg, mitglieder: zeigeMitglieder, dokumente: zeigeDokumente, mehr: zeigeMehr }[v] || zeigeStart)(m);
+  ({ start: zeigeStart, kalender: zeigeKalender, kassa: zeigeKassa, beleg: zeigeBeleg, mitglieder: zeigeMitglieder, dokumente: zeigeDokumente, mails: zeigeMailsSeite, mehr: zeigeMehr }[v] || zeigeStart)(m);
 }
 function ladeStart() {
   $('#app').innerHTML = '<div class="lade" style="padding-top:30vh">Lädt …</div>';
@@ -530,7 +533,7 @@ function zeigeStart(m) {
   if (r.belegEinreichen || r.einnahmen) links.push('<button class="knopf gold" data-geh="beleg">' + ICON.beleg.replace('<svg', '<svg width="18" height="18"') + ' Rechnung / Beleg einreichen</button>');
   if (r.mitglieder && d.mitglieder != null) links.push('<button class="knopf hell" data-geh="mitglieder">' + d.mitglieder + ' Mitglieder ansehen</button>');
   links.push('<a class="knopf rand" href="' + esc(d.links.antrag) + '" target="_blank" rel="noopener">Mitgliedsantrag (zum Weiterschicken)</a>');
-  if (r.mailsSenden) links.push('<button class="knopf hell" data-mehr="mails">✉ Mail an Mitglieder schreiben</button>');
+  if (r.mailsSenden) links.push('<button class="knopf hell" data-zeige="mails">✉ Mail an Mitglieder schreiben</button>');
   if (d.links.verwaltung) links.push('<a class="knopf rand" href="' + esc(d.links.verwaltung) + '" target="_blank" rel="noopener">Vereins-Tabelle öffnen</a>');
   h += '<div class="links" style="margin-bottom:14px">' + links.join('') + '</div>';
 
@@ -546,6 +549,7 @@ function zeigeStart(m) {
   m.innerHTML = h;
   $$('[data-geh]', m).forEach(function (b) { b.onclick = function () { zeige(b.dataset.geh); }; });
   $$('[data-mehr]', m).forEach(function (b) { b.onclick = function () { S.mehrReiter = b.dataset.mehr; zeige('mehr'); }; });
+  $$('[data-zeige]', m).forEach(function (b) { b.onclick = function () { zeige(b.dataset.zeige); }; });
   $('#ibanKopie').onclick = function () { try { navigator.clipboard.writeText(d.iban.replace(/\s/g, '')).then(function () { toast('IBAN kopiert'); }, function () { toast(d.iban); }); } catch (e) { toast(d.iban); } };
   termineZeichnen(); pinnwandZeichnen();
   if ($('#tNeu')) $('#tNeu').onclick = function () { terminDialog(function () { ladeStart(); }); };
@@ -1300,7 +1304,6 @@ function dokDialog(m) {
 // ---------- Mehr / Verwaltung: Konto, Mails, Export & Backup, Zugänge, Datenübernahme ----------
 function zeigeMehr(m) {
   var d = S.daten, r = d.rechte, tabs = [['konto', 'Mein Konto']];
-  if (r.mailsSenden) tabs.push(['mails', 'Mails']);
   if (r.export || r.backup) tabs.push(['export', 'Excel & Backup']);
   if (r.zugaenge) tabs.push(['zugaenge', 'Zugänge']);
   if (r.backup) tabs.push(['import', 'Daten aus V1']);
@@ -1310,7 +1313,7 @@ function zeigeMehr(m) {
     '<div id="mehrInhalt"></div>';
   $$('[data-mr]', m).forEach(function (b) { b.onclick = function () { S.mehrReiter = b.dataset.mr; zeigeMehr(m); }; });
   var el = $('#mehrInhalt', m);
-  ({ konto: kontoZeichnen, mails: zeigeMails, export: zeigeExport, zugaenge: function (x) { x.innerHTML = '<div id="zg"><div class="lade">Zugänge laden …</div></div>'; ladeZugaenge(); }, import: zeigeImport }[S.mehrReiter])(el);
+  ({ konto: kontoZeichnen, export: zeigeExport, zugaenge: function (x) { x.innerHTML = '<div id="zg"><div class="lade">Zugänge laden …</div></div>'; ladeZugaenge(); }, import: zeigeImport }[S.mehrReiter])(el);
 }
 function kontoZeichnen(el) {
   var d = S.daten, r = d.rechte;
@@ -1338,6 +1341,10 @@ function kontoZeichnen(el) {
 }
 
 // ---------- Mails ----------
+function zeigeMailsSeite(m) {
+  m.innerHTML = '<h2>Mails</h2><div id="mailInhalt"></div>';
+  zeigeMails($('#mailInhalt', m));
+}
 function zeigeMails(el) {
   el.innerHTML = '<div class="lade">Empfänger laden …</div>';
   rufe('mbMailEmpfaenger', S.token).then(function (e) { S.mail = e; S.mailAnh = S.mailAnh || []; mailsZeichnen(el); })
@@ -1357,7 +1364,8 @@ function mailsZeichnen(el) {
     '<div class="klein">Platzhalter (werden pro Person ersetzt): <b>{vorname}</b>, <b>{name}</b>, <b>{beitrag}</b> (z. B. Halbjahr 2 × 100 €), <b>{betrag}</b>, <b>{zahlung}</b> (Betrag und Fristen), <b>{faellig}</b>, <b>{faellig2}</b>, <b>{verwendungszweck}</b>, <b>{iban}</b>, <b>{jahr}</b>. Jede Person bekommt eine eigene Mail, niemand sieht die anderen Adressen.</div></div>' +
     '<label class="haken"><input type="checkbox" id="mlZahl"' + (gew.zahlung ? ' checked' : '') + '><span>Persönliche Zahlungsinfos mit QR-Code unten anhängen <span class="klein">(Beitrag, IBAN, Verwendungszweck – passend zum gewählten Beitrag)</span></span></label>' +
     '<div class="feld"><span class="lbl">Anhänge (optional, max. 5)</span><label class="knopf rand" style="cursor:pointer">📎 Datei anhängen<input type="file" id="mlDat" multiple style="display:none"></label><div class="tags" id="mlAnh" style="margin-top:6px"></div></div>' +
-    '<div id="mle"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="knopf gold" id="mlSend" style="flex:1">Senden</button><button type="button" class="knopf rand" id="mlTest">Test an mich</button></div>' +
+    '<div id="mle"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="knopf rand" id="mlVor" style="flex:1">👁 Vorschau ansehen</button><button type="button" class="knopf rand" id="mlTest">Test an mich</button></div>' +
+    '<button class="knopf gold voll" id="mlSend" style="margin-top:8px">Senden</button>' +
     '<p class="klein" style="margin-top:10px">Absender: <b>' + esc(e.absender || 'Vereinskonto') + '</b> · Antworten gehen an ' + esc(e.antwortAn) + ' · Heute noch <b>' + e.frei + '</b> Mails möglich (Google-Grenze).</p></form>';
   h += '<div class="karte"><h3>Zuletzt verschickt</h3>' + (e.verlauf.length ? e.verlauf.map(function (v) {
     return '<div class="zeile"><div class="haupt"><b>' + esc(v.betreff) + '</b><span class="klein">' + esc(v.am) + ' · ' + esc(v.von) + '</span></div><div class="betrag">' + v.anzahl + ' ✉</div></div>'; }).join('') : '<div class="leer">Noch keine Mails.</div>') +
@@ -1427,6 +1435,26 @@ function mailsZeichnen(el) {
   };
   f.onsubmit = function (ev) { ev.preventDefault(); senden(false, $('#mlSend', el)); };
   $('#mlTest', el).onclick = function () { senden(true, this); };
+  var daten = function () { return { zahlung: $('#mlZahl', f).checked, gruppen: gew.gruppen, und: gew.und, ohne: gew.ohne, personen: gew.personen, extra: f.extra.value, betreff: f.betreff.value, text: f.text.value }; };
+  var vorschau = function (i, dl, btn) {
+    var dd = daten(); dd.index = i;
+    if (btn) knopfLaden(btn, true);
+    rufe('mbMailVorschau', S.token, dd).then(function (v) {
+      if (btn) knopfLaden(btn, false);
+      var h = '<h2>Vorschau</h2><div style="display:flex;align-items:center;gap:8px;margin:6px 0 10px"><button class="knopf mini rand" id="vZ"' + (v.index ? '' : ' disabled') + '>‹</button>' +
+        '<div style="flex:1;text-align:center"><b>' + (v.index + 1) + ' von ' + v.anzahl + '</b><div class="klein">An: ' + esc(v.an) + '</div></div><button class="knopf mini rand" id="vW"' + (v.index < v.anzahl - 1 ? '' : ' disabled') + '>›</button></div>' +
+        '<div class="klein" style="margin-bottom:6px">Betreff: <b>' + esc(v.betreff) + '</b></div>' +
+        (v.ohneMitglied ? '<div class="hinweis">Diese Person ist kein Mitglied in der Liste, daher ohne Zahlungsinfos.</div>' : '') +
+        '<iframe id="vF" style="width:100%;height:56vh;border:1px solid var(--linie);background:#fff"></iframe>' +
+        '<button class="knopf gold voll" id="vS" style="margin-top:10px">Passt – an ' + v.anzahl + ' senden</button>';
+      if (dl) { $('.in', dl).innerHTML = '<button class="zu" aria-label="Schließen">×</button>' + h; $('.zu', dl).onclick = function () { dl.remove(); }; } else dl = dialog(h);
+      $('#vF', dl).srcdoc = '<body style="margin:12px">' + v.html + '</body>';
+      $('#vZ', dl).onclick = function () { vorschau(v.index - 1, dl); };
+      $('#vW', dl).onclick = function () { vorschau(v.index + 1, dl); };
+      $('#vS', dl).onclick = function () { dl.remove(); senden(false, $('#mlSend', el)); };
+    }).catch(function (er) { if (btn) knopfLaden(btn, false); $('#mle', el).innerHTML = '<div class="fehler">' + esc(meldung(er)) + '</div>'; });
+  };
+  $('#mlVor', el).onclick = function () { $('#mle', el).innerHTML = ''; vorschau(0, null, this); };
   if ($('#mlXls', el)) $('#mlXls', el).onclick = function () { excelLaden(this, 'mails'); };
   personen(); anhZeichnen(); anzeigen();
 }
@@ -1444,7 +1472,7 @@ function zeigeExport(el) {
     if (r.anwesenheit) karten.push(knopf('anwesenheit', 'Anwesenheit', 'Alle Rückmeldungen und Anwesenheiten'));
     if (r.statistik || r.trainingsgeld) karten.push(knopf('statistik', 'Training', 'Beteiligung' + (r.trainingsgeld ? ' und Trainingsgeld' : '') + ' eines Jahres', true));
     if (r.zugaenge) karten.push(knopf('zugaenge', 'Zugänge und Rechte', 'Wer hat welche Rolle (ohne Passwörter)'));
-    if (r.mailsSenden) karten.push(knopf('mails', 'Mail-Verlauf', 'Alle verschickten Mails'));
+    if (r.mailsSenden && r.export) karten.push(knopf('mails', 'Mail-Verlauf', 'Alle verschickten Mails'));
   }
   var h = karten.length ? '<div class="karte"><h3>Listen als Excel herunterladen</h3>' + karten.join('') + '</div>' : '';
   if (r.backup) h += '<div class="karte gruen"><h3>Komplett-Backup</h3><div>Alle Blätter der Vereins-Tabelle (Mitglieder, Kassa, Termine, Anwesenheit, Zugänge, Einstellungen …) in <b>einer Excel-Datei</b>. ' +
@@ -1559,7 +1587,8 @@ function zugangDialog(p, z) {
 // ---------- Los ----------
 function startAnsicht() {
   var h = String(location.hash || '').replace('#', '');
-  if (['mails', 'export', 'zugaenge', 'import'].indexOf(h) >= 0) { S.mehrReiter = h; return 'mehr'; }
+  if (['export', 'zugaenge', 'import'].indexOf(h) >= 0) { S.mehrReiter = h; return 'mehr'; }
+  if (h === 'mails') return 'mails';
   return ['beleg', 'kalender', 'kassa', 'mitglieder', 'dokumente', 'mehr'].indexOf(h) >= 0 ? h : 'start';
 }
 S.token = speicher('mb_token');
