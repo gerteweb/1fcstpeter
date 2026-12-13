@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-11T21:19",
+ "stand": "2026-12-13T15:18",
  "quelle": "https://hflgraz.at/team.php?teamid=121",
  "team": {
   "name": "1.FC St.Peter",
@@ -8,19 +8,6 @@
   "farben": "Grün-Weiß"
  },
  "spiele": [
-  {
-   "datum": "08.12.2026",
-   "zeit": "20:00",
-   "heim": "Panthers Graz",
-   "gast": "1.FC St.Peter",
-   "th": 4,
-   "tg": 2,
-   "schiri": "Ilija Perkosan",
-   "bewerb": "Herren | Liga III | 1. Runde",
-   "ort": "ASVÖ-Mehrzweckhalle (Posthalle)",
-   "logo_heim": "img/hfl/logo_pic_Logo_111_2023114142357big.jpg",
-   "logo_gast": "img/hfl/logo_pic_Logo_121_2023820221732big.png"
-  },
   {
    "datum": "18.11.2026",
    "zeit": "20:00",
@@ -266,6 +253,19 @@
    "bewerb": "Herren | Liga III | 3. Runde",
    "ort": "Union-Halle A",
    "logo_heim": "img/hfl/logo_pic_Logo_72_20203318844big.png",
+   "logo_gast": "img/hfl/logo_pic_Logo_121_2023820221732big.png"
+  },
+  {
+   "datum": "07.02.2026",
+   "zeit": "20:00",
+   "heim": "Panthers Graz",
+   "gast": "1.FC St.Peter",
+   "th": 4,
+   "tg": 2,
+   "schiri": "Ilija Perkosan",
+   "bewerb": "Herren | Liga III | 1. Runde",
+   "ort": "ASVÖ-Mehrzweckhalle (Posthalle)",
+   "logo_heim": "img/hfl/logo_pic_Logo_111_2023114142357big.jpg",
    "logo_gast": "img/hfl/logo_pic_Logo_121_2023820221732big.png"
   }
  ],
