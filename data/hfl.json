@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-13T15:18",
+ "stand": "2026-12-28T15:55",
  "quelle": "https://hflgraz.at/team.php?teamid=121",
  "team": {
   "name": "1.FC St.Peter",
@@ -684,6 +684,18 @@
    "name": "Noah Scherz",
    "gruppe": "ab 10. Runde",
    "foto": "img/hfl/spieler_5405.jpg",
+   "spiele": 0,
+   "tore": 0,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 0
+  },
+  {
+   "id": "5696",
+   "nr": "00",
+   "name": "Markus Lang",
+   "gruppe": "ab nächster Saison",
+   "foto": "img/hfl/spieler_5696.jpg",
    "spiele": 0,
    "tore": 0,
    "blau": 0,
