@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28T15:55",
+ "stand": "2026-12-30T19:55",
  "quelle": "https://hflgraz.at/team.php?teamid=121",
  "team": {
   "name": "1.FC St.Peter",
@@ -691,18 +691,6 @@
    "saisontore": 0
   },
   {
-   "id": "5696",
-   "nr": "00",
-   "name": "Markus Lang",
-   "gruppe": "ab nächster Saison",
-   "foto": "img/hfl/spieler_5696.jpg",
-   "spiele": 0,
-   "tore": 0,
-   "blau": 0,
-   "rot": 0,
-   "saisontore": 0
-  },
-  {
    "id": "5671",
    "nr": "00",
    "name": "Miloš Tucović",
@@ -715,11 +703,35 @@
    "saisontore": 0
   },
   {
+   "id": "5696",
+   "nr": "00",
+   "name": "Markus Lang",
+   "gruppe": "ab nächster Saison",
+   "foto": "img/hfl/spieler_5696.jpg",
+   "spiele": 0,
+   "tore": 0,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 0
+  },
+  {
    "id": "5666",
    "nr": "00",
    "name": "Jakob Schafler",
    "gruppe": "ab nächster Saison",
    "foto": "img/hfl/spieler_5666.jpg",
+   "spiele": 0,
+   "tore": 0,
+   "blau": 0,
+   "rot": 0,
+   "saisontore": 0
+  },
+  {
+   "id": "5730",
+   "nr": "24",
+   "name": "Christoph Ulmer",
+   "gruppe": "ab nächster Saison",
+   "foto": "img/hfl/spieler_5730.jpg",
    "spiele": 0,
    "tore": 0,
    "blau": 0,
